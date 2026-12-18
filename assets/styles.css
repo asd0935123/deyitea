@@ -1882,6 +1882,334 @@ footer {
   margin-top: 4px;
 }
 
+/* Mobile-only Tea Switcher Tabs (Hidden on Desktop) */
+.mobile-tea-tabs {
+  display: none;
+}
+
+.mobile-tea-tab {
+  appearance: none;
+  background: #ffffff;
+  border: 1.5px solid var(--c-paper-ink);
+  color: var(--c-paper-ink);
+  padding: 11px 8px;
+  min-height: 44px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.mobile-tea-tab.is-active {
+  background: var(--c-teal-dark);
+  border-color: var(--c-teal-dark);
+  color: var(--c-cream);
+}
+
+/* Section 3 on Homepage: Explore Hub */
+.section-explore {
+  background: var(--c-teal-deep);
+  color: var(--c-cream);
+  padding: 84px 0;
+  border-bottom: 1px solid var(--c-rule-dark);
+}
+
+.explore-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.explore-card {
+  background: rgba(20, 38, 48, 0.58);
+  border: 1px solid var(--c-rule-dark);
+  padding: 26px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.explore-card:hover,
+.explore-card:focus-visible {
+  border-color: var(--c-copper-bright);
+  background: rgba(20, 38, 48, 0.88);
+}
+
+.explore-card:focus-visible {
+  outline: 2px solid var(--c-copper-bright);
+  outline-offset: 2px;
+}
+
+.explore-card-index {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--c-copper-on-dark);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-rule-dark);
+}
+
+.explore-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.explore-card-title {
+  font-family: var(--f-serif);
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--c-cream);
+  line-height: 1.35;
+}
+
+.explore-card-summary {
+  display: none;
+}
+
+.explore-card-desc {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--c-mist);
+}
+
+.explore-card-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 16px;
+  background: var(--c-copper-bright);
+  color: var(--c-teal-dark);
+  border: 1px solid var(--c-copper-bright);
+  border-radius: 4px;
+  font-size: 14.5px;
+  font-weight: 800;
+  margin-top: 6px;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.explore-card:hover .explore-card-action,
+.explore-card:focus-visible .explore-card-action {
+  background: var(--c-copper-bright-hover);
+  border-color: var(--c-copper-bright-hover);
+}
+
+.explore-card-arrow {
+  font-size: 15px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.explore-card:hover .explore-card-arrow {
+  transform: translate(2px, -2px);
+}
+
+/* Subpages Shared Components (story.html & brewing.html) */
+.subpage-hero {
+  background: var(--c-teal);
+  color: var(--c-cream);
+  padding: 52px 0 46px;
+  border-bottom: 1px solid var(--c-rule-dark);
+}
+
+.subpage-title {
+  font-family: var(--f-serif);
+  font-size: clamp(28px, 3vw, 40px);
+  font-weight: 900;
+  color: var(--c-cream);
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+
+.subpage-lead {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--c-mist);
+  max-width: 58ch;
+}
+
+.subpage-anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.subpage-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 16px;
+  background: rgba(20, 38, 48, 0.72);
+  border: 1px solid var(--c-rule-dark);
+  color: var(--c-cream);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.subpage-anchor-btn:hover {
+  border-color: var(--c-copper-bright);
+  background: var(--c-teal-dark);
+}
+
+.subpage-anchor-btn--accent {
+  background: var(--c-copper-bright);
+  border-color: var(--c-copper-bright);
+  color: var(--c-teal-dark);
+}
+
+.subpage-anchor-btn--accent:hover {
+  background: var(--c-copper-bright-hover);
+}
+
+/* Brewing Per-Tea Tips Grid */
+.section-brew-tips {
+  background: var(--c-paper);
+  color: var(--c-paper-ink);
+  padding: 84px 0;
+  border-bottom: 1px solid var(--c-rule-light);
+}
+
+.brew-tips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.brew-tip-card {
+  background: #ffffff;
+  border: 1px solid var(--c-paper-ink);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brew-tip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--c-rule-light);
+  flex-wrap: wrap;
+}
+
+.brew-tip-head h3 {
+  font-family: var(--f-serif);
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--c-paper-ink);
+}
+
+.brew-tip-card p {
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--c-paper-ink);
+  flex: 1;
+}
+
+.brew-tip-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  background: var(--c-copper-deep);
+  color: var(--c-cream);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.18s ease;
+}
+
+.brew-tip-link:hover {
+  background: var(--c-copper-deep-hover);
+}
+
+/* Subpage Bottom Cross-Link Strip */
+.subpage-cta-strip {
+  background: var(--c-teal-dark);
+  color: var(--c-cream);
+  padding: 54px 0;
+}
+
+.subpage-cta-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.subpage-cta-copy h2 {
+  font-family: var(--f-serif);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--c-cream);
+  margin-bottom: 6px;
+}
+
+.subpage-cta-copy p {
+  font-size: 15px;
+  color: var(--c-mist);
+}
+
+.subpage-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btn-subpage-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 22px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--c-rule-dark);
+  color: var(--c-cream);
+  border-radius: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.btn-subpage-outline:hover {
+  border-color: var(--c-copper-bright);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-drawer-3d {
+  display: block;
+  text-align: center;
+  background: var(--c-teal-deep);
+  color: var(--c-cream);
+  border: 1px solid var(--c-copper-bright);
+  font-weight: 800;
+  font-size: 14.5px;
+  padding: 10px;
+  border-radius: 4px;
+  text-decoration: none;
+  margin-bottom: 8px;
+}
+
+.btn-drawer-3d:hover {
+  background: var(--c-teal);
+}
+
 /* =========================================
    RESPONSIVE BREAKPOINTS
    ========================================= */
@@ -2435,7 +2763,114 @@ footer {
     display: flex;
   }
 
-  .explore-hub-grid,
+  /* Mobile Option A: Horizontal Tea House Ledger Directory Rows */
+  .section-explore {
+    padding: 48px 0 54px;
+  }
+
+  .section-explore .section-header {
+    margin-bottom: 22px;
+    gap: 8px;
+  }
+
+  .section-explore .section-lead {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .explore-hub-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--c-rule-dark);
+    border-radius: 4px;
+    background: rgba(20, 38, 48, 0.62);
+    overflow: hidden;
+  }
+
+  .explore-card {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 38px;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 14px;
+    min-height: 76px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--c-rule-dark);
+  }
+
+  .explore-card:last-child {
+    border-bottom: none;
+  }
+
+  .explore-card:hover,
+  .explore-card:active,
+  .explore-card:focus-visible {
+    background: rgba(229, 163, 106, 0.1);
+    border-color: var(--c-rule-dark);
+  }
+
+  .explore-card:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .explore-card-index {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    padding-bottom: 0;
+    border-bottom: none;
+    text-align: center;
+  }
+
+  .explore-card-body {
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .explore-card-title {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+
+  .explore-card-summary {
+    display: block;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--c-mist);
+  }
+
+  .explore-card-desc {
+    display: none;
+  }
+
+  .explore-card-action {
+    width: 38px;
+    height: 38px;
+    padding: 8px;
+    margin-top: 0;
+    border-radius: 4px;
+    background: rgba(229, 163, 106, 0.14);
+    border: 1px solid rgba(229, 163, 106, 0.55);
+    color: var(--c-copper-on-dark);
+  }
+
+  .explore-card:hover .explore-card-action,
+  .explore-card:active .explore-card-action,
+  .explore-card:focus-visible .explore-card-action {
+    background: var(--c-copper-bright);
+    border-color: var(--c-copper-bright);
+    color: var(--c-teal-dark);
+  }
+
+  .explore-card-cta-text {
+    display: none;
+  }
+
+  .explore-card-arrow {
+    font-size: 17px;
+  }
+
   .brew-tips-grid {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -2449,276 +2884,6 @@ footer {
     flex-direction: column;
     align-items: flex-start;
   }
-}
-
-/* Mobile-only Tea Switcher Tabs (Hidden on Desktop) */
-.mobile-tea-tabs {
-  display: none;
-}
-
-.mobile-tea-tab {
-  appearance: none;
-  background: #ffffff;
-  border: 1.5px solid var(--c-paper-ink);
-  color: var(--c-paper-ink);
-  padding: 11px 8px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 800;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: background 0.18s ease, color 0.18s ease;
-}
-
-.mobile-tea-tab.is-active {
-  background: var(--c-teal-dark);
-  border-color: var(--c-teal-dark);
-  color: var(--c-cream);
-}
-
-/* Section 3 on Homepage: Explore Hub */
-.section-explore {
-  background: var(--c-teal-deep);
-  color: var(--c-cream);
-  padding: 84px 0;
-  border-bottom: 1px solid var(--c-rule-dark);
-}
-
-.explore-hub-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.explore-card {
-  background: rgba(20, 38, 48, 0.58);
-  border: 1px solid var(--c-rule-dark);
-  padding: 28px 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  transition: border-color 0.2s ease, background 0.2s ease;
-}
-
-.explore-card:hover {
-  border-color: var(--c-copper-bright);
-  background: rgba(20, 38, 48, 0.85);
-}
-
-.explore-card-title {
-  font-family: var(--f-serif);
-  font-size: 21px;
-  font-weight: 900;
-  color: var(--c-cream);
-  line-height: 1.35;
-}
-
-.explore-card-desc {
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--c-mist);
-  flex: 1;
-}
-
-.explore-card-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 11px 16px;
-  background: var(--c-copper-bright);
-  color: var(--c-teal-dark);
-  border: 1px solid var(--c-copper-bright);
-  border-radius: 4px;
-  font-size: 14.5px;
-  font-weight: 800;
-  text-decoration: none;
-  margin-top: 4px;
-  transition: background 0.18s ease;
-}
-
-.explore-card-link:hover {
-  background: var(--c-copper-bright-hover);
-}
-
-/* Subpages Shared Components (story.html & brewing.html) */
-.subpage-hero {
-  background: var(--c-teal);
-  color: var(--c-cream);
-  padding: 52px 0 46px;
-  border-bottom: 1px solid var(--c-rule-dark);
-}
-
-.subpage-title {
-  font-family: var(--f-serif);
-  font-size: clamp(28px, 3vw, 40px);
-  font-weight: 900;
-  color: var(--c-cream);
-  line-height: 1.25;
-  margin-bottom: 12px;
-}
-
-.subpage-lead {
-  font-size: 16px;
-  line-height: 1.8;
-  color: var(--c-mist);
-  max-width: 58ch;
-}
-
-.subpage-anchor-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-.subpage-anchor-btn {
-  display: inline-flex;
-  align-items: center;
-  padding: 9px 16px;
-  background: rgba(20, 38, 48, 0.72);
-  border: 1px solid var(--c-rule-dark);
-  color: var(--c-cream);
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.18s ease, border-color 0.18s ease;
-}
-
-.subpage-anchor-btn:hover {
-  border-color: var(--c-copper-bright);
-  background: var(--c-teal-dark);
-}
-
-.subpage-anchor-btn--accent {
-  background: var(--c-copper-bright);
-  border-color: var(--c-copper-bright);
-  color: var(--c-teal-dark);
-}
-
-.subpage-anchor-btn--accent:hover {
-  background: var(--c-copper-bright-hover);
-}
-
-/* Brewing Per-Tea Tips Grid */
-.section-brew-tips {
-  background: var(--c-paper);
-  color: var(--c-paper-ink);
-  padding: 84px 0;
-  border-bottom: 1px solid var(--c-rule-light);
-}
-
-.brew-tips-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-}
-
-.brew-tip-card {
-  background: #ffffff;
-  border: 1px solid var(--c-paper-ink);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.brew-tip-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--c-rule-light);
-  flex-wrap: wrap;
-}
-
-.brew-tip-head h3 {
-  font-family: var(--f-serif);
-  font-size: 19px;
-  font-weight: 900;
-  color: var(--c-paper-ink);
-}
-
-.brew-tip-card p {
-  font-size: 14.5px;
-  line-height: 1.75;
-  color: var(--c-paper-ink);
-  flex: 1;
-}
-
-.brew-tip-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 14px;
-  background: var(--c-copper-deep);
-  color: var(--c-cream);
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.18s ease;
-}
-
-.brew-tip-link:hover {
-  background: var(--c-copper-deep-hover);
-}
-
-/* Subpage Bottom Cross-Link Strip */
-.subpage-cta-strip {
-  background: var(--c-teal-dark);
-  color: var(--c-cream);
-  padding: 54px 0;
-}
-
-.subpage-cta-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-}
-
-.subpage-cta-copy h2 {
-  font-family: var(--f-serif);
-  font-size: 24px;
-  font-weight: 900;
-  color: var(--c-cream);
-  margin-bottom: 6px;
-}
-
-.subpage-cta-copy p {
-  font-size: 15px;
-  color: var(--c-mist);
-}
-
-.subpage-cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.btn-subpage-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 13px 22px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--c-rule-dark);
-  color: var(--c-cream);
-  border-radius: 4px;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: border-color 0.18s ease, background 0.18s ease;
-}
-
-.btn-subpage-outline:hover {
-  border-color: var(--c-copper-bright);
-  background: rgba(255, 255, 255, 0.12);
 }
 
 @media (max-width: 480px) {
@@ -2754,25 +2919,30 @@ footer {
   }
 }
 
-.btn-drawer-3d {
-  display: block;
-  text-align: center;
-  background: var(--c-teal-deep);
-  color: var(--c-cream);
-  border: 1px solid var(--c-copper-bright);
-  font-weight: 800;
-  font-size: 14.5px;
-  padding: 10px;
-  border-radius: 4px;
-  text-decoration: none;
-  margin-bottom: 8px;
-}
-
-.btn-drawer-3d:hover {
-  background: var(--c-teal);
-}
-
 @media (max-width: 380px) {
+  .explore-card {
+    grid-template-columns: 24px minmax(0, 1fr) 36px;
+    gap: 10px;
+    padding: 14px 12px;
+  }
+
+  .explore-card-title {
+    font-size: 15.5px;
+  }
+
+  .explore-card-summary {
+    font-size: 12.5px;
+  }
+
+  .explore-card-action {
+    width: 36px;
+    height: 36px;
+  }
+
+  .explore-card-arrow {
+    font-size: 16px;
+  }
+
   .mobile-brand-title {
     font-size: 14.5px;
   }
