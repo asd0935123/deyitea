@@ -1473,7 +1473,7 @@ button.compare-item.is-active {
   border: none;
   border-right: 1px solid var(--c-rule-light);
   background: transparent;
-  padding: 16px 14px;
+  padding: 18px 16px;
   text-align: left;
   cursor: pointer;
   display: flex;
@@ -1515,18 +1515,6 @@ button.compare-item.is-active {
 
 .process-step-tab.is-active .p-tab-name {
   color: var(--c-cream);
-}
-
-.p-tab-summary {
-  margin-top: 4px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  font-weight: 500;
-  color: var(--c-paper-muted);
-}
-
-.process-step-tab.is-active .p-tab-summary {
-  color: var(--c-mist);
 }
 
 .process-stage-panel {
@@ -2926,18 +2914,6 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .process-tabs-bar {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .process-step-tab:nth-child(3n) {
-    border-right: none;
-  }
-
-  .process-step-tab:nth-child(-n+3) {
-    border-bottom: 1px solid var(--c-rule-light);
-  }
-
   .tea-compare-strip {
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
@@ -3559,9 +3535,9 @@ footer {
 
   .process-step-tab {
     min-height: 54px;
-    padding: 12px 10px;
-    align-items: flex-start;
-    text-align: left;
+    padding: 12px 8px;
+    align-items: center;
+    text-align: center;
   }
 
   .process-step-tab:nth-child(3n) {
@@ -3574,12 +3550,6 @@ footer {
 
   .p-tab-name {
     font-size: 16px;
-  }
-
-  .p-tab-summary {
-    font-size: 11.5px;
-    line-height: 1.42;
-    margin-top: 3px;
   }
 
   .process-stage-panel {
@@ -3773,11 +3743,6 @@ footer {
 
   .steep-chips {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .p-tab-summary {
-    font-size: 11px;
-    line-height: 1.38;
   }
 }
 
