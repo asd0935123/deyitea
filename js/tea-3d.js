@@ -770,6 +770,7 @@ class TeaSoundEngine {
 class TeaCraftExperience {
   constructor(sectionEl) {
     this.sectionEl = sectionEl;
+    sectionEl.dataset.tea3dReady = 'true';
     this.stageWrapEl = sectionEl.querySelector('#tea3d-stage-wrap');
     this.canvasShell = sectionEl.querySelector('.tea3d-canvas-shell');
     this.canvas = sectionEl.querySelector('#tea3d-canvas');
@@ -926,6 +927,10 @@ class TeaCraftExperience {
       if (this.canvasShell) {
         this.canvasShell.hidden = true;
       }
+      const hudTop = this.sectionEl.querySelector('.tea3d-hud-top');
+      if (hudTop) hudTop.hidden = true;
+      const controlsDock = this.sectionEl.querySelector('.tea3d-controls-dock');
+      if (controlsDock) controlsDock.hidden = true;
     }
   }
 

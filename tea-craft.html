@@ -249,10 +249,10 @@
             </div>
           </div>
 
-          <!-- WebGL 不支援時之優雅降級說明 -->
+          <!-- WebGL 不支援或 CDN 載入逾時之優雅降級說明 -->
           <div class="tea3d-fallback" id="tea3d-fallback">
-            <h3>您的瀏覽器目前未啟用 3D WebGL 圖形加速</h3>
-            <p>以下為德億茶莊杉林溪高山烏龍茶五道完整製茶工藝流程：</p>
+            <h3 id="tea3d-fallback-title">您的瀏覽器目前未啟用 3D WebGL 圖形加速</h3>
+            <p id="tea3d-fallback-desc">以下為德億茶莊杉林溪高山烏龍茶五道完整製茶工藝流程：</p>
             <ol>
               <li>採菁：在杉林溪茶樹壟手工採摘一心二葉鮮嫩茶梢，保留葉脈完整。</li>
               <li>遮雨棚萎凋：在遮雨黑網棚場拉動萎凋棚布左右擺盪，讓茶菁均勻走水並帶出清雅花香。</li>
@@ -260,6 +260,7 @@
               <li>布球團揉：將茶葉包裹棉布放入平揉機壓揉成緊結半球顆粒，再移至竹箕散熱解塊。</li>
               <li>焙籠乾燥：覆於竹篾焙籠上文火慢烘至含水量 4% 以下，造就輕焙清香或熟香熟果風味。</li>
             </ol>
+            <button type="button" class="tea3d-fallback-retry" id="tea3d-fallback-retry" hidden>重新嘗試載入 3D 場景</button>
           </div>
 
           <!-- 底部即時進度條與各關卡專用控制列 -->

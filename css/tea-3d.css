@@ -4,9 +4,41 @@
    ========================================= */
 
 #tea-craft-3d {
-  background-color: var(--c-paper, #f7f6f2);
-  color: var(--c-paper-ink, #142630);
   padding: 56px 0 84px;
+  --t3d-ink: var(--c-paper-ink, #142630);
+  --t3d-cream: var(--c-cream, #fbf6ed);
+  --t3d-copper-deep: var(--c-copper-deep, #8f4318);
+  --t3d-copper-deep-hover: var(--c-copper-deep-hover, #743410);
+  --t3d-copper-bright: var(--c-copper-bright, #d99559);
+  --t3d-copper-bright-hover: var(--c-copper-bright-hover, #e5a870);
+  --t3d-copper-on-dark: var(--c-copper-on-dark, #e5a36a);
+  --t3d-paper: var(--c-paper, #f7f6f2);
+  --t3d-paper-warm: var(--c-paper-warm, #efece3);
+  --t3d-paper-spec: var(--c-paper-spec, #f4f1ea);
+  --t3d-paper-th: var(--c-paper-th, #e4dfd4);
+  --t3d-card: var(--c-surface-card, #ffffff);
+  --t3d-muted: var(--c-paper-muted, #455963);
+  --t3d-teal: var(--c-teal, #284756);
+  --t3d-teal-deep: var(--c-teal-deep, #1d3541);
+  --t3d-teal-night: var(--c-teal-night, #0e1c24);
+  --t3d-cream-soft: var(--c-cream-soft, #edeacc);
+  --t3d-mist: var(--c-mist, #d2e1e6);
+  --t3d-status-dot: var(--c-status-open-dot, #67d170);
+  --t3d-liquor-roasted: var(--c-swatch-roasted, #c4762a);
+  --t3d-stage-top: #dce8e7;
+  --t3d-stage-mid: #edf2ee;
+  --t3d-stage-bot: #dde6df;
+  --t3d-done-bg: #e4ede6;
+  --t3d-done-ink: #1f5c2e;
+  --t3d-toast-ok-bg: #1c4c2a;
+  --t3d-toast-ok-border: #cde8d5;
+  --t3d-band-green: #93e29a;
+  --t3d-band-light: #e3db84;
+  --t3d-roast-hot: #e27844;
+  --t3d-hold-active: #f2be86;
+  --t3d-liquor-light: #d8c958;
+  background-color: var(--t3d-paper);
+  color: var(--t3d-ink);
   border-bottom: 1px solid rgba(20, 38, 48, 0.22);
 }
 
@@ -31,7 +63,7 @@
   font-family: var(--f-serif, 'Noto Serif TC', Georgia, serif);
   font-size: clamp(26px, 2.7vw, 36px);
   font-weight: 900;
-  color: #142630;
+  color: var(--t3d-ink);
   line-height: 1.28;
   letter-spacing: 0.04em;
   text-wrap: balance;
@@ -41,15 +73,15 @@
   max-width: 46ch;
   font-size: 15px;
   line-height: 1.75;
-  color: #455963;
+  color: var(--t3d-muted);
 }
 
 /* 6-Step Progress Navigation (5 Craft Steps + Finale) */
 #tea-craft-3d .tea3d-steps-nav {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
-  border: 1.5px solid #142630;
-  background: #efece3;
+  border: 1.5px solid var(--t3d-ink);
+  background: var(--t3d-paper-warm);
   margin-bottom: 20px;
 }
 
@@ -72,26 +104,26 @@
 }
 
 #tea-craft-3d .tea3d-step-btn:hover {
-  background: #ffffff;
+  background: var(--t3d-card);
 }
 
 #tea-craft-3d .tea3d-step-btn.is-active {
-  background: #142630;
-  color: #fbf6ed;
+  background: var(--t3d-ink);
+  color: var(--t3d-cream);
 }
 
 #tea-craft-3d .tea3d-step-btn.is-done {
-  background: #e4ede6;
+  background: var(--t3d-done-bg);
 }
 
 #tea-craft-3d .tea3d-step-btn.is-done.is-active {
-  background: #142630;
+  background: var(--t3d-ink);
 }
 
 #tea-craft-3d .tea3d-step-index {
   font-size: 12px;
   font-weight: 700;
-  color: #8f4318;
+  color: var(--t3d-copper-deep);
   letter-spacing: 0.06em;
   display: flex;
   align-items: center;
@@ -100,34 +132,34 @@
 }
 
 #tea-craft-3d .tea3d-step-btn.is-active .tea3d-step-index {
-  color: #e5a36a;
+  color: var(--t3d-copper-on-dark);
 }
 
 #tea-craft-3d .tea3d-step-btn.is-done .tea3d-step-index {
-  color: #1f5c2e;
+  color: var(--t3d-done-ink);
 }
 
 #tea-craft-3d .tea3d-step-btn.is-done.is-active .tea3d-step-index {
-  color: #e5a36a;
+  color: var(--t3d-copper-on-dark);
 }
 
 #tea-craft-3d .tea3d-step-name {
   font-family: var(--f-serif, 'Noto Serif TC', Georgia, serif);
   font-size: 17px;
   font-weight: 900;
-  color: #142630;
+  color: var(--t3d-ink);
   line-height: 1.25;
 }
 
 #tea-craft-3d .tea3d-step-btn.is-active .tea3d-step-name {
-  color: #fbf6ed;
+  color: var(--t3d-cream);
 }
 
 /* Main 3D Stage Frame */
 #tea-craft-3d .tea3d-stage-wrap {
   position: relative;
-  border: 1.5px solid #142630;
-  background: #efece3;
+  border: 1.5px solid var(--t3d-ink);
+  background: var(--t3d-paper-warm);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -138,7 +170,7 @@
   width: 100%;
   height: 540px;
   min-height: 400px;
-  background: linear-gradient(180deg, #dce8e7 0%, #edf2ee 56%, #dde6df 100%);
+  background: linear-gradient(180deg, var(--t3d-stage-top) 0%, var(--t3d-stage-mid) 56%, var(--t3d-stage-bot) 100%);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -182,9 +214,9 @@
   pointer-events: auto;
   max-width: 470px;
   background: rgba(251, 246, 237, 0.96);
-  border: 1.5px solid #142630;
+  border: 1.5px solid var(--t3d-ink);
   padding: 12px 16px;
-  color: #142630;
+  color: var(--t3d-ink);
   border-radius: 4px;
 }
 
@@ -200,20 +232,20 @@
   font-family: var(--f-serif, 'Noto Serif TC', Georgia, serif);
   font-size: 16px;
   font-weight: 900;
-  color: #8f4318;
+  color: var(--t3d-copper-deep);
 }
 
 #tea-craft-3d .tea3d-prompt-count {
   font-size: 13px;
   font-weight: 700;
-  color: #284756;
+  color: var(--t3d-teal);
   font-variant-numeric: tabular-nums;
 }
 
 #tea-craft-3d .tea3d-prompt-text {
   font-size: 14.5px;
   line-height: 1.55;
-  color: #142630;
+  color: var(--t3d-ink);
   font-weight: 600;
 }
 
@@ -230,9 +262,9 @@
 #tea-craft-3d .tea3d-assist-btn,
 #tea-craft-3d .tea3d-reset-step-btn {
   appearance: none;
-  border: 1.5px solid #142630;
+  border: 1.5px solid var(--t3d-ink);
   background: rgba(251, 246, 237, 0.95);
-  color: #142630;
+  color: var(--t3d-ink);
   min-height: 44px;
   padding: 10px 14px;
   border-radius: 4px;
@@ -249,22 +281,22 @@
 }
 
 #tea-craft-3d .tea3d-sound-btn .tea3d-sound-icon {
-  color: #8f4318;
+  color: var(--t3d-copper-deep);
   flex-shrink: 0;
 }
 
 #tea-craft-3d .tea3d-sound-btn:hover .tea3d-sound-icon {
-  color: #fbf6ed;
+  color: var(--t3d-cream);
 }
 
 #tea-craft-3d .tea3d-sound-btn.is-muted {
-  background: #efece3;
-  color: #455963;
+  background: var(--t3d-paper-warm);
+  color: var(--t3d-muted);
   border-color: rgba(20, 38, 48, 0.45);
 }
 
 #tea-craft-3d .tea3d-sound-btn.is-muted .tea3d-sound-icon {
-  color: #455963;
+  color: var(--t3d-muted);
 }
 
 #tea-craft-3d .tea3d-sound-btn.is-muted .sound-wave-path {
@@ -274,8 +306,8 @@
 #tea-craft-3d .tea3d-sound-btn:hover,
 #tea-craft-3d .tea3d-assist-btn:hover,
 #tea-craft-3d .tea3d-reset-step-btn:hover {
-  background: #142630;
-  color: #fbf6ed;
+  background: var(--t3d-ink);
+  color: var(--t3d-cream);
 }
 
 /* Center Action Toast */
@@ -284,9 +316,9 @@
   left: 50%;
   bottom: 18px;
   transform: translate(-50%, 8px);
-  background: #142630;
-  color: #fbf6ed;
-  border: 1.5px solid #d99559;
+  background: var(--t3d-ink);
+  color: var(--t3d-cream);
+  border: 1.5px solid var(--t3d-copper-bright);
   padding: 9px 18px;
   border-radius: 4px;
   font-size: 14px;
@@ -307,15 +339,15 @@
 }
 
 #tea-craft-3d .tea3d-toast.is-warn {
-  background: #743410;
-  border-color: #fbf6ed;
-  color: #fbf6ed;
+  background: var(--t3d-copper-deep-hover);
+  border-color: var(--t3d-cream);
+  color: var(--t3d-cream);
 }
 
 #tea-craft-3d .tea3d-toast.is-success {
-  background: #1c4c2a;
-  border-color: #cde8d5;
-  color: #fbf6ed;
+  background: var(--t3d-toast-ok-bg);
+  border-color: var(--t3d-toast-ok-border);
+  color: var(--t3d-cream);
 }
 
 /* Visual Circle Guide for Step 4 Rolling */
@@ -342,12 +374,12 @@
 
 #tea-craft-3d .tea3d-circle-guide-label {
   background: rgba(251, 246, 237, 0.92);
-  border: 1px solid #142630;
+  border: 1px solid var(--t3d-ink);
   padding: 4px 10px;
   border-radius: 4px;
   font-size: 13px;
   font-weight: 700;
-  color: #142630;
+  color: var(--t3d-ink);
 }
 
 /* Finale Overlay Card inside Stage */
@@ -357,9 +389,9 @@
   bottom: 92px;
   width: min(390px, calc(100% - 44px));
   background: rgba(251, 246, 237, 0.97);
-  border: 1.5px solid #142630;
+  border: 1.5px solid var(--t3d-ink);
   padding: 20px 22px;
-  color: #142630;
+  color: var(--t3d-ink);
   display: none;
   flex-direction: column;
   gap: 12px;
@@ -383,7 +415,7 @@
   font-family: var(--f-serif, 'Noto Serif TC', Georgia, serif);
   font-size: 20px;
   font-weight: 900;
-  color: #142630;
+  color: var(--t3d-ink);
 }
 
 #tea-craft-3d .tea3d-finale-pill {
@@ -392,10 +424,10 @@
   gap: 6px;
   padding: 4px 10px;
   border: 1px solid rgba(20, 38, 48, 0.35);
-  background: #ffffff;
+  background: var(--t3d-card);
   font-size: 12.5px;
   font-weight: 700;
-  color: #142630;
+  color: var(--t3d-ink);
   white-space: nowrap;
 }
 
@@ -407,29 +439,29 @@
 }
 
 #tea-craft-3d .tea3d-finale-dot.is-light {
-  background: #d8c958;
+  background: var(--t3d-liquor-light);
 }
 
 #tea-craft-3d .tea3d-finale-dot.is-roasted {
-  background: #c4762a;
+  background: var(--t3d-liquor-roasted);
 }
 
 #tea-craft-3d .tea3d-finale-desc {
   font-size: 14px;
   line-height: 1.65;
-  color: #142630;
+  color: var(--t3d-ink);
 }
 
 #tea-craft-3d .tea3d-finale-recommend {
   font-size: 13.5px;
   line-height: 1.6;
-  background: #efece3;
+  background: var(--t3d-paper-warm);
   padding: 10px 12px;
-  color: #142630;
+  color: var(--t3d-ink);
 }
 
 #tea-craft-3d .tea3d-finale-recommend strong {
-  color: #8f4318;
+  color: var(--t3d-copper-deep);
 }
 
 #tea-craft-3d .tea3d-finale-actions {
@@ -444,9 +476,9 @@
   align-items: center;
   justify-content: center;
   padding: 11px 14px;
-  background: #8f4318;
-  color: #fbf6ed;
-  border: 1px solid #8f4318;
+  background: var(--t3d-copper-deep);
+  color: var(--t3d-cream);
+  border: 1px solid var(--t3d-copper-deep);
   border-radius: 4px;
   font-size: 14px;
   font-weight: 800;
@@ -456,15 +488,15 @@
 }
 
 #tea-craft-3d .tea3d-cta-inquiry:hover {
-  background: #743410;
+  background: var(--t3d-copper-deep-hover);
 }
 
 #tea-craft-3d .tea3d-btn-replay {
   appearance: none;
   padding: 11px 14px;
-  background: #ffffff;
-  color: #142630;
-  border: 1px solid #142630;
+  background: var(--t3d-card);
+  color: var(--t3d-ink);
+  border: 1px solid var(--t3d-ink);
   border-radius: 4px;
   font-size: 13.5px;
   font-weight: 700;
@@ -472,14 +504,14 @@
 }
 
 #tea-craft-3d .tea3d-btn-replay:hover {
-  background: #efece3;
+  background: var(--t3d-paper-warm);
 }
 
 /* Interactive Controls Dock below 3D Viewport */
 #tea-craft-3d .tea3d-controls-dock {
-  background: #1d3541;
-  color: #fbf6ed;
-  border-top: 1.5px solid #142630;
+  background: var(--t3d-teal-deep);
+  color: var(--t3d-cream);
+  border-top: 1.5px solid var(--t3d-ink);
   padding: 18px 22px;
   display: flex;
   flex-direction: column;
@@ -496,14 +528,14 @@
 #tea-craft-3d .tea3d-meter-label {
   font-size: 14px;
   font-weight: 700;
-  color: #edeacc;
+  color: var(--t3d-cream-soft);
   white-space: nowrap;
 }
 
 #tea-craft-3d .tea3d-meter-value {
   font-size: 14px;
   font-weight: 700;
-  color: #e5a36a;
+  color: var(--t3d-copper-on-dark);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -511,7 +543,7 @@
 #tea-craft-3d .tea3d-progress-track {
   position: relative;
   height: 16px;
-  background: #0e1c24;
+  background: var(--t3d-teal-night);
   border: 1px solid rgba(237, 234, 204, 0.3);
   border-radius: 4px;
   overflow: hidden;
@@ -532,8 +564,8 @@
   left: 40%;
   width: 20%;
   background: rgba(217, 149, 89, 0.36);
-  border-left: 1px dashed #e5a36a;
-  border-right: 1px dashed #e5a36a;
+  border-left: 1px dashed var(--t3d-copper-on-dark);
+  border-right: 1px dashed var(--t3d-copper-on-dark);
 }
 
 #tea-craft-3d .tea3d-sweetspot-band.is-panfire {
@@ -541,8 +573,8 @@
   left: 55%;
   width: 30%;
   background: rgba(103, 209, 112, 0.25);
-  border-left: 1px dashed #93e29a;
-  border-right: 1px dashed #93e29a;
+  border-left: 1px dashed var(--t3d-band-green);
+  border-right: 1px dashed var(--t3d-band-green);
 }
 
 #tea-craft-3d .tea3d-sweetspot-band.is-roast-light {
@@ -550,7 +582,7 @@
   left: 60%;
   width: 18%;
   background: rgba(216, 201, 88, 0.28);
-  border-left: 1px dashed #e3db84;
+  border-left: 1px dashed var(--t3d-band-light);
 }
 
 #tea-craft-3d .tea3d-sweetspot-band.is-roast-deep {
@@ -558,7 +590,7 @@
   left: 79%;
   width: 13%;
   background: rgba(217, 149, 89, 0.36);
-  border-right: 1px dashed #e5a36a;
+  border-right: 1px dashed var(--t3d-copper-on-dark);
 }
 
 #tea-craft-3d .tea3d-progress-fill {
@@ -567,17 +599,17 @@
   width: 100%;
   transform: scaleX(0);
   transform-origin: left center;
-  background: #d99559;
+  background: var(--t3d-copper-bright);
   z-index: 2;
   transition: transform 0.14s ease-out, background 0.2s ease;
 }
 
 #tea-craft-3d .tea3d-progress-fill.is-complete {
-  background: #67d170;
+  background: var(--t3d-status-dot);
 }
 
 #tea-craft-3d .tea3d-progress-fill.is-hot {
-  background: #e27844;
+  background: var(--t3d-roast-hot);
 }
 
 /* Step-specific Controls Row */
@@ -611,21 +643,21 @@
   display: flex;
   justify-content: space-between;
   font-size: 13.5px;
-  color: #d2e1e6;
+  color: var(--t3d-mist);
 }
 
 #tea-craft-3d .tea3d-range {
   width: 100%;
-  accent-color: #d99559;
+  accent-color: var(--t3d-copper-bright);
   height: 8px;
   cursor: pointer;
 }
 
 #tea-craft-3d .tea3d-hold-btn {
   appearance: none;
-  background: #d99559;
-  color: #142630;
-  border: 1.5px solid #d99559;
+  background: var(--t3d-copper-bright);
+  color: var(--t3d-ink);
+  border: 1.5px solid var(--t3d-copper-bright);
   padding: 12px 24px;
   border-radius: 4px;
   font-size: 15px;
@@ -639,17 +671,17 @@
 }
 
 #tea-craft-3d .tea3d-hold-btn:hover {
-  background: #e5a870;
+  background: var(--t3d-copper-bright-hover);
 }
 
 #tea-craft-3d .tea3d-hold-btn.is-holding {
-  background: #f2be86;
+  background: var(--t3d-hold-active);
   transform: scale(0.98);
 }
 
 #tea-craft-3d .tea3d-subhint {
   font-size: 13.5px;
-  color: #d2e1e6;
+  color: var(--t3d-mist);
   line-height: 1.5;
 }
 
@@ -661,9 +693,9 @@
 
 #tea-craft-3d .tea3d-btn-confirm-roast {
   appearance: none;
-  background: #d99559;
-  color: #142630;
-  border: 1px solid #d99559;
+  background: var(--t3d-copper-bright);
+  color: var(--t3d-ink);
+  border: 1px solid var(--t3d-copper-bright);
   padding: 10px 18px;
   border-radius: 4px;
   font-size: 14px;
@@ -672,13 +704,13 @@
 }
 
 #tea-craft-3d .tea3d-btn-confirm-roast:hover {
-  background: #e5a870;
+  background: var(--t3d-copper-bright-hover);
 }
 
 #tea-craft-3d .tea3d-btn-secondary {
   appearance: none;
-  background: #142630;
-  color: #fbf6ed;
+  background: var(--t3d-ink);
+  color: var(--t3d-cream);
   border: 1px solid rgba(237, 234, 204, 0.45);
   padding: 10px 16px;
   border-radius: 4px;
@@ -688,14 +720,14 @@
 }
 
 #tea-craft-3d .tea3d-btn-secondary:hover {
-  background: #284756;
+  background: var(--t3d-teal);
 }
 
 /* Knowledge Card below Stage */
 #tea-craft-3d .tea3d-knowledge-card {
   margin-top: 20px;
-  background: #ffffff;
-  border: 1.5px solid #142630;
+  background: var(--t3d-card);
+  border: 1.5px solid var(--t3d-ink);
   padding: 24px 28px;
   display: grid;
   grid-template-columns: 1.4fr auto;
@@ -707,25 +739,25 @@
   font-family: var(--f-serif, 'Noto Serif TC', Georgia, serif);
   font-size: 20px;
   font-weight: 900;
-  color: #142630;
+  color: var(--t3d-ink);
   margin-bottom: 8px;
 }
 
 #tea-craft-3d .tea3d-k-body {
   font-size: 15.5px;
   line-height: 1.8;
-  color: #142630;
+  color: var(--t3d-ink);
   max-width: 66ch;
 }
 
 #tea-craft-3d .tea3d-k-effect {
   margin-top: 8px;
   font-size: 14px;
-  color: #455963;
+  color: var(--t3d-muted);
 }
 
 #tea-craft-3d .tea3d-k-effect strong {
-  color: #8f4318;
+  color: var(--t3d-copper-deep);
 }
 
 #tea-craft-3d .tea3d-k-actions {
@@ -745,9 +777,9 @@
 
 #tea-craft-3d .tea3d-prev-btn {
   appearance: none;
-  background: #efece3;
-  color: #142630;
-  border: 1px solid #142630;
+  background: var(--t3d-paper-warm);
+  color: var(--t3d-ink);
+  border: 1px solid var(--t3d-ink);
   padding: 13px 18px;
   border-radius: 4px;
   font-size: 14.5px;
@@ -758,7 +790,7 @@
 }
 
 #tea-craft-3d .tea3d-prev-btn:hover {
-  background: #e4dfd4;
+  background: var(--t3d-paper-th);
 }
 
 #tea-craft-3d .tea3d-prev-btn[hidden] {
@@ -767,9 +799,9 @@
 
 #tea-craft-3d .tea3d-next-btn {
   appearance: none;
-  background: #8f4318;
-  color: #fbf6ed;
-  border: 1px solid #8f4318;
+  background: var(--t3d-copper-deep);
+  color: var(--t3d-cream);
+  border: 1px solid var(--t3d-copper-deep);
   padding: 13px 22px;
   border-radius: 4px;
   font-size: 15px;
@@ -780,12 +812,12 @@
 }
 
 #tea-craft-3d .tea3d-next-btn:hover:not(:disabled) {
-  background: #743410;
+  background: var(--t3d-copper-deep-hover);
 }
 
 #tea-craft-3d .tea3d-next-btn:disabled {
-  background: #efece3;
-  color: #455963;
+  background: var(--t3d-paper-warm);
+  color: var(--t3d-muted);
   border-color: rgba(20, 38, 48, 0.28);
   cursor: not-allowed;
 }
@@ -794,8 +826,8 @@
 #tea-craft-3d .tea3d-fallback {
   display: none;
   padding: 36px 28px;
-  background: #f4f1ea;
-  color: #142630;
+  background: var(--t3d-paper-spec);
+  color: var(--t3d-ink);
   border-top: 1px solid rgba(20, 38, 48, 0.2);
 }
 
@@ -815,15 +847,43 @@
   font-size: 15px;
 }
 
+#tea-craft-3d .tea3d-fallback-retry {
+  margin-top: 16px;
+  appearance: none;
+  min-height: 44px;
+  padding: 10px 18px;
+  background: var(--t3d-copper-deep);
+  color: var(--t3d-cream);
+  border: 1px solid var(--t3d-copper-deep);
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+#tea-craft-3d .tea3d-fallback-retry:hover {
+  background: var(--t3d-copper-deep-hover);
+}
+
+#tea-craft-3d .tea3d-fallback-retry[hidden] {
+  display: none;
+}
+
+#tea-craft-3d .tea3d-hud-top[hidden],
+#tea-craft-3d .tea3d-controls-dock[hidden] {
+  display: none;
+}
+
 /* Keyboard / Screen-reader focus visibility */
 #tea-craft-3d :is(button, a, input):focus-visible {
-  outline: 2px solid var(--c-copper-deep, #8f4318);
+  outline: 2px solid var(--t3d-copper-deep);
   outline-offset: 2px;
 }
 
 #tea-craft-3d .tea3d-controls-dock :is(button, a, input):focus-visible,
 #tea-craft-3d .tea3d-step-btn.is-active:focus-visible {
-  outline-color: var(--c-copper-bright, #d99559);
+  outline-color: var(--t3d-copper-bright);
 }
 
 /* =========================================
@@ -865,8 +925,8 @@
     pointer-events: auto;
     flex-direction: column;
     align-items: stretch;
-    background: #f4f1ea;
-    border-bottom: 1.5px solid #142630;
+    background: var(--t3d-paper-spec);
+    border-bottom: 1.5px solid var(--t3d-ink);
     padding: 12px 14px;
     gap: 10px;
   }

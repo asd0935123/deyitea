@@ -313,6 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const procM2 = document.getElementById('proc-m2-val');
   const procM3 = document.getElementById('proc-m3-val');
 
+  let procEnterTimer = null;
   procTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const idx = Number(tab.getAttribute('data-step'));
@@ -335,6 +336,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (procM1) procM1.textContent = step.m1;
       if (procM2) procM2.textContent = step.m2;
       if (procM3) procM3.textContent = step.m3;
+
+      if (procPanel) {
+        procPanel.classList.remove('is-stage-entering');
+        void procPanel.offsetWidth;
+        procPanel.classList.add('is-stage-entering');
+        if (procEnterTimer) window.clearTimeout(procEnterTimer);
+        procEnterTimer = window.setTimeout(() => {
+          procPanel.classList.remove('is-stage-entering');
+        }, 360);
+      }
     });
   });
   setupTablistKeyboard(procTabs);
@@ -374,6 +385,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const bpRefillNum = document.getElementById('bp-refill-num');
   const bpRefillDesc = document.getElementById('bp-refill-desc');
 
+  let paramsEnterTimer = null;
   vesselBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-vessel');
@@ -398,6 +410,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bpTimeDesc) bpTimeDesc.textContent = cfg.timeDesc;
       if (bpRefillNum) bpRefillNum.textContent = cfg.refillNum;
       if (bpRefillDesc) bpRefillDesc.textContent = cfg.refillDesc;
+
+      if (brewingParamsGrid) {
+        brewingParamsGrid.classList.remove('is-params-entering');
+        void brewingParamsGrid.offsetWidth;
+        brewingParamsGrid.classList.add('is-params-entering');
+        if (paramsEnterTimer) window.clearTimeout(paramsEnterTimer);
+        paramsEnterTimer = window.setTimeout(() => {
+          brewingParamsGrid.classList.remove('is-params-entering');
+        }, 420);
+      }
     });
   });
   setupTablistKeyboard(vesselBtns);
@@ -409,6 +431,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const timerStartBtn = document.getElementById('btn-timer-start');
   const timerResetBtn = document.getElementById('btn-timer-reset');
   const timerSoundBtn = document.getElementById('btn-timer-sound');
+  const timerProgressBar = document.getElementById('timer-progress-bar');
+  const timerClockFace = document.getElementById('timer-clock-face');
+
+  const setTimerProgress = (ratio) => {
+    if (!timerProgressBar) return;
+    const clamped = Math.max(0, Math.min(1, ratio));
+    timerProgressBar.style.transform = `scaleX(${clamped.toFixed(4)})`;
+  };
 
   let selectedChipIdx = 0;
   let selectedSeconds = 50;
@@ -492,6 +522,8 @@ document.addEventListener('DOMContentLoaded', () => {
     selectedLabel = chip.getAttribute('data-label') || `第 ${idx + 1} 泡`;
     remainingSeconds = selectedSeconds;
     renderTimerClock();
+    setTimerProgress(1);
+    if (timerClockFace) timerClockFace.classList.remove('is-done');
 
     if (timerStartBtn) timerStartBtn.textContent = '開始計時';
     if (announce && timerStatus) {
@@ -503,6 +535,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const startCountdown = () => {
     stopTimer();
     deadlineMs = Date.now() + remainingSeconds * 1000;
+    if (timerClockFace) timerClockFace.classList.remove('is-done');
+    setTimerProgress(remainingSeconds / selectedSeconds);
     if (timerStartBtn) timerStartBtn.textContent = '暫停計時';
     if (timerStatus) {
       timerStatus.className = 'timer-status-line';
@@ -510,13 +544,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const tick = () => {
-      const nextRemaining = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
+      const remainMs = Math.max(0, deadlineMs - Date.now());
+      setTimerProgress(remainMs / (selectedSeconds * 1000));
+      const nextRemaining = Math.max(0, Math.ceil(remainMs / 1000));
       if (nextRemaining !== remainingSeconds) {
         remainingSeconds = nextRemaining;
         renderTimerClock();
       }
       if (nextRemaining <= 0) {
         stopTimer();
+        setTimerProgress(0);
+        if (timerClockFace) timerClockFace.classList.add('is-done');
         playBrewChime();
         const nextIdx = selectedChipIdx + 1;
         if (nextIdx < steepChips.length) {
@@ -563,8 +601,9 @@ document.addEventListener('DOMContentLoaded', () => {
     timerStartBtn.addEventListener('click', () => {
       ensureAudioContext();
       if (timerInterval) {
-        const synced = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
-        remainingSeconds = synced;
+        const remainMs = Math.max(0, deadlineMs - Date.now());
+        remainingSeconds = Math.max(0, Math.ceil(remainMs / 1000));
+        setTimerProgress(remainMs / (selectedSeconds * 1000));
         renderTimerClock();
         stopTimer();
         timerStartBtn.textContent = '繼續計時';
@@ -596,6 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
       pendingNextIdx = -1;
       remainingSeconds = selectedSeconds;
       renderTimerClock();
+      setTimerProgress(1);
+      if (timerClockFace) timerClockFace.classList.remove('is-done');
       if (timerStartBtn) timerStartBtn.textContent = '開始計時';
       if (timerStatus) {
         timerStatus.className = 'timer-status-line';
@@ -1002,5 +1043,51 @@ document.addEventListener('DOMContentLoaded', () => {
         submitBtn.textContent = originalBtnText;
       }
     });
+  }
+
+  // 10. 3D Module CDN / Offline Resilience Guard (tea-craft.html only)
+  const tea3dSection = document.getElementById('tea-craft-3d');
+  if (tea3dSection) {
+    const fallbackEl = document.getElementById('tea3d-fallback');
+    const fallbackTitle = document.getElementById('tea3d-fallback-title');
+    const fallbackDesc = document.getElementById('tea3d-fallback-desc');
+    const retryBtn = document.getElementById('tea3d-fallback-retry');
+    const canvasShell = tea3dSection.querySelector('.tea3d-canvas-shell');
+    const hudTop = tea3dSection.querySelector('.tea3d-hud-top');
+    const controlsDock = tea3dSection.querySelector('.tea3d-controls-dock');
+
+    const showTea3dCdnFallback = () => {
+      if (tea3dSection.dataset.tea3dReady === 'true') return;
+      if (fallbackEl) fallbackEl.classList.add('is-visible');
+      if (canvasShell) canvasShell.hidden = true;
+      if (hudTop) hudTop.hidden = true;
+      if (controlsDock) controlsDock.hidden = true;
+      if (fallbackTitle) fallbackTitle.textContent = '目前無法連線載入 3D 製茶場景';
+      if (fallbackDesc) {
+        fallbackDesc.textContent = '可能是網路連線受限或外部 3D 元件載入逾時；您仍可閱讀下方完整五道製茶工藝流程，或點選下方按鈕重試：';
+      }
+      if (retryBtn) {
+        retryBtn.hidden = false;
+      }
+    };
+
+    if (retryBtn) {
+      retryBtn.addEventListener('click', () => {
+        window.location.reload();
+      });
+    }
+
+    window.addEventListener('error', (e) => {
+      const target = e && e.target;
+      if (target && target.tagName === 'SCRIPT' && String(target.src || '').includes('tea-3d.js')) {
+        showTea3dCdnFallback();
+      }
+    }, true);
+
+    window.setTimeout(() => {
+      if (tea3dSection.dataset.tea3dReady !== 'true') {
+        showTea3dCdnFallback();
+      }
+    }, 6000);
   }
 });

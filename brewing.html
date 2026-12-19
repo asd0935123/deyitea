@@ -153,7 +153,7 @@
     <!-- SUBPAGE HERO -->
     <section class="subpage-hero" aria-label="高山烏龍沖泡指南與出湯計時">
       <div class="container">
-        <h1 class="subpage-title">高山烏龍沖泡指南與出湯計時器</h1>
+        <h1 class="subpage-title">高山烏龍沖泡指南與<span class="text-nowrap">出湯計時器</span></h1>
         <p class="subpage-lead">買回家的杉林溪好茶，抓準滾燙水溫與出湯秒數就不會泡錯；可將本頁加入手機書籤，泡茶時直接點選倒數。</p>
       </div>
     </section>
@@ -219,9 +219,12 @@
               <button type="button" class="steep-chip tabular-nums" aria-pressed="false" data-seconds="125" data-label="第 6 泡">第 6 泡 (125s)</button>
             </div>
 
-            <div class="timer-clock-face">
+            <div class="timer-clock-face" id="timer-clock-face">
               <div class="timer-clock-digits tabular-nums" id="timer-display">00:50</div>
               <div class="timer-status-line" id="timer-status" role="status" aria-live="polite">已選第 1 泡（50 秒），注入沸水後按下開始</div>
+              <div class="timer-progress-track" aria-hidden="true">
+                <div class="timer-progress-bar" id="timer-progress-bar"></div>
+              </div>
             </div>
 
             <div class="timer-controls">
