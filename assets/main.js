@@ -266,41 +266,66 @@ document.addEventListener('DOMContentLoaded', () => {
       title: '01 · 採菁 — 離枝留嫩，守住葉片完整',
       desc: '清晨露水退去後，茶工嚴選採摘一心二葉鮮嫩茶菁，維持葉片完整無損，不帶老梗與過多雨水，為後續清香走水打下乾淨底子。',
       impact: '葉片完整未壓傷，茶湯就能保持清澈透亮、喝起來不雜不澀。',
+      m1Label: '採摘部位',
       m1: '一心二葉至一心三葉',
       m2: '露水退去後手工嫩採',
-      m3: '茶湯乾淨清亮、甘甜不雜'
+      m3: '茶湯乾淨清亮、甘甜不雜',
+      webp: 'assets/photos/step-1-pluck.webp',
+      jpg: 'assets/photos/step-1-pluck.jpg',
+      alt: '杉林溪高山茶園採茶工配戴斗笠手工採摘一心二葉茶菁',
+      caption: '實拍現場 · 高山茶坡手工嫩採一心二葉'
     },
     {
       title: '02 · 萎凋 — 陽光與室內靜置走水喚香',
       desc: '先經溫和日光萎凋散去表層多餘水分，再移入室內靜置並定時輕翻走水，使葉片緣微發酵轉化，喚醒高山茶特有的清揚花香。',
       impact: '走水夠均勻，熱水一沖下去才有天然蘭花香，而不是生青味。',
+      m1Label: '萎凋方式',
       m1: '日光萎凋 ＋ 室內靜置',
       m2: '逐次翻動、均勻消水',
-      m3: '激發高山茶細緻蘭花香氣'
+      m3: '激發高山茶細緻蘭花香氣',
+      webp: 'assets/photos/step-2-wither.webp',
+      jpg: 'assets/photos/step-2-wither.jpg',
+      alt: '竹編浪菁筒內部翻動翠綠烏龍茶菁進行走水萎凋',
+      caption: '實拍現場 · 竹編浪菁筒翻動走水喚醒花香'
     },
     {
       title: '03 · 炒菁 — 高溫鎖鮮，封存山嵐果膠',
       desc: '在最佳發酵時刻以適度高溫炒菁停止酵素作用，妥善鎖住茶葉翠綠鮮活與天然果膠質，徹底去除生青草味，留存清爽甘醇。',
       impact: '決定一杯茶「青不青、甜不甜」的分水嶺，也是耐泡甜度的來源。',
+      m1Label: '殺菁方式',
       m1: '適度高溫鍋炒止酵',
       m2: '去除青氣、留住果膠',
-      m3: '保留鮮活翠綠與清甜口感'
+      m3: '保留鮮活翠綠與清甜口感',
+      webp: 'assets/photos/step-3-panfire.webp',
+      jpg: 'assets/photos/step-3-panfire.jpg',
+      alt: '製茶廠內三台不鏽鋼滾筒式炒菁機與大竹篩中翠綠殺菁茶葉',
+      caption: '實拍現場 · 高溫滾筒式炒菁機殺菁出鍋'
     },
     {
       title: '04 · 揉捻 — 布球團揉成緊實半球顆粒',
       desc: '將茶葉包入棉布反覆整形與壓揉，逐步揉緊成飽滿勻稱的半球型顆粒，適度破壞葉表細胞組織，讓滋味封存於顆粒之中。',
       impact: '緊實度越均勻，第一泡慢慢展開、連泡六至八次都還有喉韻。',
+      m1Label: '揉捻方式',
       m1: '多次反覆布球團揉',
       m2: '外型緊結飽滿半球狀',
-      m3: '香氣與茶湯層次穩定釋放'
+      m3: '香氣與茶湯層次穩定釋放',
+      webp: 'assets/photos/step-4-roll.webp',
+      jpg: 'assets/photos/step-4-roll.jpg',
+      alt: '緊實紮捆的白棉布團揉茶球特寫',
+      caption: '實拍現場 · 白棉布緊紮茶球反覆團揉塑形'
     },
     {
       title: '05 · 乾燥 — 慢火收乾含水量 4% 以下',
       desc: '最後透過低溫緩慢烘乾去除多餘水氣至含水量 4% 以下，鎖住高山純淨清香；若製作熟香烏龍則進一步以慢火精焙，轉出堅果熟果甘甜。',
       impact: '乾燥徹底加上真空四兩封存，即使放半年一年依然能泡出山頭甜韻。',
+      m1Label: '乾燥標準',
       m1: '含水量 4% 以下低溫封乾',
       m2: '春／冬茶輕焙 · 熟香中焙',
-      m3: '利於長久存放與穩定醇化'
+      m3: '利於長久存放與穩定醇化',
+      webp: 'assets/photos/step-5-dry.webp',
+      jpg: 'assets/photos/step-5-dry.jpg',
+      alt: '不鏽鋼履帶式熱風乾燥機網帶進料口上的墨綠烏龍茶乾',
+      caption: '實拍現場 · 不鏽鋼履帶熱風乾燥機均勻收乾'
     }
   ];
 
@@ -309,9 +334,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const procTitle = document.getElementById('proc-stage-title');
   const procDesc = document.getElementById('proc-stage-desc');
   const procImpact = document.getElementById('proc-stage-impact');
+  const procM1Label = document.getElementById('proc-m1-label');
   const procM1 = document.getElementById('proc-m1-val');
   const procM2 = document.getElementById('proc-m2-val');
   const procM3 = document.getElementById('proc-m3-val');
+  const procWebp = document.getElementById('proc-stage-webp');
+  const procImg = document.getElementById('proc-stage-img');
+  const procCaption = document.getElementById('proc-stage-caption');
 
   let procEnterTimer = null;
   procTabs.forEach((tab) => {
@@ -333,9 +362,16 @@ document.addEventListener('DOMContentLoaded', () => {
       if (procTitle) procTitle.textContent = step.title;
       if (procDesc) procDesc.textContent = step.desc;
       if (procImpact) procImpact.textContent = step.impact;
+      if (procM1Label && step.m1Label) procM1Label.textContent = step.m1Label;
       if (procM1) procM1.textContent = step.m1;
       if (procM2) procM2.textContent = step.m2;
       if (procM3) procM3.textContent = step.m3;
+      if (procWebp && step.webp) procWebp.setAttribute('srcset', step.webp);
+      if (procImg && step.jpg) {
+        procImg.setAttribute('src', step.jpg);
+        procImg.setAttribute('alt', step.alt || '');
+      }
+      if (procCaption && step.caption) procCaption.textContent = step.caption;
 
       if (procPanel) {
         procPanel.classList.remove('is-stage-entering');

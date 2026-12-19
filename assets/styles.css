@@ -1203,7 +1203,7 @@ button.compare-item.is-active {
   position: relative;
   display: grid;
   grid-template-columns: 200px 1fr;
-  gap: 24px;
+  gap: 0;
   align-items: stretch;
   margin-bottom: 48px;
   border: 1px solid var(--c-rule-dark);
@@ -1258,21 +1258,76 @@ button.compare-item.is-active {
 
 .terroir-art-wrap {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 16px;
+  flex-direction: column;
   overflow: hidden;
-  background: var(--c-teal-mid);
+  background: transparent;
 }
 
-.terroir-art-wrap img {
+.terroir-photo-figure {
   width: 100%;
-  max-height: 360px;
-  object-fit: contain;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.terroir-photo-figure img {
+  width: 100%;
+  flex: 1;
+  min-height: 340px;
+  max-height: 440px;
+  object-fit: cover;
   display: block;
-  mix-blend-mode: lighten;
-  -webkit-mask-image: radial-gradient(ellipse 86% 80% at 50% 50%, black 62%, transparent 98%);
-  mask-image: radial-gradient(ellipse 86% 80% at 50% 50%, black 62%, transparent 98%);
+}
+
+.terroir-photo-caption {
+  padding: 10px 16px;
+  background: var(--c-teal-dark);
+  color: var(--c-mist);
+  font-size: 13px;
+  font-weight: 600;
+  border-top: 1px solid var(--c-rule-dark);
+}
+
+.terroir-gallery-strip {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.terroir-gallery-card {
+  border: 1px solid var(--c-rule-dark);
+  background: var(--c-teal-dark);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.terroir-gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.terroir-gallery-card figcaption {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid var(--c-rule-dark);
+}
+
+.terroir-gallery-card strong {
+  color: var(--c-cream);
+  font-size: 14.5px;
+  font-weight: 700;
+}
+
+.terroir-gallery-card span {
+  color: var(--c-mist);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .origin-details-grid {
@@ -1405,10 +1460,10 @@ button.compare-item.is-active {
 
 .process-stage-panel {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1fr 1.05fr;
   gap: 36px;
   padding: 36px;
-  align-items: center;
+  align-items: start;
 }
 
 .process-stage-panel.is-stage-entering > * {
@@ -1452,6 +1507,39 @@ button.compare-item.is-active {
   font-size: 15px;
   color: var(--c-paper-ink);
   line-height: 1.65;
+}
+
+.process-stage-text-col {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.process-stage-text-col .process-stage-title,
+.process-stage-text-col .process-stage-desc {
+  margin-bottom: 0;
+}
+
+.process-stage-photo {
+  border: 1px solid var(--c-paper-ink);
+  background: var(--c-surface-card);
+  overflow: hidden;
+}
+
+.process-stage-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.process-photo-caption {
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--c-paper-muted);
+  background: var(--c-paper-spec);
+  border-top: 1px solid var(--c-rule-light);
 }
 
 .process-metrics-card {
@@ -2425,6 +2513,36 @@ footer {
   gap: 24px;
 }
 
+.home-estate-strip {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.home-estate-card {
+  border: 1px solid var(--c-rule-dark);
+  background: var(--c-teal-dark);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-estate-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.home-estate-caption {
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-mist);
+  border-top: 1px solid var(--c-rule-dark);
+}
+
 .explore-card {
   background: rgba(20, 38, 48, 0.58);
   border: 1px solid var(--c-rule-dark);
@@ -3295,6 +3413,40 @@ footer {
 
   .terroir-panorama-frame {
     grid-template-columns: 1fr;
+  }
+
+  .terroir-photo-figure img {
+    min-height: 220px;
+    max-height: 280px;
+  }
+
+  .terroir-gallery-strip {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .home-estate-strip {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+
+  .home-estate-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .home-estate-card:first-child img {
+    height: 175px;
+  }
+
+  .home-estate-card img {
+    height: 120px;
+  }
+
+  .home-estate-caption {
+    padding: 7px 10px;
+    font-size: 12px;
   }
 
   .altitude-ruler {

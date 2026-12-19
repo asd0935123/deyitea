@@ -171,7 +171,7 @@
           <p class="section-lead section-lead--on-dark">海拔與微氣候決定了一口茶湯的底氣。把產區的日照、土質與採摘條件攤開來看，好喝其實有跡可循。</p>
         </div>
 
-        <!-- Woodblock Topographic Exhibition + Vertical Altitude Ruler -->
+        <!-- Real Estate Photography Showcase + Vertical Altitude Ruler -->
         <div class="terroir-panorama-frame">
           <div class="altitude-ruler">
             <div class="ruler-top-stat">
@@ -185,10 +185,13 @@
             </ul>
           </div>
           <div class="terroir-art-wrap">
-            <picture>
-              <source srcset="assets/plates/terroir-shanlinxi.webp" type="image/webp">
-              <img src="assets/plates/terroir-shanlinxi.jpg" alt="南投杉林溪高海拔重巒山稜與杉林雲霧線刻版畫" width="1200" height="670" loading="lazy" decoding="async">
-            </picture>
+            <figure class="terroir-photo-figure">
+              <picture>
+                <source srcset="assets/photos/terroir-estate.webp" type="image/webp">
+                <img src="assets/photos/terroir-estate.jpg" alt="德億茶莊杉林溪高山實拍茶園，層層茶壟環抱在孟宗竹林與山嵐之間" width="1280" height="720" fetchpriority="high" decoding="async">
+              </picture>
+              <figcaption class="terroir-photo-caption">德億自家杉林溪茶園實拍 · 竹林與雲霧環抱之高山茶坡</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -217,6 +220,39 @@
               </div>
             </div>
           </div>
+        </div>
+
+        <div class="terroir-gallery-strip" aria-label="杉林溪茶園實景紀實">
+          <figure class="terroir-gallery-card">
+            <picture>
+              <source srcset="assets/photos/terroir-mist.webp" type="image/webp">
+              <img src="assets/photos/terroir-mist.jpg" alt="杉林溪高山溪谷午後雲霧湧上翠綠山巒" width="960" height="720" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>
+              <strong>午後雲霧漫谷</strong>
+              <span>海拔 1,600m 雲海微氣候</span>
+            </figcaption>
+          </figure>
+          <figure class="terroir-gallery-card">
+            <picture>
+              <source srcset="assets/photos/terroir-buds.webp" type="image/webp">
+              <img src="assets/photos/terroir-buds.jpg" alt="德億茶莊茶園中鮮綠肥厚的一心二葉烏龍茶嫩芽，遠景可見雲霧杉木林" width="960" height="720" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>
+              <strong>一心二葉鮮芽</strong>
+              <span>日夜溫差孕育肥厚翠綠嫩梢</span>
+            </figcaption>
+          </figure>
+          <figure class="terroir-gallery-card">
+            <picture>
+              <source srcset="assets/photos/step-1-pluck.webp" type="image/webp">
+              <img src="assets/photos/step-1-pluck.jpg" alt="杉林溪陡坡茶園中採茶人員配戴斗笠手工採摘鮮嫩茶菁" width="960" height="720" loading="lazy" decoding="async">
+            </picture>
+            <figcaption>
+              <strong>高山手工採菁</strong>
+              <span>沿茶壟逐株手工採摘嫩芽</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -254,29 +290,36 @@
           </div>
 
           <div class="process-stage-panel" id="process-stage-panel" role="tabpanel" aria-labelledby="proc-tab-0" aria-live="polite">
-            <div>
+            <div class="process-stage-text-col">
               <h3 class="process-stage-title" id="proc-stage-title">01 · 採菁 — 離枝留嫩，守住葉片完整</h3>
               <p class="process-stage-desc" id="proc-stage-desc">清晨露水退去後，茶工嚴選採摘一心二葉鮮嫩茶菁，維持葉片完整無損，不帶老梗與過多雨水，為後續清香走水打下乾淨底子。</p>
               <div class="process-impact-box">
                 <div class="process-impact-label">喝得到的差別</div>
                 <p class="process-impact-text" id="proc-stage-impact">葉片完整未壓傷，茶湯就能保持清澈透亮、喝起來不雜不澀。</p>
               </div>
+              <div class="process-metrics-card">
+                <div class="p-metric-row">
+                  <span id="proc-m1-label">採摘部位</span>
+                  <strong id="proc-m1-val">一心二葉至一心三葉</strong>
+                </div>
+                <div class="p-metric-row">
+                  <span>關鍵要求</span>
+                  <strong id="proc-m2-val">露水退去後手工嫩採</strong>
+                </div>
+                <div class="p-metric-row">
+                  <span>風味貢獻</span>
+                  <strong id="proc-m3-val">茶湯乾淨清亮、甘甜不雜</strong>
+                </div>
+              </div>
             </div>
 
-            <div class="process-metrics-card">
-              <div class="p-metric-row">
-                <span>採摘部位</span>
-                <strong id="proc-m1-val">一心二葉至一心三葉</strong>
-              </div>
-              <div class="p-metric-row">
-                <span>關鍵要求</span>
-                <strong id="proc-m2-val">露水退去後手工嫩採</strong>
-              </div>
-              <div class="p-metric-row">
-                <span>風味貢獻</span>
-                <strong id="proc-m3-val">茶湯乾淨清亮、甘甜不雜</strong>
-              </div>
-            </div>
+            <figure class="process-stage-photo">
+              <picture>
+                <source id="proc-stage-webp" srcset="assets/photos/step-1-pluck.webp" type="image/webp">
+                <img id="proc-stage-img" src="assets/photos/step-1-pluck.jpg" alt="杉林溪高山茶園採茶工配戴斗笠手工採摘一心二葉茶菁" width="960" height="720" loading="lazy" decoding="async">
+              </picture>
+              <figcaption class="process-photo-caption" id="proc-stage-caption">實拍現場 · 高山茶坡手工嫩採一心二葉</figcaption>
+            </figure>
           </div>
 
           <div class="process-all-summary" aria-label="五道工序一覽總表">
