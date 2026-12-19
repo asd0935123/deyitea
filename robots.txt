@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asd0935123.github.io/deyitea/sitemap.xml

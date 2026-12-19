@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const updateStoreStatus = () => {
     const statusText = document.getElementById('store-status-text');
     const statusDot = document.getElementById('store-status-dot');
+    const statusBadge = document.getElementById('store-status-badge');
     if (!statusText || !statusDot) return;
 
     const now = new Date();
@@ -19,45 +20,49 @@ document.addEventListener('DOMContentLoaded', () => {
       : '今日門市打烊 · 歡迎線上留單／明日盡快回覆';
     statusDot.classList.toggle('status-dot--open', isOpen);
     statusDot.classList.toggle('status-dot--closed', !isOpen);
+    if (statusBadge) {
+      statusBadge.classList.toggle('is-open', isOpen);
+      statusBadge.classList.toggle('is-closed', !isOpen);
+    }
   };
   updateStoreStatus();
 
   // 2. Hero Interactive Spec Sheet Switcher
   const HERO_TEA_DATA = {
     spring: {
-      name: '杉林溪烏龍 · 春茶',
+      name: '杉林溪高山烏龍 · 春茶',
       swatchClass: 'swatch--spring',
       liquorLabel: '湯色：蜜綠金黃',
-      altitude: '海拔 1,600m 以上 · 四兩 150g',
+      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
       roastLevel: '輕焙火',
       roastFlavor: '蘭花冷香清揚、茶湯滑順回甘生津',
       lastStep: '5 乾燥',
       highlightLast: false,
-      ctaLabel: 'LINE 詢價「當季春茶」',
+      ctaLabel: '預約訂購「當季春茶」',
       formValue: '杉林溪高山烏龍 · 當季春茶 (四兩 150g)'
     },
     winter: {
-      name: '杉林溪烏龍 · 冬茶',
+      name: '杉林溪高山烏龍 · 冬茶',
       swatchClass: 'swatch--winter',
       liquorLabel: '湯色：澄亮鵝黃',
-      altitude: '海拔 1,650m 以上 · 四兩 150g',
+      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
       roastLevel: '極輕焙',
       roastFlavor: '冷山韻味鮮明、茶氣凝鍊持久耐泡',
       lastStep: '5 乾燥',
       highlightLast: false,
-      ctaLabel: 'LINE 詢價「嚴選冬茶」',
+      ctaLabel: '預約訂購「嚴選冬茶」',
       formValue: '杉林溪高山烏龍 · 嚴選冬茶 (四兩 150g)'
     },
     roasted: {
-      name: '杉林溪 · 熟香烏龍',
+      name: '杉林溪高山烏龍 · 熟香烏龍',
       swatchClass: 'swatch--roasted',
       liquorLabel: '湯色：琥珀橙金',
-      altitude: '海拔 1,600m · 四兩 150g',
+      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
       roastLevel: '中度慢焙',
-      roastFlavor: '堅果蜜香與熟果韻、溫潤不刺激腸胃',
+      roastFlavor: '堅果蜜香與熟果韻、溫潤不傷胃',
       lastStep: '5 慢火精焙',
       highlightLast: true,
-      ctaLabel: 'LINE 詢價「熟香烏龍」',
+      ctaLabel: '預約訂購「熟香烏龍」',
       formValue: '杉林溪熟香熟火烏龍 (四兩 150g)'
     }
   };
@@ -75,6 +80,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroCtaLink = document.getElementById('hero-cta-link');
   const heroSpecSheet = document.getElementById('hero-spec-sheet');
   const teaSelect = document.getElementById('utea');
+  const preselectNote = document.getElementById('form-preselect-note');
+  let preselectPulseTimer = null;
+
+  const selectTeaInForm = (teaValue, shouldHighlight = true) => {
+    if (!teaSelect || !teaValue) return;
+    const matchedOpt = Array.from(teaSelect.options).find((opt) => opt.value === teaValue);
+    if (!matchedOpt) return;
+    teaSelect.value = teaValue;
+    teaSelect.classList.remove('is-invalid');
+    teaSelect.removeAttribute('aria-invalid');
+    const teaErr = document.getElementById('err-utea');
+    if (teaErr) teaErr.textContent = '';
+    if (preselectNote) {
+      preselectNote.textContent = `已為您帶入品項：${matchedOpt.textContent}`;
+    }
+    if (shouldHighlight) {
+      teaSelect.classList.remove('is-preselected');
+      void teaSelect.offsetWidth;
+      teaSelect.classList.add('is-preselected');
+      if (preselectPulseTimer) window.clearTimeout(preselectPulseTimer);
+      preselectPulseTimer = window.setTimeout(() => {
+        teaSelect.classList.remove('is-preselected');
+      }, 1800);
+    }
+  };
 
   const syncMobileTeaPanel = (teaKey) => {
     if (!teaKey) return;
@@ -82,10 +112,78 @@ document.addEventListener('DOMContentLoaded', () => {
       const isMatch = tab.getAttribute('data-tea-panel') === teaKey;
       tab.classList.toggle('is-active', isMatch);
       tab.setAttribute('aria-selected', String(isMatch));
+      tab.setAttribute('tabindex', isMatch ? '0' : '-1');
     });
     teaSpecimenCards.forEach((card) => {
       const isMatch = card.getAttribute('data-tea-panel') === teaKey;
       card.classList.toggle('is-mobile-active', isMatch);
+    });
+  };
+
+  const applyHeroTea = (tab, allowScroll = true) => {
+    const key = tab.getAttribute('data-hero-tea');
+    const data = HERO_TEA_DATA[key];
+    if (!data) return;
+
+    heroTabs.forEach((btn) => {
+      const isMatch = btn === tab;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+      btn.setAttribute('tabindex', isMatch ? '0' : '-1');
+    });
+
+    if (heroSpecSheet && tab.id) {
+      heroSpecSheet.setAttribute('aria-labelledby', tab.id);
+    }
+    if (specNameEl) specNameEl.textContent = data.name;
+    if (specDotEl) specDotEl.className = 'spec-liquor-dot ' + data.swatchClass;
+    if (specLiquorEl) specLiquorEl.textContent = data.liquorLabel;
+    if (specAltEl) specAltEl.textContent = data.altitude;
+    if (specRoastEl) specRoastEl.textContent = data.roastLevel;
+    if (specFlavorEl) specFlavorEl.textContent = data.roastFlavor;
+    if (specLastStepEl) {
+      specLastStepEl.textContent = data.lastStep;
+      specLastStepEl.classList.toggle('is-highlighted', data.highlightLast);
+    }
+    if (heroCtaLink) {
+      heroCtaLink.setAttribute('data-selected-tea', data.formValue);
+      heroCtaLink.textContent = data.ctaLabel;
+    }
+    if (heroSpecSheet) {
+      heroSpecSheet.classList.remove('is-refreshed');
+      void heroSpecSheet.offsetWidth;
+      heroSpecSheet.classList.add('is-refreshed');
+    }
+    syncMobileTeaPanel(key);
+
+    if (allowScroll && window.innerWidth <= 992 && heroSpecSheet) {
+      const specRect = heroSpecSheet.getBoundingClientRect();
+      const headerEl = document.getElementById('mobile-header');
+      const headerH = headerEl ? headerEl.offsetHeight : 60;
+      if (specRect.bottom > window.innerHeight - 12 || specRect.top < headerH) {
+        const switcherWrap = tab.closest('.hero-switcher-wrap') || heroSpecSheet;
+        const targetTop = window.scrollY + switcherWrap.getBoundingClientRect().top - headerH - 12;
+        const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+    }
+  };
+
+  const setupTablistKeyboard = (tabNodes) => {
+    const list = Array.from(tabNodes);
+    list.forEach((tab, idx) => {
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % list.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + list.length) % list.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = list.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          list[nextIdx].focus();
+          list[nextIdx].click();
+        }
+      });
     });
   };
 
@@ -95,59 +193,50 @@ document.addEventListener('DOMContentLoaded', () => {
       syncMobileTeaPanel(key);
     });
   });
+  setupTablistKeyboard(mobileTeaTabs);
 
   heroTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const key = tab.getAttribute('data-hero-tea');
-      const data = HERO_TEA_DATA[key];
-      if (!data) return;
+    tab.addEventListener('click', () => applyHeroTea(tab, true));
+  });
+  setupTablistKeyboard(heroTabs);
 
-      heroTabs.forEach((btn) => {
-        btn.classList.remove('is-active');
-        btn.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('is-active');
-      tab.setAttribute('aria-selected', 'true');
+  // Interactive Compare Strip -> switches mobile tab / highlights desktop card
+  const compareItems = document.querySelectorAll('.compare-item[data-compare-tea]');
+  let cardHighlightTimer = null;
+  compareItems.forEach((item) => {
+    item.addEventListener('click', () => {
+      const teaKey = item.getAttribute('data-compare-tea');
+      if (!teaKey) return;
+      compareItems.forEach((btn) => btn.classList.toggle('is-active', btn === item));
+      const matchedHeroTab = document.querySelector(`.hero-tea-tab[data-hero-tea="${teaKey}"]`);
+      if (matchedHeroTab) applyHeroTea(matchedHeroTab, false);
+      else syncMobileTeaPanel(teaKey);
 
-      if (specNameEl) specNameEl.textContent = data.name;
-      if (specDotEl) specDotEl.className = 'spec-liquor-dot ' + data.swatchClass;
-      if (specLiquorEl) specLiquorEl.textContent = data.liquorLabel;
-      if (specAltEl) specAltEl.textContent = data.altitude;
-      if (specRoastEl) specRoastEl.textContent = data.roastLevel;
-      if (specFlavorEl) specFlavorEl.textContent = data.roastFlavor;
-      if (specLastStepEl) {
-        specLastStepEl.textContent = data.lastStep;
-        specLastStepEl.classList.toggle('is-highlighted', data.highlightLast);
+      const targetCard = document.getElementById(`tea-panel-${teaKey}`);
+      if (!targetCard) return;
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const headerEl = window.innerWidth <= 992
+        ? document.getElementById('mobile-header')
+        : document.querySelector('.site-topbar');
+      const headerH = headerEl ? headerEl.offsetHeight : 60;
+      const rect = targetCard.getBoundingClientRect();
+      if (window.innerWidth <= 992 || rect.top < headerH || rect.bottom > window.innerHeight) {
+        const y = window.scrollY + rect.top - headerH - 16;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
       }
-      if (heroCtaLink) {
-        heroCtaLink.setAttribute('data-selected-tea', data.formValue);
-        heroCtaLink.textContent = data.ctaLabel;
-      }
-      if (heroSpecSheet) {
-        heroSpecSheet.classList.remove('is-refreshed');
-        void heroSpecSheet.offsetWidth;
-        heroSpecSheet.classList.add('is-refreshed');
-      }
-      syncMobileTeaPanel(key);
-
-      if (window.innerWidth <= 992 && heroSpecSheet) {
-        const specRect = heroSpecSheet.getBoundingClientRect();
-        const headerEl = document.getElementById('mobile-header');
-        const headerH = headerEl ? headerEl.offsetHeight : 58;
-        if (specRect.bottom > window.innerHeight - 12 || specRect.top < headerH) {
-          const switcherWrap = tab.closest('.hero-switcher-wrap') || heroSpecSheet;
-          const targetTop = window.scrollY + switcherWrap.getBoundingClientRect().top - headerH - 12;
-          const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: Math.max(0, targetTop), behavior: reduceMotion ? 'auto' : 'smooth' });
-        }
-      }
+      teaSpecimenCards.forEach((c) => c.classList.remove('is-highlighted-card'));
+      targetCard.classList.add('is-highlighted-card');
+      if (cardHighlightTimer) window.clearTimeout(cardHighlightTimer);
+      cardHighlightTimer = window.setTimeout(() => {
+        targetCard.classList.remove('is-highlighted-card');
+      }, 1600);
     });
   });
 
   if (heroCtaLink && teaSelect) {
     heroCtaLink.addEventListener('click', () => {
       const val = heroCtaLink.getAttribute('data-selected-tea');
-      if (val) teaSelect.value = val;
+      if (val) selectTeaInForm(val, true);
     });
   }
 
@@ -156,9 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
   productButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetTea = btn.getAttribute('data-tea');
-      if (teaSelect && targetTea) {
-        teaSelect.value = targetTea;
-      }
+      if (targetTea) selectTeaInForm(targetTea, true);
     });
   });
 
@@ -168,8 +255,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const matchedTab = document.querySelector(`.hero-tea-tab[data-hero-tea="${queryTea}"]`);
     if (matchedTab) matchedTab.click();
     syncMobileTeaPanel(queryTea);
-    if (teaSelect && HERO_TEA_DATA[queryTea]) {
-      teaSelect.value = HERO_TEA_DATA[queryTea].formValue;
+    if (HERO_TEA_DATA[queryTea]) {
+      selectTeaInForm(HERO_TEA_DATA[queryTea].formValue, false);
     }
   }
 
@@ -218,6 +305,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const procTabs = document.querySelectorAll('.process-step-tab[data-step]');
+  const procPanel = document.getElementById('process-stage-panel');
   const procTitle = document.getElementById('proc-stage-title');
   const procDesc = document.getElementById('proc-stage-desc');
   const procImpact = document.getElementById('proc-stage-impact');
@@ -232,11 +320,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!step) return;
 
       procTabs.forEach((btn) => {
-        btn.classList.remove('is-active');
-        btn.setAttribute('aria-selected', 'false');
+        const isMatch = btn === tab;
+        btn.classList.toggle('is-active', isMatch);
+        btn.setAttribute('aria-selected', String(isMatch));
+        btn.setAttribute('tabindex', isMatch ? '0' : '-1');
       });
-      tab.classList.add('is-active');
-      tab.setAttribute('aria-selected', 'true');
+      if (procPanel && tab.id) {
+        procPanel.setAttribute('aria-labelledby', tab.id);
+      }
 
       if (procTitle) procTitle.textContent = step.title;
       if (procDesc) procDesc.textContent = step.desc;
@@ -246,6 +337,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (procM3) procM3.textContent = step.m3;
     });
   });
+  setupTablistKeyboard(procTabs);
 
   // 5. Vessel Switcher in Brewing Section
   const VESSEL_CONFIG = {
@@ -272,6 +364,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const vesselBtns = document.querySelectorAll('.vessel-btn[data-vessel]');
+  const brewingParamsGrid = document.getElementById('brewing-params-grid');
   const bpTempNum = document.getElementById('bp-temp-num');
   const bpTempDesc = document.getElementById('bp-temp-desc');
   const bpRatioNum = document.getElementById('bp-ratio-num');
@@ -288,11 +381,14 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!cfg) return;
 
       vesselBtns.forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
+        const isMatch = b === btn;
+        b.classList.toggle('is-active', isMatch);
+        b.setAttribute('aria-selected', String(isMatch));
+        b.setAttribute('tabindex', isMatch ? '0' : '-1');
       });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
+      if (brewingParamsGrid && btn.id) {
+        brewingParamsGrid.setAttribute('aria-labelledby', btn.id);
+      }
 
       if (bpTempNum) bpTempNum.textContent = cfg.tempNum;
       if (bpTempDesc) bpTempDesc.textContent = cfg.tempDesc;
@@ -304,22 +400,69 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bpRefillDesc) bpRefillDesc.textContent = cfg.refillDesc;
     });
   });
+  setupTablistKeyboard(vesselBtns);
 
-  // 6. Out-Pour Steep Countdown Timer
-  const steepChips = document.querySelectorAll('.steep-chip[data-seconds]');
+  // 6. Out-Pour Steep Countdown Timer (drift-proof deadline + gentle Web Audio chime + next-steep flow)
+  const steepChips = Array.from(document.querySelectorAll('.steep-chip[data-seconds]'));
   const timerDisplay = document.getElementById('timer-display');
   const timerStatus = document.getElementById('timer-status');
   const timerStartBtn = document.getElementById('btn-timer-start');
   const timerResetBtn = document.getElementById('btn-timer-reset');
+  const timerSoundBtn = document.getElementById('btn-timer-sound');
 
+  let selectedChipIdx = 0;
   let selectedSeconds = 50;
   let selectedLabel = '第 1 泡';
   let remainingSeconds = 50;
+  let deadlineMs = 0;
+  let pendingNextIdx = -1;
   let timerInterval = null;
+  let timerSoundEnabled = true;
+  let brewAudioCtx = null;
+
+  const ensureAudioContext = () => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!brewAudioCtx) brewAudioCtx = new AudioCtx();
+      if (brewAudioCtx.state === 'suspended') {
+        brewAudioCtx.resume().catch(() => {});
+      }
+      return brewAudioCtx;
+    } catch {
+      return null;
+    }
+  };
+
+  const playBrewChime = () => {
+    if (!timerSoundEnabled) return;
+    const ctx = ensureAudioContext();
+    if (!ctx) return;
+    try {
+      const now = ctx.currentTime;
+      const notes = [880, 1174.66]; // Gentle A5 -> D6 tea-bell double chime
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.22);
+        gain.gain.setValueAtTime(0.0001, now + i * 0.22);
+        gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.22 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.22 + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + i * 0.22);
+        osc.stop(now + i * 0.22 + 0.95);
+      });
+    } catch {
+      // Safely ignore audio failures on restricted environments
+    }
+  };
 
   const formatTime = (sec) => {
-    const m = String(Math.floor(sec / 60)).padStart(2, '0');
-    const s = String(sec % 60).padStart(2, '0');
+    const safeSec = Math.max(0, sec);
+    const m = String(Math.floor(safeSec / 60)).padStart(2, '0');
+    const s = String(safeSec % 60).padStart(2, '0');
     return `${m}:${s}`;
   };
 
@@ -334,28 +477,95 @@ document.addEventListener('DOMContentLoaded', () => {
     if (timerDisplay) timerDisplay.textContent = formatTime(remainingSeconds);
   };
 
-  steepChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      stopTimer();
-      steepChips.forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
+  const selectSteepChip = (idx, announce = true) => {
+    const chip = steepChips[idx];
+    if (!chip) return;
+    stopTimer();
+    pendingNextIdx = -1;
+    selectedChipIdx = idx;
+    steepChips.forEach((c, i) => {
+      const isMatch = i === idx;
+      c.classList.toggle('is-active', isMatch);
+      c.setAttribute('aria-pressed', String(isMatch));
+    });
+    selectedSeconds = Number(chip.getAttribute('data-seconds')) || 50;
+    selectedLabel = chip.getAttribute('data-label') || `第 ${idx + 1} 泡`;
+    remainingSeconds = selectedSeconds;
+    renderTimerClock();
 
-      selectedSeconds = Number(chip.getAttribute('data-seconds')) || 50;
-      selectedLabel = chip.getAttribute('data-label') || '第 1 泡';
-      remainingSeconds = selectedSeconds;
-      renderTimerClock();
+    if (timerStartBtn) timerStartBtn.textContent = '開始計時';
+    if (announce && timerStatus) {
+      timerStatus.className = 'timer-status-line';
+      timerStatus.textContent = `已選${selectedLabel}（${selectedSeconds} 秒），注入沸水後按下開始`;
+    }
+  };
 
-      if (timerStartBtn) timerStartBtn.textContent = '開始計時';
-      if (timerStatus) {
-        timerStatus.className = 'timer-status-line';
-        timerStatus.textContent = `已選${selectedLabel}（${selectedSeconds} 秒），注入沸水後按下開始`;
+  const startCountdown = () => {
+    stopTimer();
+    deadlineMs = Date.now() + remainingSeconds * 1000;
+    if (timerStartBtn) timerStartBtn.textContent = '暫停計時';
+    if (timerStatus) {
+      timerStatus.className = 'timer-status-line';
+      timerStatus.textContent = `${selectedLabel} 浸泡中，準備出湯⋯`;
+    }
+
+    const tick = () => {
+      const nextRemaining = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
+      if (nextRemaining !== remainingSeconds) {
+        remainingSeconds = nextRemaining;
+        renderTimerClock();
+      }
+      if (nextRemaining <= 0) {
+        stopTimer();
+        playBrewChime();
+        const nextIdx = selectedChipIdx + 1;
+        if (nextIdx < steepChips.length) {
+          const nextSec = Number(steepChips[nextIdx].getAttribute('data-seconds')) || 65;
+          pendingNextIdx = nextIdx;
+          if (timerStartBtn) {
+            timerStartBtn.textContent = `開始第 ${nextIdx + 1} 泡 (${nextSec}s)`;
+          }
+          if (timerStatus) {
+            timerStatus.className = 'timer-status-line is-done';
+            timerStatus.textContent = `✓ ${selectedLabel}出湯時間到，請倒盡茶湯享用！可接著泡第 ${nextIdx + 1} 泡。`;
+          }
+        } else {
+          pendingNextIdx = -1;
+          if (timerStartBtn) timerStartBtn.textContent = '重新計時第 6 泡';
+          if (timerStatus) {
+            timerStatus.className = 'timer-status-line is-done';
+            timerStatus.textContent = `✓ ${selectedLabel}出湯時間到，請倒盡茶湯享用！`;
+          }
+        }
+      }
+    };
+
+    timerInterval = setInterval(tick, 250);
+  };
+
+  if (timerSoundBtn) {
+    timerSoundBtn.addEventListener('click', () => {
+      timerSoundEnabled = !timerSoundEnabled;
+      timerSoundBtn.setAttribute('aria-pressed', String(timerSoundEnabled));
+      timerSoundBtn.classList.toggle('is-muted', !timerSoundEnabled);
+      timerSoundBtn.textContent = timerSoundEnabled ? '出湯提示音：開' : '出湯提示音：靜音';
+      if (timerSoundEnabled) {
+        ensureAudioContext();
       }
     });
+  }
+
+  steepChips.forEach((chip, idx) => {
+    chip.addEventListener('click', () => selectSteepChip(idx, true));
   });
 
   if (timerStartBtn) {
     timerStartBtn.addEventListener('click', () => {
+      ensureAudioContext();
       if (timerInterval) {
+        const synced = Math.max(0, Math.ceil((deadlineMs - Date.now()) / 1000));
+        remainingSeconds = synced;
+        renderTimerClock();
         stopTimer();
         timerStartBtn.textContent = '繼續計時';
         if (timerStatus) {
@@ -365,36 +575,25 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
+      if (pendingNextIdx >= 0 && pendingNextIdx < steepChips.length) {
+        selectSteepChip(pendingNextIdx, false);
+        startCountdown();
+        return;
+      }
+
       if (remainingSeconds <= 0) {
         remainingSeconds = selectedSeconds;
         renderTimerClock();
       }
 
-      timerStartBtn.textContent = '暫停計時';
-      if (timerStatus) {
-        timerStatus.className = 'timer-status-line';
-        timerStatus.textContent = `${selectedLabel} 浸泡中，準備出湯⋯`;
-      }
-
-      timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        renderTimerClock();
-
-        if (remainingSeconds <= 0) {
-          stopTimer();
-          timerStartBtn.textContent = '重新計時';
-          if (timerStatus) {
-            timerStatus.className = 'timer-status-line is-done';
-            timerStatus.textContent = `✓ ${selectedLabel}出湯時間到，請倒盡茶湯享用！`;
-          }
-        }
-      }, 1000);
+      startCountdown();
     });
   }
 
   if (timerResetBtn) {
     timerResetBtn.addEventListener('click', () => {
       stopTimer();
+      pendingNextIdx = -1;
       remainingSeconds = selectedSeconds;
       renderTimerClock();
       if (timerStartBtn) timerStartBtn.textContent = '開始計時';
@@ -409,8 +608,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const copyLineBtn = document.getElementById('btn-copy-line');
   const copyFeedback = document.getElementById('line-copy-feedback');
   if (copyLineBtn && copyFeedback) {
+    const defaultCopyLabel = copyLineBtn.textContent;
+    let copyResetTimer = null;
+
     copyLineBtn.addEventListener('click', async () => {
-      const lineId = copyLineBtn.getAttribute('data-line-id') || '@deyitea';
+      const lineId = copyLineBtn.getAttribute('data-line-id') || '@680xyqql';
+      if (copyResetTimer) window.clearTimeout(copyResetTimer);
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(lineId);
@@ -422,9 +625,21 @@ document.addEventListener('DOMContentLoaded', () => {
           document.execCommand('copy');
           document.body.removeChild(tempInput);
         }
-        copyFeedback.textContent = `✓ 已複製 ${lineId}`;
+        copyLineBtn.classList.add('is-copied');
+        copyLineBtn.textContent = '✓ 已複製';
+        copyFeedback.textContent = `已複製 ${lineId}`;
+        copyResetTimer = window.setTimeout(() => {
+          copyLineBtn.classList.remove('is-copied');
+          copyLineBtn.textContent = defaultCopyLabel;
+          copyFeedback.textContent = '';
+        }, 2500);
       } catch {
-        copyFeedback.textContent = `請在 LINE 搜尋 ${lineId}`;
+        copyLineBtn.classList.remove('is-copied');
+        copyLineBtn.textContent = defaultCopyLabel;
+        copyFeedback.textContent = `請手動複製 ${lineId}`;
+        copyResetTimer = window.setTimeout(() => {
+          copyFeedback.textContent = '';
+        }, 4000);
       }
     });
   }
@@ -432,18 +647,29 @@ document.addEventListener('DOMContentLoaded', () => {
   // 8. Mobile Navigation Drawer Toggle
   const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
   const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
-  const mobileNavLinks = document.querySelectorAll('.mobile-nav-item, .btn-drawer-cta');
+  const mobileNavBackdrop = document.getElementById('mobile-nav-backdrop');
+  const mobileNavLinks = document.querySelectorAll('.mobile-nav-item, .btn-drawer-3d, .btn-drawer-cta');
 
   if (mobileMenuToggle && mobileNavDrawer) {
-    const toggleMobileMenu = (forceState) => {
+    mobileNavDrawer.inert = true;
+
+    const toggleMobileMenu = (forceState, returnFocus = false) => {
       const isOpen = typeof forceState === 'boolean'
         ? forceState
         : !mobileNavDrawer.classList.contains('is-open');
 
       mobileNavDrawer.classList.toggle('is-open', isOpen);
+      mobileNavDrawer.inert = !isOpen;
+      if (mobileNavBackdrop) {
+        mobileNavBackdrop.classList.toggle('is-open', isOpen);
+      }
       mobileMenuToggle.classList.toggle('is-active', isOpen);
       mobileMenuToggle.setAttribute('aria-expanded', String(isOpen));
       mobileMenuToggle.setAttribute('aria-label', isOpen ? '關閉選單' : '開啟選單');
+
+      if (!isOpen && returnFocus) {
+        mobileMenuToggle.focus();
+      }
     };
 
     mobileMenuToggle.addEventListener('click', (e) => {
@@ -451,19 +677,23 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleMobileMenu();
     });
 
+    if (mobileNavBackdrop) {
+      mobileNavBackdrop.addEventListener('click', () => toggleMobileMenu(false, false));
+    }
+
     mobileNavLinks.forEach((link) => {
-      link.addEventListener('click', () => toggleMobileMenu(false));
+      link.addEventListener('click', () => toggleMobileMenu(false, false));
     });
 
     document.addEventListener('click', (e) => {
       if (!mobileNavDrawer.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
-        toggleMobileMenu(false);
+        toggleMobileMenu(false, false);
       }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && mobileNavDrawer.classList.contains('is-open')) {
-        toggleMobileMenu(false);
+        toggleMobileMenu(false, true);
       }
     });
   }
@@ -477,9 +707,11 @@ document.addEventListener('DOMContentLoaded', () => {
     '客製化商務/年節茶葉禮盒',
     '預約前往實體門市試茶'
   ]);
-  const COOLDOWN_MS = 30000;
-  const COOLDOWN_STORAGE_KEY = 'deyi_last_inquiry_ts';
-  let lastSubmitAt = 0;
+  const DUPLICATE_COOLDOWN_MS = 30000;
+  const RAPID_DEBOUNCE_MS = 3000;
+  const SUBMIT_META_STORAGE_KEY = 'deyi_last_inquiry_meta';
+  let lastSubmitMeta = { ts: 0, fingerprint: '' };
+  let lastSubmitted = null;
 
   // Defend Google Sheets / CSV export against spreadsheet formula injection
   const sanitizeForSheet = (raw) => {
@@ -492,20 +724,41 @@ document.addEventListener('DOMContentLoaded', () => {
     return cleaned;
   };
 
-  const getLastSubmitTs = () => {
-    let stored = 0;
-    try {
-      stored = Number(window.localStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
-    } catch {
-      stored = 0;
+  const validateContact = (rawContact) => {
+    const val = String(rawContact || '').trim();
+    if (val.length < 3 || val.length > 60) {
+      return '請輸入有效聯絡電話或 LINE ID（3 至 60 字以內）。';
     }
-    return Math.max(lastSubmitAt, Number.isFinite(stored) ? stored : 0);
+    const digits = val.replace(/\D/g, '');
+    if (/^[\d\s\-()+]+$/.test(val)) {
+      if (digits.length < 8 || digits.length > 15) {
+        return '電話號碼長度不足，請輸入完整手機（10 碼）或市話（含區碼，至少 8 碼）。';
+      }
+      return '';
+    }
+    if (digits.length >= 8 || /^@?[A-Za-z0-9._-]{4,60}$/.test(val)) {
+      return '';
+    }
+    return '請輸入有效手機／市話（至少 8 碼數字）或 4 字以上 LINE ID（不含空白）。';
   };
 
-  const recordSubmitTs = (ts) => {
-    lastSubmitAt = ts;
+  const getLastSubmitMeta = () => {
+    let stored = { ts: 0, fingerprint: '' };
     try {
-      window.localStorage.setItem(COOLDOWN_STORAGE_KEY, String(ts));
+      const parsed = JSON.parse(window.localStorage.getItem(SUBMIT_META_STORAGE_KEY) || 'null');
+      if (parsed && Number.isFinite(parsed.ts)) {
+        stored = { ts: parsed.ts, fingerprint: String(parsed.fingerprint || '') };
+      }
+    } catch {
+      stored = { ts: 0, fingerprint: '' };
+    }
+    return stored.ts > lastSubmitMeta.ts ? stored : lastSubmitMeta;
+  };
+
+  const recordSubmitMeta = (ts, fingerprint) => {
+    lastSubmitMeta = { ts, fingerprint };
+    try {
+      window.localStorage.setItem(SUBMIT_META_STORAGE_KEY, JSON.stringify(lastSubmitMeta));
     } catch {
       // Ignore storage restriction in private mode
     }
@@ -514,6 +767,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Expose pure validation helpers on a sealed namespace for automated checks
   window.__DEYI_FORM_SECURITY__ = Object.freeze({
     sanitizeForSheet,
+    validateContact,
     ALLOWED_TEA_OPTIONS: Array.from(ALLOWED_TEA_OPTIONS)
   });
 
@@ -524,74 +778,199 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactInput = document.getElementById('ucontact');
   const msgInput = document.getElementById('umsg');
   const honeypotInput = document.getElementById('uwebsite');
+  const errName = document.getElementById('err-uname');
+  const errContact = document.getElementById('err-ucontact');
+  const errTea = document.getElementById('err-utea');
+  const errMsg = document.getElementById('err-umsg');
+
+  const setFieldError = (el, errEl, message) => {
+    if (!el) return;
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    if (errEl) errEl.textContent = message;
+  };
+
+  const clearFieldError = (el, errEl) => {
+    if (!el) return;
+    el.classList.remove('is-invalid');
+    el.removeAttribute('aria-invalid');
+    if (errEl) errEl.textContent = '';
+  };
+
+  const setStatusError = (message) => {
+    statusMsg.replaceChildren();
+    statusMsg.setAttribute('role', 'alert');
+    statusMsg.className = 'form-status-msg is-error';
+    statusMsg.textContent = message;
+  };
+
+  const clearStatusMsg = () => {
+    statusMsg.replaceChildren();
+    statusMsg.setAttribute('role', 'status');
+    statusMsg.className = 'form-status-msg';
+  };
+
+  const renderReceipt = (data) => {
+    statusMsg.replaceChildren();
+    statusMsg.setAttribute('role', 'status');
+    statusMsg.className = 'form-status-msg is-success';
+
+    const title = document.createElement('p');
+    title.className = 'receipt-title';
+    title.appendChild(document.createTextNode('✓ 已收到您的訂購／詢價需求'));
+    const noPaySpan = document.createElement('span');
+    noPaySpan.className = 'text-nowrap';
+    noPaySpan.textContent = '（免先付款）';
+    title.appendChild(noPaySpan);
+    statusMsg.appendChild(title);
+
+    const list = document.createElement('ul');
+    list.className = 'receipt-list';
+    const items = [
+      ['稱呼：', data.name],
+      ['聯絡方式：', data.contact],
+      ['選購品項：', data.teaLabel]
+    ];
+    if (data.msg) items.push(['備註：', data.msg]);
+    items.forEach(([label, val]) => {
+      const li = document.createElement('li');
+      const strong = document.createElement('strong');
+      strong.textContent = label;
+      li.appendChild(strong);
+      li.appendChild(document.createTextNode(val));
+      list.appendChild(li);
+    });
+    statusMsg.appendChild(list);
+
+    const note = document.createElement('p');
+    note.className = 'receipt-note';
+    note.appendChild(document.createTextNode('我們將於營業時間（週一至週六 09:00–18:00）聯繫確認現貨與配送。若超過一個營業日未收到回覆，歡迎直接致電 '));
+    const telLink = document.createElement('a');
+    telLink.href = 'tel:0492752193';
+    telLink.className = 'tabular-nums';
+    telLink.textContent = '049-2752193';
+    note.appendChild(telLink);
+    note.appendChild(document.createTextNode(' 或聯絡 '));
+    const lineLink = document.createElement('a');
+    lineLink.href = 'https://line.me/R/ti/p/@680xyqql';
+    lineLink.target = '_blank';
+    lineLink.rel = 'noopener noreferrer';
+    lineLink.textContent = '官方 LINE (@680xyqql) ↗';
+    const srNewWin = document.createElement('span');
+    srNewWin.className = 'sr-only';
+    srNewWin.textContent = '（另開新視窗）';
+    lineLink.appendChild(srNewWin);
+    note.appendChild(lineLink);
+    note.appendChild(document.createTextNode('。'));
+    statusMsg.appendChild(note);
+
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.className = 'btn-receipt-edit';
+    editBtn.textContent = '發現資料填錯？帶回重填';
+    editBtn.addEventListener('click', () => {
+      if (!lastSubmitted) return;
+      nameInput.value = lastSubmitted.name;
+      contactInput.value = lastSubmitted.contact;
+      teaSelect.value = lastSubmitted.teaValue;
+      msgInput.value = lastSubmitted.msg;
+      clearFieldError(nameInput, errName);
+      clearFieldError(contactInput, errContact);
+      clearFieldError(teaSelect, errTea);
+      clearFieldError(msgInput, errMsg);
+      clearStatusMsg();
+      contactInput.focus();
+    });
+    statusMsg.appendChild(editBtn);
+  };
 
   if (inquiryForm && submitBtn && statusMsg && nameInput && contactInput && teaSelect && msgInput) {
+    nameInput.addEventListener('input', () => clearFieldError(nameInput, errName));
+    contactInput.addEventListener('input', () => clearFieldError(contactInput, errContact));
+    teaSelect.addEventListener('change', () => {
+      clearFieldError(teaSelect, errTea);
+      if (preselectNote) preselectNote.textContent = '';
+    });
+    msgInput.addEventListener('input', () => clearFieldError(msgInput, errMsg));
+
     inquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearFieldError(nameInput, errName);
+      clearFieldError(contactInput, errContact);
+      clearFieldError(teaSelect, errTea);
+      clearFieldError(msgInput, errMsg);
 
       // Verify form target was not tampered in DOM
       if (inquiryForm.getAttribute('action') !== EXPECTED_FORM_ACTION) {
-        statusMsg.textContent = '表單傳送目標異常，請重新整理頁面，或直接致電 049-2752193 訂購。';
-        statusMsg.className = 'form-status-msg is-error';
-        return;
-      }
-
-      // Honeypot trap: silently accept bot submissions without hitting Google Form
-      if (honeypotInput && honeypotInput.value.trim() !== '') {
-        inquiryForm.reset();
-        statusMsg.textContent = '✓ 感謝您的訂購／詢價！資料已自動送達德億茶莊後台試算表，我們將於營業時間盡速透過電話或 LINE 與您聯繫確認。';
-        statusMsg.className = 'form-status-msg is-success';
-        return;
-      }
-
-      // Enforce 30s cooldown against rapid spam submissions
-      const now = Date.now();
-      const elapsed = now - getLastSubmitTs();
-      if (elapsed >= 0 && elapsed < COOLDOWN_MS) {
-        const remain = Math.ceil((COOLDOWN_MS - elapsed) / 1000);
-        statusMsg.textContent = `請稍候 ${remain} 秒後再送出下一筆詢價，或直接致電 049-2752193。`;
-        statusMsg.className = 'form-status-msg is-error';
+        setStatusError('表單傳送目標異常，請重新整理頁面，或直接致電 049-2752193 訂購。');
         return;
       }
 
       const rawName = nameInput.value.trim();
       const rawContact = contactInput.value.trim();
       const rawTea = teaSelect.value;
+      const rawTeaLabel = teaSelect.options[teaSelect.selectedIndex]
+        ? teaSelect.options[teaSelect.selectedIndex].textContent
+        : rawTea;
       const rawMsg = msgInput.value.trim();
 
+      // Honeypot trap: silently accept bot submissions without hitting Google Form
+      if (honeypotInput && honeypotInput.value.trim() !== '') {
+        lastSubmitted = { name: rawName || '訪客', contact: rawContact, teaValue: rawTea, teaLabel: rawTeaLabel, msg: rawMsg };
+        inquiryForm.reset();
+        teaSelect.classList.remove('is-preselected');
+        if (preselectNote) preselectNote.textContent = '';
+        renderReceipt(lastSubmitted);
+        return;
+      }
+
+      // Unified inline field validation
+      let firstInvalid = null;
       if (rawName.length < 1 || rawName.length > 40) {
-        statusMsg.textContent = '請輸入您的稱呼（1 至 40 字以內）。';
-        statusMsg.className = 'form-status-msg is-error';
-        nameInput.focus();
-        return;
+        setFieldError(nameInput, errName, '請輸入您的稱呼（1 至 40 字以內）。');
+        if (!firstInvalid) firstInvalid = nameInput;
       }
-
-      if (rawContact.length < 3 || rawContact.length > 60) {
-        statusMsg.textContent = '請輸入有效的聯絡電話或 LINE ID（3 至 60 字以內）。';
-        statusMsg.className = 'form-status-msg is-error';
-        contactInput.focus();
-        return;
+      const contactErrMsg = validateContact(rawContact);
+      if (contactErrMsg) {
+        setFieldError(contactInput, errContact, contactErrMsg);
+        if (!firstInvalid) firstInvalid = contactInput;
       }
-
       if (!ALLOWED_TEA_OPTIONS.has(rawTea)) {
-        statusMsg.textContent = '所選茶品項目不正確，請從下拉選單重新選擇。';
-        statusMsg.className = 'form-status-msg is-error';
-        teaSelect.focus();
+        setFieldError(teaSelect, errTea, '所選茶品項目不正確，請從下拉選單重新選擇。');
+        if (!firstInvalid) firstInvalid = teaSelect;
+      }
+      if (rawMsg.length > 400) {
+        setFieldError(msgInput, errMsg, '備註與提問內容請精簡於 400 字以內。');
+        if (!firstInvalid) firstInvalid = msgInput;
+      }
+      if (firstInvalid) {
+        setStatusError('請先確認上方標示紅框的欄位內容。');
+        firstInvalid.focus();
         return;
       }
 
-      if (rawMsg.length > 400) {
-        statusMsg.textContent = '備註與提問內容請精簡於 400 字以內。';
-        statusMsg.className = 'form-status-msg is-error';
-        msgInput.focus();
-        return;
+      // Smart duplicate cooldown (blocks identical resubmission within 30s, allows fixing typo after 3s debounce)
+      const now = Date.now();
+      const fingerprint = [rawName, rawContact, rawTea, rawMsg].join('|');
+      const prevMeta = getLastSubmitMeta();
+      const elapsed = now - prevMeta.ts;
+      if (prevMeta.ts > 0 && elapsed >= 0) {
+        if (prevMeta.fingerprint === fingerprint && elapsed < DUPLICATE_COOLDOWN_MS) {
+          const remain = Math.ceil((DUPLICATE_COOLDOWN_MS - elapsed) / 1000);
+          setStatusError(`這筆相同的詢價剛剛已送出過，請稍候 ${remain} 秒，或直接致電 049-2752193。`);
+          return;
+        }
+        if (elapsed < RAPID_DEBOUNCE_MS) {
+          const remain = Math.ceil((RAPID_DEBOUNCE_MS - elapsed) / 1000);
+          setStatusError(`送出過於頻繁，請稍候 ${remain} 秒後再試。`);
+          return;
+        }
       }
 
       const originalBtnText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = '訂購單傳送中...';
-      statusMsg.className = 'form-status-msg';
-      statusMsg.textContent = '';
+      clearStatusMsg();
 
       // Explicitly map only allowlisted entry IDs with spreadsheet-safe sanitization
       const urlEncodedData = new URLSearchParams();
@@ -610,13 +989,14 @@ document.addEventListener('DOMContentLoaded', () => {
           body: urlEncodedData.toString()
         });
 
-        recordSubmitTs(Date.now());
+        recordSubmitMeta(Date.now(), fingerprint);
+        lastSubmitted = { name: rawName, contact: rawContact, teaValue: rawTea, teaLabel: rawTeaLabel, msg: rawMsg };
         inquiryForm.reset();
-        statusMsg.textContent = '✓ 感謝您的訂購／詢價！資料已自動送達德億茶莊後台試算表，我們將於營業時間盡速透過電話或 LINE 與您聯繫確認。';
-        statusMsg.className = 'form-status-msg is-success';
+        teaSelect.classList.remove('is-preselected');
+        if (preselectNote) preselectNote.textContent = '';
+        renderReceipt(lastSubmitted);
       } catch (err) {
-        statusMsg.textContent = '傳送時發生網路異常，請稍後再試，或直接撥打門市電話 049-2752193 聯繫我們。';
-        statusMsg.className = 'form-status-msg is-error';
+        setStatusError('傳送時發生網路異常，已保留您填寫的資料。請稍後再試，或直接撥打 049-2752193。');
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = originalBtnText;

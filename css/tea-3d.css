@@ -233,7 +233,8 @@
   border: 1.5px solid #142630;
   background: rgba(251, 246, 237, 0.95);
   color: #142630;
-  padding: 8px 13px;
+  min-height: 44px;
+  padding: 10px 14px;
   border-radius: 4px;
   font-size: 13.5px;
   font-weight: 700;
@@ -815,11 +816,14 @@
 }
 
 /* Keyboard / Screen-reader focus visibility */
-#tea-craft-3d button:focus-visible,
-#tea-craft-3d a:focus-visible,
-#tea-craft-3d input:focus-visible {
-  outline: 2px solid #d99559;
+#tea-craft-3d :is(button, a, input):focus-visible {
+  outline: 2px solid var(--c-copper-deep, #8f4318);
   outline-offset: 2px;
+}
+
+#tea-craft-3d .tea3d-controls-dock :is(button, a, input):focus-visible,
+#tea-craft-3d .tea3d-step-btn.is-active:focus-visible {
+  outline-color: var(--c-copper-bright, #d99559);
 }
 
 /* =========================================
@@ -935,5 +939,19 @@
 
   #tea-craft-3d .tea3d-finale-actions {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tea-craft-3d .tea3d-toast,
+  #tea-craft-3d .tea3d-hold-btn {
+    transition-property: opacity, background-color, border-color, color;
+    transition-duration: 0.12s;
+  }
+  #tea-craft-3d .tea3d-toast {
+    transform: translate(-50%, 0) !important;
+  }
+  #tea-craft-3d .tea3d-hold-btn.is-holding {
+    transform: none !important;
   }
 }

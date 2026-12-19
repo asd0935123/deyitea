@@ -127,12 +127,12 @@ const FINALE_OUTCOMES = {
     ctaHref: 'index.html?tea=spring#contact'
   },
   roasted: {
-    title: '杉林溪熟香熟火烏龍 · 慢焙完成',
+    title: '杉林溪高山烏龍 · 熟香慢焙完成',
     pillText: '湯色：琥珀橙金',
     dotClass: 'is-roasted',
     liquorHex: 0xc4762a,
     desc: '您以耐心慢火焙至中度熟香區，轉化出溫潤堅果蜜香與熟果甘甜喉韻，茶湯琥珀橙金、醇厚順口不苦澀。',
-    recommendTitle: '杉林溪 · 熟香熟火烏龍',
+    recommendTitle: '杉林溪高山烏龍 · 熟香烏龍',
     recommendTail: '（四兩 150g 真空裝）',
     ctaText: '預約試茶／詢價熟香烏龍 ↗',
     ctaHref: 'index.html?tea=roasted#contact'
@@ -770,6 +770,7 @@ class TeaSoundEngine {
 class TeaCraftExperience {
   constructor(sectionEl) {
     this.sectionEl = sectionEl;
+    this.stageWrapEl = sectionEl.querySelector('#tea3d-stage-wrap');
     this.canvasShell = sectionEl.querySelector('.tea3d-canvas-shell');
     this.canvas = sectionEl.querySelector('#tea3d-canvas');
     this.fallbackEl = sectionEl.querySelector('#tea3d-fallback');
@@ -2233,6 +2234,13 @@ class TeaCraftExperience {
       }
     });
 
+    const clearInteractionState = () => {
+      this.activePointerId = null;
+      this.isDragging = false;
+      this.canvasShell.classList.remove('is-dragging');
+      this.setHoldingHeat(false);
+    };
+
     const releasePointer = (e) => {
       if (e.pointerId !== this.activePointerId) return;
       this.activePointerId = null;
@@ -2245,6 +2253,11 @@ class TeaCraftExperience {
 
     this.canvasShell.addEventListener('pointerup', releasePointer);
     this.canvasShell.addEventListener('pointercancel', releasePointer);
+    this.canvasShell.addEventListener('lostpointercapture', releasePointer);
+    window.addEventListener('blur', clearInteractionState);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) clearInteractionState();
+    });
   }
 
   updatePointerNdc(e) {
@@ -2457,6 +2470,19 @@ class TeaCraftExperience {
         this.sound.unlock();
         this.goToStep(idx);
       });
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % this.stepBtns.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + this.stepBtns.length) % this.stepBtns.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = this.stepBtns.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          this.sound.unlock();
+          this.goToStep(nextIdx);
+          this.stepBtns[nextIdx].focus();
+        }
+      });
     });
 
     if (this.prevStepBtn) {
@@ -2506,6 +2532,21 @@ class TeaCraftExperience {
       this.holdBtnEl.addEventListener('pointerup', stopHold);
       this.holdBtnEl.addEventListener('pointerleave', stopHold);
       this.holdBtnEl.addEventListener('pointercancel', stopHold);
+      this.holdBtnEl.addEventListener('lostpointercapture', stopHold);
+      this.holdBtnEl.addEventListener('blur', stopHold);
+      this.holdBtnEl.addEventListener('keydown', (e) => {
+        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+          e.preventDefault();
+          this.sound.unlock();
+          this.setHoldingHeat(true);
+        }
+      });
+      this.holdBtnEl.addEventListener('keyup', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          stopHold();
+        }
+      });
     }
 
     if (this.confirmRoastBtn) {
@@ -2670,16 +2711,21 @@ class TeaCraftExperience {
 
     // Step Nav Buttons (All freely accessible)
     this.stepBtns.forEach((btn, i) => {
-      btn.classList.toggle('is-active', i === this.currentStepIdx);
+      const isCurrent = i === this.currentStepIdx;
+      btn.classList.toggle('is-active', isCurrent);
       btn.classList.toggle('is-done', this.completedSteps[i]);
-      btn.setAttribute('aria-selected', String(i === this.currentStepIdx));
+      btn.setAttribute('aria-selected', String(isCurrent));
+      btn.setAttribute('tabindex', isCurrent ? '0' : '-1');
       const stateBadge = btn.querySelector('.tea3d-step-state');
       if (stateBadge) {
         if (this.completedSteps[i]) stateBadge.textContent = '已完成';
-        else if (i === this.currentStepIdx) stateBadge.textContent = '體驗中';
+        else if (isCurrent) stateBadge.textContent = '體驗中';
         else stateBadge.textContent = '可體驗';
       }
     });
+    if (this.stageWrapEl) {
+      this.stageWrapEl.setAttribute('aria-labelledby', `tea3d-tab-${this.currentStepIdx}`);
+    }
 
     if (this.badgeEl) this.badgeEl.textContent = step.badge;
     if (this.promptTextEl) this.promptTextEl.textContent = step.prompt;
@@ -2754,7 +2800,7 @@ class TeaCraftExperience {
         const isDeep = this.roastProgress >= 79;
         if (this.roastChoiceHintEl) {
           this.roastChoiceHintEl.textContent = isDeep
-            ? '目前火候：中度慢焙「熟香熟火烏龍」風味（琥珀橙金茶湯）'
+            ? '目前火候：中度慢焙「熟香烏龍」風味（琥珀橙金茶湯）'
             : '目前火候：輕焙清香「杉林溪春茶／冬茶」風味（蜜綠金黃茶湯）';
         }
         if (this.confirmRoastBtn) {

@@ -7,6 +7,26 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>3D 插畫互動製茶體驗 | 德億茶莊 DEYI TEA HOUSE</title>
   <meta name="description" content="親手走過南投杉林溪海拔 1,600 公尺高山烏龍茶五道製茶工序：採菁、萎凋浪菁、炒菁、揉捻與乾燥焙火，體驗一杯好茶的誕生。">
+  <link rel="canonical" href="https://asd0935123.github.io/deyitea/tea-craft.html">
+  <meta name="theme-color" content="#142630">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="德億茶莊 DEYI TEA HOUSE">
+  <meta property="og:locale" content="zh_TW">
+  <meta property="og:url" content="https://asd0935123.github.io/deyitea/tea-craft.html">
+  <meta property="og:title" content="3D 插畫互動製茶體驗 | 德億茶莊 DEYI TEA HOUSE">
+  <meta property="og:description" content="親手走過南投杉林溪海拔 1,600 公尺高山烏龍茶五道製茶工序：採菁、萎凋浪菁、炒菁、揉捻與乾燥焙火，體驗一杯好茶的誕生。">
+  <meta property="og:image" content="https://asd0935123.github.io/deyitea/assets/plates/og-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="德億茶莊杉林溪高山烏龍茶真空四兩鋁箔包與產區規格">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D 插畫互動製茶體驗 | 德億茶莊 DEYI TEA HOUSE">
+  <meta name="twitter:description" content="五道杉林溪高山烏龍茶 3D 插畫互動製茶體驗。">
+  <meta name="twitter:image" content="https://asd0935123.github.io/deyitea/assets/plates/og-share.jpg">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/plates/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/plates/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="css/tea-3d.css">
   <script type="importmap">
@@ -19,12 +39,16 @@
   </script>
 </head>
 <body id="top">
+  <a href="#main-content" class="skip-link">跳至主要內容</a>
 
   <!-- MOBILE STICKY NAVIGATION (<= 992px) -->
   <header class="mobile-header" id="mobile-header">
     <div class="mobile-header-inner">
       <a href="index.html#top" class="mobile-header-brand" aria-label="回到德億茶莊首頁">
-        <img src="assets/plates/logo.png" alt="德億茶莊標章" class="mobile-brand-logo">
+        <picture>
+          <source srcset="assets/plates/logo.webp" type="image/webp">
+          <img src="assets/plates/logo.png" alt="德億茶莊標章" class="mobile-brand-logo" width="270" height="163" decoding="async">
+        </picture>
         <span class="mobile-brand-title">德億茶莊</span>
       </a>
       <div class="mobile-header-actions">
@@ -36,7 +60,7 @@
           </svg>
           <span>3D 製茶</span>
         </a>
-        <a href="index.html#contact" class="btn-mobile-nav-line">LINE 詢價</a>
+        <a href="https://line.me/R/ti/p/@680xyqql" target="_blank" rel="noopener noreferrer" class="btn-mobile-nav-line">LINE 詢價<span class="sr-only">（另開新視窗）</span></a>
         <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-nav-drawer">
           <span class="menu-icon-box" aria-hidden="true">
             <span class="menu-bar"></span>
@@ -48,7 +72,7 @@
       </div>
     </div>
 
-    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="手機主選單">
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="手機主選單" inert>
       <ul class="mobile-nav-list">
         <li>
           <a href="index.html#teas" class="mobile-nav-item">
@@ -56,7 +80,7 @@
               <span class="nav-item-title">當季茶品</span>
               <span class="nav-item-desc">杉林溪春茶・嚴選冬茶・熟香烏龍</span>
             </div>
-            <span class="nav-item-arrow" aria-hidden="true">↗</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
@@ -65,7 +89,7 @@
               <span class="nav-item-title">杉林溪風土與製茶</span>
               <span class="nav-item-desc">海拔 1,600m 產區與五道製程工藝</span>
             </div>
-            <span class="nav-item-arrow" aria-hidden="true">↗</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
@@ -74,7 +98,7 @@
               <span class="nav-item-title">沖泡指南與計時</span>
               <span class="nav-item-desc">茶水比例 1:20・實戰 50 秒出湯計時器</span>
             </div>
-            <span class="nav-item-arrow" aria-hidden="true">↗</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
           </a>
         </li>
         <li>
@@ -83,7 +107,7 @@
               <span class="nav-item-title">門市與訂購</span>
               <span class="nav-item-desc">南投鹿谷門市・營業狀態・線上訂購單</span>
             </div>
-            <span class="nav-item-arrow" aria-hidden="true">↗</span>
+            <span class="nav-item-arrow" aria-hidden="true">→</span>
           </a>
         </li>
       </ul>
@@ -93,16 +117,20 @@
           <span>門市地址：南投縣鹿谷鄉鳳凰村鳳園路13號</span>
         </div>
         <a href="tea-craft.html" class="btn-drawer-3d">目前頁面 · 3D 互動製茶體驗 ★</a>
-        <a href="index.html#contact" class="btn-drawer-cta">立即填寫訂購 / 詢價單</a>
+        <a href="index.html#order-form" class="btn-drawer-cta">立即填寫訂購 / 詢價單</a>
       </div>
     </nav>
+    <div class="mobile-nav-backdrop" id="mobile-nav-backdrop" aria-hidden="true"></div>
   </header>
 
   <!-- DESKTOP HEADER (> 992px) -->
   <header class="site-topbar">
     <div class="site-topbar-inner">
       <a href="index.html#top" class="brand-link" title="德億茶莊 DEYI TEA HOUSE 首頁">
-        <img src="assets/plates/logo.png" alt="德億茶莊 DEYI TEA HOUSE" class="brand-logo-img">
+        <picture>
+          <source srcset="assets/plates/logo.webp" type="image/webp">
+          <img src="assets/plates/logo.png" alt="德億茶莊 DEYI TEA HOUSE" class="brand-logo-img" width="270" height="163" decoding="async">
+        </picture>
         <div class="brand-meta">
           <span class="brand-name-zh">德億茶莊</span>
           <span class="brand-origin-tag">南投鹿谷 · 杉林溪高山烏龍</span>
@@ -124,13 +152,13 @@
             </svg>
             <span>3D 製茶體驗</span>
           </a>
-          <a href="index.html#contact" class="btn-nav-line">LINE 詢價</a>
+          <a href="https://line.me/R/ti/p/@680xyqql" target="_blank" rel="noopener noreferrer" class="btn-nav-line">加入 LINE 詢價<span class="sr-only">（另開新視窗）</span></a>
         </div>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- === 可獨立複製嵌入區塊 START（需同時引入 css/tea-3d.css、importmap 與 js/tea-3d.js）=== -->
     <section id="tea-craft-3d" aria-label="杉林溪高山烏龍 3D 插畫風互動製茶體驗">
       <div class="tea3d-wrap">
@@ -141,34 +169,34 @@
 
         <!-- 步驟導覽列（全部開放自由點擊切換） -->
         <div class="tea3d-steps-nav" role="tablist" aria-label="五道製茶體驗步驟導覽">
-          <button type="button" class="tea3d-step-btn is-active" role="tab" aria-selected="true" data-tea3d-step="0">
+          <button type="button" id="tea3d-tab-0" class="tea3d-step-btn is-active" role="tab" aria-selected="true" aria-controls="tea3d-stage-wrap" tabindex="0" data-tea3d-step="0">
             <span class="tea3d-step-index"><span>01</span><span class="tea3d-step-state">體驗中</span></span>
             <span class="tea3d-step-name">採菁</span>
           </button>
-          <button type="button" class="tea3d-step-btn" role="tab" aria-selected="false" data-tea3d-step="1">
+          <button type="button" id="tea3d-tab-1" class="tea3d-step-btn" role="tab" aria-selected="false" aria-controls="tea3d-stage-wrap" tabindex="-1" data-tea3d-step="1">
             <span class="tea3d-step-index"><span>02</span><span class="tea3d-step-state">可體驗</span></span>
             <span class="tea3d-step-name">遮雨棚萎凋</span>
           </button>
-          <button type="button" class="tea3d-step-btn" role="tab" aria-selected="false" data-tea3d-step="2">
+          <button type="button" id="tea3d-tab-2" class="tea3d-step-btn" role="tab" aria-selected="false" aria-controls="tea3d-stage-wrap" tabindex="-1" data-tea3d-step="2">
             <span class="tea3d-step-index"><span>03</span><span class="tea3d-step-state">可體驗</span></span>
             <span class="tea3d-step-name">滾筒炒菁</span>
           </button>
-          <button type="button" class="tea3d-step-btn" role="tab" aria-selected="false" data-tea3d-step="3">
+          <button type="button" id="tea3d-tab-3" class="tea3d-step-btn" role="tab" aria-selected="false" aria-controls="tea3d-stage-wrap" tabindex="-1" data-tea3d-step="3">
             <span class="tea3d-step-index"><span>04</span><span class="tea3d-step-state">可體驗</span></span>
             <span class="tea3d-step-name">布球團揉</span>
           </button>
-          <button type="button" class="tea3d-step-btn" role="tab" aria-selected="false" data-tea3d-step="4">
+          <button type="button" id="tea3d-tab-4" class="tea3d-step-btn" role="tab" aria-selected="false" aria-controls="tea3d-stage-wrap" tabindex="-1" data-tea3d-step="4">
             <span class="tea3d-step-index"><span>05</span><span class="tea3d-step-state">可體驗</span></span>
             <span class="tea3d-step-name">焙籠乾燥</span>
           </button>
-          <button type="button" class="tea3d-step-btn" role="tab" aria-selected="false" data-tea3d-step="5">
+          <button type="button" id="tea3d-tab-5" class="tea3d-step-btn" role="tab" aria-selected="false" aria-controls="tea3d-stage-wrap" tabindex="-1" data-tea3d-step="5">
             <span class="tea3d-step-index"><span>06</span><span class="tea3d-step-state">可體驗</span></span>
             <span class="tea3d-step-name">品茗完成</span>
           </button>
         </div>
 
         <!-- 3D 互動舞台區 -->
-        <div class="tea3d-stage-wrap">
+        <div class="tea3d-stage-wrap" id="tea3d-stage-wrap" role="tabpanel" aria-labelledby="tea3d-tab-0">
           <!-- HUD 操作指引與無障礙輔助控制（手機端自動置頂於畫布上方） -->
           <div class="tea3d-hud-top">
             <div class="tea3d-prompt-bubble">
@@ -216,7 +244,7 @@
             <p class="tea3d-finale-desc" id="tea3d-finale-desc"></p>
             <p class="tea3d-finale-recommend" id="tea3d-finale-recommend"></p>
             <div class="tea3d-finale-actions">
-              <a href="index.html?tea=spring#contact" class="tea3d-cta-inquiry" id="tea3d-finale-cta">預約試茶／詢價清香春茶 ↗</a>
+              <a href="index.html?tea=spring#order-form" class="tea3d-cta-inquiry" id="tea3d-finale-cta">預約試茶／詢價清香春茶 →</a>
               <button type="button" class="tea3d-btn-replay" id="tea3d-finale-replay">重新體驗</button>
             </div>
           </div>
@@ -298,8 +326,16 @@
       <div class="footer-brand">
         <strong>德億茶莊 DEYI TEA HOUSE</strong> · 台灣杉林溪高山烏龍茶專賣
       </div>
+      <nav class="footer-nav" aria-label="頁尾站內導覽">
+        <a href="index.html#teas">當季茶品</a>
+        <a href="story.html">風土製茶</a>
+        <a href="brewing.html">泡茶計時</a>
+        <a href="tea-craft.html">3D 製茶</a>
+        <a href="index.html#order-form">門市訂購</a>
+        <a href="#top">回到頁首 ↑</a>
+      </nav>
       <div class="footer-meta">
-        <span>實體門市：<a href="https://www.google.com.tw/maps/place/%E5%BE%B7%E5%84%84%E8%8C%B6%E8%8E%8A%E6%B0%91%E5%AE%BF/@23.7348271,120.7853577,17z/data=!3m1!4b1!4m9!3m8!1s0x346ed3bdeab6b143:0x20ea22945a922c42!5m2!4m1!1i2!8m2!3d23.7348271!4d120.7853577!16s%2Fg%2F11g__mk9v" target="_blank" rel="noopener noreferrer">558 南投縣鹿谷鄉鳳凰村鳳園路13號（德億茶莊民宿）↗</a></span>
+        <span>實體門市：<a href="https://www.google.com.tw/maps/place/%E5%BE%B7%E5%84%84%E8%8C%B6%E8%8E%8A%E6%B0%91%E5%AE%BF/@23.7348271,120.7853577,17z/data=!3m1!4b1!4m9!3m8!1s0x346ed3bdeab6b143:0x20ea22945a922c42!5m2!4m1!1i2!8m2!3d23.7348271!4d120.7853577!16s%2Fg%2F11g__mk9v" target="_blank" rel="noopener noreferrer">558 南投縣鹿谷鄉鳳凰村鳳園路13號（德億茶莊民宿）↗<span class="sr-only">（另開新視窗）</span></a></span>
         <span>服務電話：<a href="tel:0492752193" class="tabular-nums">049-2752193</a></span>
       </div>
       <p class="footer-copy">© 2026 德億茶莊 DEYI TEA HOUSE. All Rights Reserved.</p>
