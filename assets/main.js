@@ -27,43 +27,123 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   updateStoreStatus();
 
-  // 2. Hero Interactive Spec Sheet Switcher
+  // 2. Hero Interactive Spec Sheet Switcher (5 Classic Teas + 1 Seasonal Limited)
   const HERO_TEA_DATA = {
-    spring: {
-      name: '杉林溪高山烏龍 · 春茶',
-      swatchClass: 'swatch--spring',
+    alpine: {
+      name: '杉林溪高山茶',
+      swatchClass: 'swatch--alpine',
       liquorLabel: '湯色：蜜綠金黃',
+      originPlace: '南投・杉林溪',
       altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
-      roastLevel: '輕焙火',
+      roastLevel: '輕發酵',
       roastFlavor: '蘭花冷香清揚、茶湯滑順回甘生津',
-      lastStep: '5 乾燥',
-      highlightLast: false,
-      ctaLabel: '預約訂購「當季春茶」',
-      formValue: '杉林溪高山烏龍 · 當季春茶 (四兩 150g)'
+      steps: [
+        { label: '1 採菁', highlight: false },
+        { label: '2 萎凋', highlight: false },
+        { label: '3 浪菁', highlight: false },
+        { label: '4 殺菁', highlight: false },
+        { label: '5 揉捻', highlight: false },
+        { label: '6 乾燥', highlight: false }
+      ],
+      processAriaLabel: '查看六道製茶工序詳細說明：採菁、萎凋、浪菁、殺菁、揉捻、乾燥',
+      ctaLabel: '預約訂購「杉林溪高山茶」',
+      formValue: '杉林溪高山茶 (四兩 150g)'
     },
-    winter: {
-      name: '杉林溪高山烏龍 · 冬茶',
-      swatchClass: 'swatch--winter',
-      liquorLabel: '湯色：澄亮鵝黃',
-      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
-      roastLevel: '極輕焙',
-      roastFlavor: '冷山韻味鮮明、茶氣凝鍊持久耐泡',
-      lastStep: '5 乾燥',
-      highlightLast: false,
-      ctaLabel: '預約訂購「嚴選冬茶」',
-      formValue: '杉林溪高山烏龍 · 嚴選冬茶 (四兩 150g)'
+    dongding: {
+      name: '凍頂烏龍',
+      swatchClass: 'swatch--dongding',
+      liquorLabel: '湯色：金黃琥珀',
+      originPlace: '南投・鹿谷',
+      altitude: '凍頂茶區 · 四兩 150g · NT$ 2,000',
+      roastLevel: '中發酵・中焙火',
+      roastFlavor: '熟果韻與焙火暖香平衡、甘醇紮實',
+      steps: [
+        { label: '1 採菁', highlight: false },
+        { label: '2 萎凋', highlight: false },
+        { label: '3 浪菁', highlight: false },
+        { label: '4 殺菁', highlight: false },
+        { label: '5 揉捻', highlight: false },
+        { label: '6 乾燥', highlight: false }
+      ],
+      processAriaLabel: '製程同高山茶六道工序：採菁、萎凋、浪菁、殺菁、揉捻、乾燥',
+      ctaLabel: '預約訂購「凍頂烏龍」',
+      formValue: '凍頂烏龍 (四兩 150g)'
     },
-    roasted: {
-      name: '杉林溪高山烏龍 · 熟香烏龍',
-      swatchClass: 'swatch--roasted',
-      liquorLabel: '湯色：琥珀橙金',
+    heavyroast: {
+      name: '精緻重焙烏龍',
+      swatchClass: 'swatch--heavyroast',
+      liquorLabel: '湯色：深琥珀紅',
+      originPlace: '南投・杉林溪',
       altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
-      roastLevel: '中度慢焙',
-      roastFlavor: '堅果蜜香與熟果韻、溫潤不傷胃',
-      lastStep: '5 慢火精焙',
-      highlightLast: true,
-      ctaLabel: '預約訂購「熟香烏龍」',
-      formValue: '杉林溪熟香熟火烏龍 (四兩 150g)'
+      roastLevel: '中發酵・重焙火',
+      roastFlavor: '濃郁堅果焦糖熟香、溫潤醇厚不刮胃',
+      steps: [
+        { label: '1 採菁', highlight: false },
+        { label: '2 萎凋', highlight: false },
+        { label: '3 浪菁', highlight: false },
+        { label: '4 殺菁', highlight: false },
+        { label: '5 揉捻', highlight: false },
+        { label: '6 乾燥', highlight: false },
+        { label: '7 挑梗', highlight: true },
+        { label: '8 焙火', highlight: true }
+      ],
+      processAriaLabel: '六道製程後另加挑梗與焙火：採菁、萎凋、浪菁、殺菁、揉捻、乾燥、挑梗、焙火',
+      ctaLabel: '預約訂購「精緻重焙烏龍」',
+      formValue: '精緻重焙烏龍 (四兩 150g)'
+    },
+    black: {
+      name: '小葉紅茶',
+      swatchClass: 'swatch--black',
+      liquorLabel: '湯色：豔紅琥珀',
+      originPlace: '南投・杉林溪',
+      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
+      roastLevel: '全發酵・無焙火',
+      roastFlavor: '天然蜜香與溫柔果香、甜柔不苦澀',
+      steps: [
+        { label: '1 採菁', highlight: false },
+        { label: '2 萎凋', highlight: false },
+        { label: '3 發酵', highlight: true },
+        { label: '4 揉捻', highlight: false },
+        { label: '5 乾燥', highlight: false }
+      ],
+      processAriaLabel: '查看小葉紅茶五道製程：採菁、萎凋、發酵、揉捻、乾燥（無殺菁）',
+      ctaLabel: '預約訂購「小葉紅茶」',
+      formValue: '小葉紅茶 (四兩 150g)'
+    },
+    jinxuan: {
+      name: '清香金萱',
+      swatchClass: 'swatch--jinxuan',
+      liquorLabel: '湯色：淡雅金黃',
+      originPlace: '南投・杉林溪',
+      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
+      roastLevel: '輕發酵・無焙火',
+      roastFlavor: '淡雅奶香與清新花甜尾韻、柔滑好入口',
+      steps: [
+        { label: '1 採菁', highlight: false },
+        { label: '2 萎凋', highlight: false },
+        { label: '3 浪菁', highlight: false },
+        { label: '4 殺菁', highlight: false },
+        { label: '5 揉捻', highlight: false },
+        { label: '6 乾燥', highlight: false }
+      ],
+      processAriaLabel: '製程同高山茶六道工序：採菁、萎凋、浪菁、殺菁、揉捻、乾燥',
+      ctaLabel: '預約訂購「清香金萱」',
+      formValue: '清香金萱 (四兩 150g)'
+    },
+    seasonal: {
+      name: '季節限定',
+      swatchClass: 'swatch--seasonal',
+      liquorLabel: '依當季批次',
+      originPlace: '依當季批次',
+      altitude: '南投精選茶區 · 限量釋出 · 請洽詢售價',
+      roastLevel: '隨節氣調整',
+      roastFlavor: '每季限量精製，歡迎洽詢當季風味與現貨',
+      steps: [
+        { label: '依當季限量批次精製 · 歡迎洽詢茶莊確認', highlight: true, isNote: true }
+      ],
+      processAriaLabel: '季節限定批次製程依當季調整，前往查看六道基礎製茶工序',
+      ctaLabel: '詢問「季節限定」現貨',
+      formValue: '季節限定茶品（詢問當季現貨）'
     }
   };
 
@@ -73,10 +153,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const specNameEl = document.getElementById('spec-tea-name');
   const specDotEl = document.getElementById('spec-liquor-dot');
   const specLiquorEl = document.getElementById('spec-liquor-name');
+  const specOriginPlaceEl = document.getElementById('spec-origin-place');
   const specAltEl = document.getElementById('spec-origin-alt');
   const specRoastEl = document.getElementById('spec-roast-level');
   const specFlavorEl = document.getElementById('spec-roast-flavor');
-  const specLastStepEl = document.getElementById('spec-step-last');
+  const specProcessGridEl = document.getElementById('spec-process-grid');
   const heroCtaLink = document.getElementById('hero-cta-link');
   const heroSpecSheet = document.getElementById('hero-spec-sheet');
   const teaSelect = document.getElementById('utea');
@@ -138,12 +219,25 @@ document.addEventListener('DOMContentLoaded', () => {
     if (specNameEl) specNameEl.textContent = data.name;
     if (specDotEl) specDotEl.className = 'spec-liquor-dot ' + data.swatchClass;
     if (specLiquorEl) specLiquorEl.textContent = data.liquorLabel;
+    if (specOriginPlaceEl && data.originPlace) specOriginPlaceEl.textContent = data.originPlace;
     if (specAltEl) specAltEl.textContent = data.altitude;
     if (specRoastEl) specRoastEl.textContent = data.roastLevel;
     if (specFlavorEl) specFlavorEl.textContent = data.roastFlavor;
-    if (specLastStepEl) {
-      specLastStepEl.textContent = data.lastStep;
-      specLastStepEl.classList.toggle('is-highlighted', data.highlightLast);
+    if (specProcessGridEl && Array.isArray(data.steps)) {
+      specProcessGridEl.className = `spec-process-grid steps-count-${data.steps.length}`;
+      if (data.processAriaLabel) {
+        specProcessGridEl.setAttribute('aria-label', data.processAriaLabel);
+      }
+      const frag = document.createDocumentFragment();
+      data.steps.forEach((step) => {
+        const span = document.createElement('span');
+        span.className = 'spec-step-box'
+          + (step.highlight ? ' is-highlighted' : '')
+          + (step.isNote ? ' is-note' : '');
+        span.textContent = step.label;
+        frag.appendChild(span);
+      });
+      specProcessGridEl.replaceChildren(frag);
     }
     if (heroCtaLink) {
       heroCtaLink.setAttribute('data-selected-tea', data.formValue);
@@ -249,8 +343,10 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const URL_TEA_ALLOWLIST = new Set(['spring', 'winter', 'roasted']);
-  const queryTea = new URLSearchParams(window.location.search).get('tea');
+  const URL_TEA_ALLOWLIST = new Set(['alpine', 'dongding', 'heavyroast', 'black', 'jinxuan', 'seasonal']);
+  const LEGACY_TEA_ALIAS = { spring: 'alpine', winter: 'alpine', roasted: 'heavyroast' };
+  const rawQueryTea = new URLSearchParams(window.location.search).get('tea');
+  const queryTea = rawQueryTea && LEGACY_TEA_ALIAS[rawQueryTea] ? LEGACY_TEA_ALIAS[rawQueryTea] : rawQueryTea;
   if (queryTea && URL_TEA_ALLOWLIST.has(queryTea)) {
     const matchedTab = document.querySelector(`.hero-tea-tab[data-hero-tea="${queryTea}"]`);
     if (matchedTab) matchedTab.click();
@@ -260,7 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // 4. Interactive 5-Step Process Board
+  // 4. Interactive 6-Step Process Board
   const PROCESS_STEPS = [
     {
       title: '01 · 採菁 — 離枝留嫩，守住葉片完整',
@@ -276,35 +372,48 @@ document.addEventListener('DOMContentLoaded', () => {
       caption: '實拍現場 · 高山茶坡手工嫩採一心二葉'
     },
     {
-      title: '02 · 萎凋 — 陽光與室內靜置走水喚香',
-      desc: '先經溫和日光萎凋散去表層多餘水分，再移入室內靜置並定時輕翻走水，使葉片緣微發酵轉化，喚醒高山茶特有的清揚花香。',
-      impact: '走水夠均勻，熱水一沖下去才有天然蘭花香，而不是生青味。',
+      title: '02 · 萎凋 — 日光與室內靜置，均勻消水',
+      desc: '茶菁先經溫和日光萎凋散去表層多餘水分，再移入室內鋪放於層層竹編笳藶萎凋架上靜置透氣，讓葉片軟化並慢慢消水。',
+      impact: '水分由葉梗均勻散失，後續發酵與香氣轉化才會乾淨不悶青。',
       m1Label: '萎凋方式',
-      m1: '日光萎凋 ＋ 室內靜置',
-      m2: '逐次翻動、均勻消水',
-      m3: '激發高山茶細緻蘭花香氣',
+      m1: '日光萎凋 ＋ 室內笳藶靜置',
+      m2: '薄攤透氣、避免日曬過度',
+      m3: '葉質軟化、帶出自然青花韻',
+      webp: 'assets/photos/step-2-indoor-wither.webp',
+      jpg: 'assets/photos/step-2-indoor-wither.jpg',
+      alt: '德億製茶廠室內層層堆疊的竹編笳藶萎凋架與攤放的烏龍茶菁',
+      caption: '實拍現場 · 室內竹編笳藶萎凋架靜置走水'
+    },
+    {
+      title: '03 · 浪菁 — 翻動摩擦再靜置，喚醒綠葉鑲紅邊',
+      desc: '萎凋期間反覆透過竹篩拋翻或竹編浪菁筒輕柔翻動茶菁，讓葉緣彼此摩擦微破再靜置走水，逐步帶動烏龍茶特有的輕至中度發酵。',
+      impact: '浪菁與靜置的節奏決定發酵深淺，香氣由青草氣轉為花香與果香。',
+      m1Label: '浪菁方式',
+      m1: '竹篩拋翻 ／ 浪菁筒翻動',
+      m2: '動靜交替、葉緣微紅',
+      m3: '喚醒花果酵素與層次甜韻',
       webp: 'assets/photos/step-2-wither.webp',
       jpg: 'assets/photos/step-2-wither.jpg',
-      alt: '竹編浪菁筒內部翻動翠綠烏龍茶菁進行走水萎凋',
+      alt: '竹編浪菁筒內部翻動翠綠烏龍茶菁進行走水與浪菁',
       caption: '實拍現場 · 竹編浪菁筒翻動走水喚醒花香'
     },
     {
-      title: '03 · 炒菁 — 高溫鎖鮮，封存山嵐果膠',
-      desc: '在最佳發酵時刻以適度高溫炒菁停止酵素作用，妥善鎖住茶葉翠綠鮮活與天然果膠質，徹底去除生青草味，留存清爽甘醇。',
-      impact: '決定一杯茶「青不青、甜不甜」的分水嶺，也是耐泡甜度的來源。',
+      title: '04 · 殺菁 — 高溫滾筒止酵，封存山嵐果膠',
+      desc: '在最適發酵時刻送入高溫滾筒式殺菁機，瞬間破壞氧化酶停止發酵，徹底去除生青草味，鎖住茶葉翠綠鮮活與天然果膠質。',
+      impact: '決定一杯烏龍「青不青、甜不甜」的分水嶺；小葉紅茶則略過此步改走全發酵。',
       m1Label: '殺菁方式',
-      m1: '適度高溫鍋炒止酵',
+      m1: '高溫滾筒旋轉止酵',
       m2: '去除青氣、留住果膠',
       m3: '保留鮮活翠綠與清甜口感',
       webp: 'assets/photos/step-3-panfire.webp',
       jpg: 'assets/photos/step-3-panfire.jpg',
-      alt: '製茶廠內三台不鏽鋼滾筒式炒菁機與大竹篩中翠綠殺菁茶葉',
-      caption: '實拍現場 · 高溫滾筒式炒菁機殺菁出鍋'
+      alt: '製茶廠內三台不鏽鋼滾筒式殺菁機與大竹篩中翠綠殺菁茶葉',
+      caption: '實拍現場 · 高溫滾筒式殺菁機殺菁出鍋'
     },
     {
-      title: '04 · 揉捻 — 布球團揉成緊實半球顆粒',
-      desc: '將茶葉包入棉布反覆整形與壓揉，逐步揉緊成飽滿勻稱的半球型顆粒，適度破壞葉表細胞組織，讓滋味封存於顆粒之中。',
-      impact: '緊實度越均勻，第一泡慢慢展開、連泡六至八次都還有喉韻。',
+      title: '05 · 揉捻 — 布球團揉成緊實半球顆粒',
+      desc: '將茶葉包入棉布反覆整形與壓揉，逐步揉緊成飽滿勻稱的半球型顆粒，適度擠出茶汁附著葉表，讓滋味封存於顆粒之中。',
+      impact: '緊實度越均勻，第一沖慢慢展開、連沖六至八次都還有喉韻。',
       m1Label: '揉捻方式',
       m1: '多次反覆布球團揉',
       m2: '外型緊結飽滿半球狀',
@@ -315,12 +424,12 @@ document.addEventListener('DOMContentLoaded', () => {
       caption: '實拍現場 · 白棉布緊紮茶球反覆團揉塑形'
     },
     {
-      title: '05 · 乾燥 — 慢火收乾含水量 4% 以下',
-      desc: '最後透過低溫緩慢烘乾去除多餘水氣至含水量 4% 以下，鎖住高山純淨清香；若製作熟香烏龍則進一步以慢火精焙，轉出堅果熟果甘甜。',
-      impact: '乾燥徹底加上真空四兩封存，即使放半年一年依然能泡出山頭甜韻。',
+      title: '06 · 乾燥 — 慢火收乾含水量 4% 以下',
+      desc: '最後透過熱風乾燥去除多餘水氣至含水量 4% 以下，鎖住高山純淨清香；若製作精緻重焙烏龍，還會再進行人工挑梗與多道慢火重焙。',
+      impact: '乾燥徹底加上真空四兩封存，即使存放半年一年依然能沖出山頭甜韻。',
       m1Label: '乾燥標準',
       m1: '含水量 4% 以下低溫封乾',
-      m2: '春／冬茶輕焙 · 熟香中焙',
+      m2: '重焙烏龍另增挑梗與重焙',
       m3: '利於長久存放與穩定醇化',
       webp: 'assets/photos/step-5-dry.webp',
       jpg: 'assets/photos/step-5-dry.jpg',
@@ -390,23 +499,23 @@ document.addEventListener('DOMContentLoaded', () => {
   const VESSEL_CONFIG = {
     teapot: {
       tempNum: '95°C ~ 100°C',
-      tempDesc: '高山茶顆粒緊實，建議以滾燙沸水充分激發高山茶的冷香與花香。',
+      tempDesc: '烏龍類建議 95°C–100°C 沸水激發山頭香；小葉紅茶與清香金萱可微降至 90°C–95°C 更顯清甜。',
       ratioNum: '1 : 20',
-      ratioDesc: '一般紫砂壺或瓷壺，茶葉鋪滿壺底約 1/4 至 1/5 空間即可。',
-      timeNum: '50 秒',
-      timeDesc: '溫潤泡後，第一泡浸泡約 50 秒即可出湯，往後每泡順延 10~15 秒。',
-      refillNum: '6 ~ 8 泡',
-      refillDesc: '正宗高山手採烏龍葉肉肥厚，可連續回沖 6 至 8 次依然香氣清雅。'
+      ratioDesc: '一般紫砂壺或瓷壺，球型烏龍鋪滿壺底約 1/4 至 1/5 空間；條索狀小葉紅茶約置入 1/3 壺身。',
+      timeNum: '90 秒',
+      timeDesc: '第一沖浸泡 90 秒讓茶葉充分舒展，第二沖縮短為 60 秒，第三沖起每沖遞增 10 秒。',
+      refillNum: '6 ~ 8 沖',
+      refillDesc: '正宗高山手採茶菁葉肉肥厚，可連續回沖 6 至 8 沖依然香氣甘甜。'
     },
     mug: {
-      tempNum: '95°C ~ 100°C',
-      tempDesc: '馬克杯可直接沖入熱開水；若想帶甜柔一點可開蓋散熱 10 秒再泡。',
+      tempNum: '90°C ~ 98°C',
+      tempDesc: '馬克杯可直接沖入熱開水；沖泡小葉紅茶或清香金萱時開蓋散熱 10–15 秒更甜柔。',
       ratioNum: '約 3g : 300ml',
-      ratioDesc: '抓取約十元硬幣大小的一小撮茶粒放入 300ml 馬克杯（茶葉約佔杯底一層）。',
+      ratioDesc: '抓取約十元硬幣大小的一小撮球型茶粒放入 300ml 馬克杯（茶葉約佔杯底一層）。',
       timeNum: '2 分半 ~ 3 分',
       timeDesc: '浸泡約 2 分半即可喝一半留一半再回沖，避免久浸讓茶湯過濃。',
       refillNum: '3 ~ 4 次回沖',
-      refillDesc: '辦公室或旅途也能輕鬆喝到杉林溪花香與不澀回甘。'
+      refillDesc: '辦公室或旅途也能輕鬆喝到自然花香、焙香與不澀回甘。'
     }
   };
 
@@ -476,10 +585,11 @@ document.addEventListener('DOMContentLoaded', () => {
     timerProgressBar.style.transform = `scaleX(${clamped.toFixed(4)})`;
   };
 
+  const STEEP_LABELS = ['第一沖', '第二沖', '第三沖', '第四沖', '第五沖', '第六沖'];
   let selectedChipIdx = 0;
-  let selectedSeconds = 50;
-  let selectedLabel = '第 1 泡';
-  let remainingSeconds = 50;
+  let selectedSeconds = 90;
+  let selectedLabel = STEEP_LABELS[0];
+  let remainingSeconds = 90;
   let deadlineMs = 0;
   let pendingNextIdx = -1;
   let timerInterval = null;
@@ -554,8 +664,8 @@ document.addEventListener('DOMContentLoaded', () => {
       c.classList.toggle('is-active', isMatch);
       c.setAttribute('aria-pressed', String(isMatch));
     });
-    selectedSeconds = Number(chip.getAttribute('data-seconds')) || 50;
-    selectedLabel = chip.getAttribute('data-label') || `第 ${idx + 1} 泡`;
+    selectedSeconds = Number(chip.getAttribute('data-seconds')) || 90;
+    selectedLabel = chip.getAttribute('data-label') || STEEP_LABELS[idx] || `第 ${idx + 1} 沖`;
     remainingSeconds = selectedSeconds;
     renderTimerClock();
     setTimerProgress(1);
@@ -564,7 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (timerStartBtn) timerStartBtn.textContent = '開始計時';
     if (announce && timerStatus) {
       timerStatus.className = 'timer-status-line';
-      timerStatus.textContent = `已選${selectedLabel}（${selectedSeconds} 秒），注入沸水後按下開始`;
+      timerStatus.textContent = `已選${selectedLabel}（${selectedSeconds} 秒），注入熱水後按下開始`;
     }
   };
 
@@ -594,18 +704,19 @@ document.addEventListener('DOMContentLoaded', () => {
         playBrewChime();
         const nextIdx = selectedChipIdx + 1;
         if (nextIdx < steepChips.length) {
-          const nextSec = Number(steepChips[nextIdx].getAttribute('data-seconds')) || 65;
+          const nextSec = Number(steepChips[nextIdx].getAttribute('data-seconds')) || 60;
+          const nextLabel = steepChips[nextIdx].getAttribute('data-label') || STEEP_LABELS[nextIdx] || `第 ${nextIdx + 1} 沖`;
           pendingNextIdx = nextIdx;
           if (timerStartBtn) {
-            timerStartBtn.textContent = `開始第 ${nextIdx + 1} 泡 (${nextSec}s)`;
+            timerStartBtn.textContent = `開始${nextLabel} (${nextSec}s)`;
           }
           if (timerStatus) {
             timerStatus.className = 'timer-status-line is-done';
-            timerStatus.textContent = `✓ ${selectedLabel}出湯時間到，請倒盡茶湯享用！可接著泡第 ${nextIdx + 1} 泡。`;
+            timerStatus.textContent = `✓ ${selectedLabel}出湯時間到，請倒盡茶湯享用！可接著沖${nextLabel}。`;
           }
         } else {
           pendingNextIdx = -1;
-          if (timerStartBtn) timerStartBtn.textContent = '重新計時第 6 泡';
+          if (timerStartBtn) timerStartBtn.textContent = `重新計時${STEEP_LABELS[steepChips.length - 1] || '第六沖'}`;
           if (timerStatus) {
             timerStatus.className = 'timer-status-line is-done';
             timerStatus.textContent = `✓ ${selectedLabel}出湯時間到，請倒盡茶湯享用！`;
@@ -778,9 +889,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // 9. Google Form Submission -> Hardened Validation, Formula Injection Defense & Anti-Spam
   const EXPECTED_FORM_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLSdz_uBY2gX00KyCRygSRAhi27kaD3kgXnGyckxNyDYfAlHjfw/formResponse';
   const ALLOWED_TEA_OPTIONS = new Set([
-    '杉林溪高山烏龍 · 當季春茶 (四兩 150g)',
-    '杉林溪高山烏龍 · 嚴選冬茶 (四兩 150g)',
-    '杉林溪熟香熟火烏龍 (四兩 150g)',
+    '杉林溪高山茶 (四兩 150g)',
+    '凍頂烏龍 (四兩 150g)',
+    '精緻重焙烏龍 (四兩 150g)',
+    '小葉紅茶 (四兩 150g)',
+    '清香金萱 (四兩 150g)',
+    '季節限定茶品（詢問當季現貨）',
     '客製化商務/年節茶葉禮盒',
     '預約前往實體門市試茶'
   ]);
@@ -1100,7 +1214,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (controlsDock) controlsDock.hidden = true;
       if (fallbackTitle) fallbackTitle.textContent = '目前無法連線載入 3D 製茶場景';
       if (fallbackDesc) {
-        fallbackDesc.textContent = '可能是網路連線受限或外部 3D 元件載入逾時；您仍可閱讀下方完整五道製茶工藝流程，或點選下方按鈕重試：';
+        fallbackDesc.textContent = '可能是網路連線受限或外部 3D 元件載入逾時；您仍可閱讀下方完整六道製茶工藝流程，或點選下方按鈕重試：';
       }
       if (retryBtn) {
         retryBtn.hidden = false;

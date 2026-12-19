@@ -76,10 +76,10 @@
   color: var(--t3d-muted);
 }
 
-/* 6-Step Progress Navigation (5 Craft Steps + Finale) */
+/* 7-Step Progress Navigation (6 Craft Steps + Finale) */
 #tea-craft-3d .tea3d-steps-nav {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(7, 1fr);
   border: 1.5px solid var(--t3d-ink);
   background: var(--t3d-paper-warm);
   margin-bottom: 20px;
@@ -614,6 +614,7 @@
 
 /* Step-specific Controls Row */
 #tea-craft-3d .tea3d-wither-wrap,
+#tea-craft-3d .tea3d-shake-wrap,
 #tea-craft-3d .tea3d-hold-wrap,
 #tea-craft-3d .tea3d-roast-choice,
 #tea-craft-3d .tea3d-panfire-wrap {
@@ -625,6 +626,7 @@
 }
 
 #tea-craft-3d .tea3d-wither-wrap.is-visible,
+#tea-craft-3d .tea3d-shake-wrap.is-visible,
 #tea-craft-3d .tea3d-hold-wrap.is-visible,
 #tea-craft-3d .tea3d-roast-choice.is-visible,
 #tea-craft-3d .tea3d-panfire-wrap.is-visible {
@@ -908,12 +910,26 @@
     grid-template-columns: repeat(3, 1fr);
   }
 
+  #tea-craft-3d .tea3d-step-btn {
+    min-height: 48px;
+  }
+
   #tea-craft-3d .tea3d-step-btn:nth-child(3n) {
     border-right: none;
   }
 
-  #tea-craft-3d .tea3d-step-btn:nth-child(-n+3) {
+  #tea-craft-3d .tea3d-step-btn:nth-child(-n+6) {
     border-bottom: 1px solid rgba(20, 38, 48, 0.22);
+  }
+
+  #tea-craft-3d .tea3d-step-btn:nth-child(7) {
+    grid-column: 1 / -1;
+    border-right: none;
+    border-bottom: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
   }
 
   #tea-craft-3d .tea3d-canvas-shell {

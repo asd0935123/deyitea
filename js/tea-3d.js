@@ -14,6 +14,7 @@ const GLB_MODEL_PATHS = {
   teaBush: null,
   teaBud: null,
   canopyRack: null,
+  bambooTray: null,   // 浪菁用大圓竹篩（笳藶），e.g. 'assets/models/bamboo-tray.glb'
   rotaryDrum: null,
   rollingMachine: null,
   roastingBasket: null,
@@ -33,6 +34,8 @@ const AUDIO_CLIP_PATHS = {
   pluckSnap: null,     // e.g. 'assets/audio/pluck-snap.mp3'
   basketRustle: null,  // e.g. 'assets/audio/basket-rustle.mp3'
   tarpRustle: null,    // e.g. 'assets/audio/tarp-rustle.mp3'
+  shakeToss: null,     // e.g. 'assets/audio/shake-toss.mp3'（浪菁竹篩拋翻沙沙聲）
+  leafSettle: null,    // e.g. 'assets/audio/leaf-settle.mp3'（浪菁葉片翻落竹篩聲）
   drumTumble: null,    // e.g. 'assets/audio/drum-tumble.mp3'
   clothKnead: null,    // e.g. 'assets/audio/cloth-knead.mp3'
   charcoalRoast: null, // e.g. 'assets/audio/charcoal-roast.mp3'
@@ -40,7 +43,8 @@ const AUDIO_CLIP_PATHS = {
 };
 
 /**
- * 貼近台灣杉林溪 / 鹿谷茶廠真實製程的 5 道製茶工序 + 品茗結局
+ * 貼近台灣杉林溪 / 鹿谷茶廠真實製程的 6 道製茶工序 + 品茗結局
+ * （對應網站高山茶製程：1 採菁 2 萎凋 3 浪菁 4 殺菁 5 揉捻 6 乾燥）
  */
 const STEPS = [
   {
@@ -56,8 +60,8 @@ const STEPS = [
   },
   {
     id: 'wither',
-    shortTitle: '遮雨棚萎凋',
-    badge: '工序 貳 · 遮雨棚拉網萎凋',
+    shortTitle: '萎凋',
+    badge: '工序 貳 · 遮雨棚萎凋',
     prompt: '左右來回拖曳畫面，拉動遮雨黑網下的「萎凋棚布」左右擺盪翻動茶菁，讓水分均勻走水並喚醒蘭花香！',
     assistLabel: '輔助拉棚擺盪一次',
     meterLabel: '遮雨棚走水進度',
@@ -66,36 +70,47 @@ const STEPS = [
     knowledgeEffect: '水分由葉梗均勻散失，沖泡後香氣高揚清雅，不會悶臭或帶生青水味。'
   },
   {
+    id: 'shake',
+    shortTitle: '浪菁',
+    badge: '工序 參 · 竹篩浪菁',
+    prompt: '在畫面上「快速向上甩動」，把大圓竹篩裡的茶菁拋起翻面；每拋一次都要靜置片刻讓葉片走水（鍵盤：點選畫面後按 Space／Enter）。',
+    assistLabel: '輔助拋翻一次',
+    meterLabel: '浪菁發酵度',
+    knowledgeTitle: '03 · 浪菁 — 拋翻摩擦再靜置，養出綠葉鑲紅邊',
+    knowledgeBody: '茶菁移入室內萎凋後，師傅雙手在大圓竹篩（笳藶）上把茶菁輕輕往上拋翻、讓葉緣彼此摩擦，再攤回萎凋架靜置走水；如此反覆數次，葉緣細胞微微破損氧化，慢慢轉成紅褐色。',
+    knowledgeEffect: '拋翻與靜置的節奏決定發酵深淺，香氣由青草味轉為花果香，茶湯更柔順有層次。'
+  },
+  {
     id: 'panfire',
-    shortTitle: '滾筒炒菁',
-    badge: '工序 參 · 滾筒高溫炒菁',
+    shortTitle: '殺菁',
+    badge: '工序 肆 · 滾筒高溫殺菁',
     prompt: '左右滑動或點擊滾筒，加速不鏽鋼滾筒旋轉並讓茶菁在內壁導葉間翻轉滾落，將火力保持在綠色黃金殺菁區！',
     assistLabel: '輔助旋轉滾筒一次',
     meterLabel: '滾筒殺菁進度',
-    knowledgeTitle: '03 · 滾筒炒菁 — 旋轉翻落止酵，高溫鎖住鮮甜果膠',
-    knowledgeBody: '茶菁進入 260°C～300°C 的橫置不鏽鋼滾筒式炒菁機，順著旋轉筒壁與內壁導葉被帶上高處再瀑布般翻落，瞬間破壞氧化酶停止發酵、散出草菁味。',
+    knowledgeTitle: '04 · 殺菁 — 滾筒旋轉翻落止酵，高溫鎖住鮮甜果膠',
+    knowledgeBody: '浪菁後的茶菁進入 260°C～300°C 的橫置不鏽鋼滾筒式殺菁機，順著旋轉筒壁與內壁導葉被帶上高處再瀑布般翻落，瞬間破壞氧化酶停止發酵、散出草菁味。',
     knowledgeEffect: '決定高山烏龍「青不青、甜不甜」的關鍵分水嶺，鎖住天然清花香。'
   },
   {
     id: 'roll',
-    shortTitle: '布球團揉',
-    badge: '工序 肆 · 平揉機布球團揉',
+    shortTitle: '揉捻',
+    badge: '工序 伍 · 平揉機布球團揉',
     prompt: '在畫布上「畫圈轉動」帶動平揉機曲柄壓揉白色棉布茶球！觀察右側竹箕裡的茶條如何一步步縮成飽滿半球形顆粒。',
     assistLabel: '輔助平揉一圈',
     meterLabel: '團揉緊結度',
-    knowledgeTitle: '04 · 布球團揉 — 反覆包布壓揉與解塊，塑出半球形顆粒',
+    knowledgeTitle: '05 · 揉捻 — 包布團揉反覆壓揉與解塊，塑出半球形顆粒',
     knowledgeBody: '將初乾後的茶葉緊緊包入棉布束成布球，放上有放射狀稜條的平揉機盤面旋轉壓揉，並反覆「解塊散熱 → 復炒 → 再包布揉捻」，將鬆散條索塑形為緊結半球形茶粒。',
     knowledgeEffect: '顆粒愈飽滿緊實，熱水沖下才會逐泡慢慢舒展，連泡六至八泡依然厚實有喉韻。'
   },
   {
     id: 'roast',
-    shortTitle: '焙籠乾燥',
-    badge: '工序 伍 · 竹篾焙籠乾燥焙火',
+    shortTitle: '乾燥',
+    badge: '工序 陸 · 竹篾焙籠乾燥焙火',
     prompt: '長按「長按文火焙茶」按鈕（或長按畫布）控火乾燥！停在 60%~78% 可取輕焙清香，烘至 79%~92% 則得熟香熟果韻（過頭會微焦喔）。',
     assistLabel: '一鍵穩火烘乾',
     meterLabel: '焙火與乾燥度',
-    knowledgeTitle: '05 · 焙籠乾燥 — 竹籠文火慢烘，決定春冬清香或熟香韻',
-    knowledgeBody: '覆於傳統細編竹篾焙籠上以文火慢烘降低含水量至 4% 以下；輕焙守住杉林溪的清雅蘭花香，中度慢焙則醇化為不傷胃、帶有熟果蜜香的熟香烏龍。',
+    knowledgeTitle: '06 · 乾燥 — 焙籠文火慢烘，決定清香或熟香韻',
+    knowledgeBody: '覆於傳統細編竹篾焙籠上以文火慢烘降低含水量至 4% 以下；輕焙守住杉林溪高山茶的清雅蘭花香，中度以上慢焙則醇化出凍頂、重焙烏龍般溫潤的熟果蜜香。',
     knowledgeEffect: '出焙火候直接決定茶湯色澤是由蜜綠金黃轉為琥珀橙金，以及整體甘潤度。'
   },
   {
@@ -105,8 +120,8 @@ const STEPS = [
     prompt: '左右拖曳茶席可細看茶湯色澤、茶乾與紫砂壺；亦可隨時點選上方任一工序重玩或切換看兩種焙度湯色！',
     assistLabel: '切換看另一種湯色',
     meterLabel: '製茶工藝展示',
-    knowledgeTitle: '品茗時刻 — 喝之前，您已走完每一道茶廠真實工序',
-    knowledgeBody: '從杉林溪茶樹壟上的一心二葉、遮雨黑網棚布走水、滾筒高溫殺菁、平揉機包布團揉到焙籠收乾，每一泡好茶都是師傅經驗與時間的累積。',
+    knowledgeTitle: '品茗時刻 — 喝之前，您已走完六道茶廠真實工序',
+    knowledgeBody: '從杉林溪茶樹壟上的一心二葉、遮雨黑網棚布走水、竹篩浪菁養出紅邊、滾筒高溫殺菁、平揉機包布團揉到焙籠收乾，六道工序環環相扣，每一泡好茶都是師傅經驗與時間的累積。',
     knowledgeEffect: '歡迎預約來德億茶莊鹿谷門市坐下喝杯熱茶，或直接點右側連結帶入詢價表單。'
   }
 ];
@@ -116,26 +131,26 @@ const STEPS = [
  */
 const FINALE_OUTCOMES = {
   light: {
-    title: '杉林溪清香高山烏龍 · 輕焙完成',
+    title: '高山清香風味 · 輕焙完成',
     pillText: '湯色：蜜綠金黃',
     dotClass: 'is-light',
     liquorHex: 0xd8c958,
     desc: '您選擇在輕焙清香區出焙，茶葉完整保留天然高山蘭花香與果膠鮮甜，茶湯蜜綠金黃透亮、入口清雅回甘。',
-    recommendTitle: '杉林溪高山烏龍 · 當季春茶／嚴選冬茶',
-    recommendTail: '（四兩 150g 真空裝）',
-    ctaText: '預約試茶／詢價清香春茶 ↗',
-    ctaHref: 'index.html?tea=spring#contact'
+    recommendTitle: '杉林溪高山茶／清香金萱',
+    recommendTail: '（每款四兩 150g 真空裝・NT$ 2,000）',
+    ctaText: '預約試茶／詢價杉林溪高山茶 →',
+    ctaHref: 'index.html?tea=alpine#order-form'
   },
   roasted: {
-    title: '杉林溪高山烏龍 · 熟香慢焙完成',
+    title: '熟香焙火風味 · 慢焙完成',
     pillText: '湯色：琥珀橙金',
     dotClass: 'is-roasted',
     liquorHex: 0xc4762a,
     desc: '您以耐心慢火焙至中度熟香區，轉化出溫潤堅果蜜香與熟果甘甜喉韻，茶湯琥珀橙金、醇厚順口不苦澀。',
-    recommendTitle: '杉林溪高山烏龍 · 熟香烏龍',
-    recommendTail: '（四兩 150g 真空裝）',
-    ctaText: '預約試茶／詢價熟香烏龍 ↗',
-    ctaHref: 'index.html?tea=roasted#contact'
+    recommendTitle: '凍頂烏龍／精緻重焙烏龍',
+    recommendTail: '（每款四兩 150g 真空裝・NT$ 2,000）',
+    ctaText: '預約試茶／詢價凍頂烏龍 →',
+    ctaHref: 'index.html?tea=dongding#order-form'
   }
 };
 
@@ -630,6 +645,45 @@ class TeaSoundEngine {
     this.playTone({ type: 'sine', startFreq: 165, endFreq: 105, duration: 0.11, gain: 0.12 });
   }
 
+  // 03 浪菁：竹篩向上拋翻茶菁沙沙呼響聲
+  playShakeToss() {
+    if (this.playCustomSlot('shakeToss', 0.72)) return;
+    this.playFilteredBurst(this.whiteNoiseBuffer, {
+      filterType: 'bandpass',
+      freq: 1450,
+      q: 1.1,
+      duration: 0.22,
+      gain: 0.30,
+      attack: 0.015
+    });
+    this.playFilteredBurst(this.pinkNoiseBuffer, {
+      filterType: 'bandpass',
+      freq: 780,
+      q: 1.4,
+      duration: 0.18,
+      gain: 0.20,
+      attack: 0.01,
+      delay: 0.03
+    });
+    this.playTone({ type: 'triangle', startFreq: 195, endFreq: 310, duration: 0.12, gain: 0.09 });
+  }
+
+  // 03 浪菁：葉片翻落回竹篩輕響聲
+  playLeafSettle() {
+    if (this.playCustomSlot('leafSettle', 0.6)) return;
+    for (let i = 0; i < 3; i++) {
+      this.playFilteredBurst(this.whiteNoiseBuffer, {
+        filterType: 'bandpass',
+        freq: 2200 + i * 380,
+        q: 1.8,
+        duration: 0.09,
+        gain: 0.14 - i * 0.025,
+        attack: 0.005,
+        delay: i * 0.055
+      });
+    }
+  }
+
   // 05 焙籠：文火微炭火劈啪聲
   playEmberCrackle() {
     if (!this.enabled || !this.ctx || !this.whiteNoiseBuffer) return;
@@ -727,6 +781,10 @@ class TeaSoundEngine {
         tarpWindFreq = 210 + energy * 240;
         leafRustle = energy * (0.14 + 0.24 * beat);
         leafFreq = 1950 + energy * 1050;
+      } else if (stepId === 'shake') {
+        const air = params.airEnergy || 0;
+        leafRustle = air * 0.22;
+        leafFreq = 2100 + air * 900;
       } else if (stepId === 'panfire') {
         const spinNorm = params.spinNorm || 0;
         const beat = params.cascadeBeat || 0.5;
@@ -797,6 +855,9 @@ class TeaCraftExperience {
     this.witherWrapEl = sectionEl.querySelector('#tea3d-wither-wrap');
     this.witherStatusEl = sectionEl.querySelector('#tea3d-wither-status');
 
+    this.shakeWrapEl = sectionEl.querySelector('#tea3d-shake-wrap');
+    this.shakeStatusEl = sectionEl.querySelector('#tea3d-shake-status');
+
     this.panfireWrapEl = sectionEl.querySelector('#tea3d-panfire-wrap');
     this.panfireTempEl = sectionEl.querySelector('#tea3d-panfire-temp');
 
@@ -838,7 +899,7 @@ class TeaCraftExperience {
 
     // Shared Free-Navigation Craft State (No forced unlock gate)
     this.currentStepIdx = 0;
-    this.completedSteps = [false, false, false, false, false, false];
+    this.completedSteps = [false, false, false, false, false, false, false];
     this.roastOutcome = 'light'; // 'light' | 'roasted'
 
     // Per-Step Interactive State
@@ -850,6 +911,15 @@ class TeaCraftExperience {
     this.witherSwingCurrent = 0;
     this.witherWaveEnergy = 0;
     this.witherWavePhase = 0;
+
+    this.shakeProgress = 0; // 0..100 (4 toss+rest cycles)
+    this.shakeTossCount = 0;
+    this.shakeRestTimer = 0;
+    this.shakeTossAnim = 0;
+    this.shakeSettlePlayed = true;
+    this.shakeSwipeAccumY = 0;
+    this.shakeTossUsedInDrag = false;
+    this.shakeLastStatusBucket = -1;
 
     this.panfireTemp = 32; // sweet spot 55..85
     this.panfireProgress = 0;
@@ -1191,6 +1261,7 @@ class TeaCraftExperience {
   buildAllStepScenes() {
     this.buildStep1Pluck();
     this.buildStep2CanopyWither();
+    this.buildStep3Shake();
     this.buildStep3RotaryDrum();
     this.buildStep4ClothRoll();
     this.buildStep5Roast();
@@ -1592,7 +1663,182 @@ class TeaCraftExperience {
   }
 
   /* -----------------------------------------------------------------------
-     STEP 3 SCENE: 03 滾筒炒菁 — 台灣茶廠橫置旋轉不鏽鋼滾筒式殺菁機 + 內壁瀑布翻落茶菁
+     STEP 3 SCENE: 03 浪菁 — 室內萎凋架背景、大圓竹篩（笳藶）與葉緣漸紅拋翻茶菁
+     ----------------------------------------------------------------------- */
+  buildStep3Shake() {
+    const root = new THREE.Group();
+
+    // Background stacked indoor bamboo withering racks (笳藶萎凋架)
+    const rackMetalMat = this.toonMat(0x52646d);
+    const rackRimMat = this.toonMat(0xd5b07a);
+    const rackLeafMat = this.toonMat(0x4b7c3c);
+    [-2.55, 2.55].forEach((rx) => {
+      const rack = new THREE.Group();
+      rack.position.set(rx, 0, -2.55);
+      [-0.65, 0.65].forEach((px) => {
+        [-0.5, 0.5].forEach((pz) => {
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 3.25, 8), rackMetalMat);
+          post.position.set(px, 1.62, pz);
+          rack.add(post);
+        });
+      });
+      for (let tier = 0; tier < 6; tier++) {
+        const ty = 0.45 + tier * 0.48;
+        const shelfTray = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.68, 0.09, 20), rackRimMat);
+        shelfTray.position.set(0, ty, 0);
+        addToonOutline(shelfTray, 1.03);
+        rack.add(shelfTray);
+        const shelfBed = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.04, 18), rackLeafMat);
+        shelfBed.position.set(0, ty + 0.04, 0);
+        rack.add(shelfBed);
+      }
+      root.add(rack);
+    });
+
+    // Wooden workbench / trestle supporting the hero winnowing tray
+    const woodMat = this.toonMat(0x7c5737);
+    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 2.5), woodMat);
+    tableTop.position.set(0, 0.72, 0);
+    tableTop.receiveShadow = true;
+    tableTop.castShadow = true;
+    addToonOutline(tableTop, 1.02);
+    root.add(tableTop);
+
+    [[-1.45, -1.0], [1.45, -1.0], [-1.45, 1.0], [1.45, 1.0]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.14), this.toonMat(0x5b3f28));
+      leg.position.set(lx, 0.36, lz);
+      leg.castShadow = true;
+      root.add(leg);
+    });
+
+    // Hero Large Round Bamboo Winnowing Tray (大圓竹篩 / 笳藶)
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0, 0.90, 0.12);
+
+    const bambooDiscMat = new THREE.MeshToonMaterial({
+      map: this.bambooTex,
+      color: 0xd9b37c,
+      gradientMap: this.gradientMap
+    });
+    const trayFloor = new THREE.Mesh(new THREE.CylinderGeometry(1.58, 1.50, 0.06, 36), bambooDiscMat);
+    trayFloor.receiveShadow = true;
+    trayFloor.castShadow = true;
+    addToonOutline(trayFloor, 1.025);
+    trayGroup.add(trayFloor);
+
+    // Woven bamboo torus rim with subtle cloth binding accents
+    const trayRim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.56, 0.095, 12, 42),
+      this.toonMat(0xc49254)
+    );
+    trayRim.rotation.x = Math.PI / 2;
+    trayRim.position.y = 0.08;
+    trayRim.castShadow = true;
+    addToonOutline(trayRim, 1.04);
+    trayGroup.add(trayRim);
+
+    const rimBand = new THREE.Mesh(
+      new THREE.TorusGeometry(1.56, 0.032, 8, 42),
+      this.toonMat(0xede6d6)
+    );
+    rimBand.rotation.x = Math.PI / 2;
+    rimBand.position.y = 0.135;
+    trayGroup.add(rimBand);
+
+    // Two subtle cross-braces underneath
+    [0, Math.PI / 2].forEach((rot) => {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.04, 0.11), this.toonMat(0x8e6032));
+      slat.position.y = -0.05;
+      slat.rotation.y = rot;
+      trayGroup.add(slat);
+    });
+
+    // 48 individual curved tea leaves inside the bamboo tray (green -> red-edged)
+    const shakeLeaves = [];
+    for (let i = 0; i < 48; i++) {
+      const angle = i * 2.39996;
+      const radius = 0.14 + Math.sqrt((i + 0.5) / 48) * 1.18;
+      const bx = Math.cos(angle) * radius;
+      const bz = Math.sin(angle) * radius;
+      const by = 0.06 + (i % 4) * 0.014;
+
+      const mat = new THREE.MeshToonMaterial({
+        map: this.leafVeinTex,
+        color: 0x6fc44a,
+        gradientMap: this.gradientMap,
+        side: THREE.DoubleSide
+      });
+      const leaf = new THREE.Mesh(this.smallTeaLeafGeo, mat);
+      const scale = 0.85 + (i % 5) * 0.1;
+      leaf.scale.setScalar(scale);
+      leaf.position.set(bx, by, bz);
+      const baseYaw = (i * 1.17) % (Math.PI * 2);
+      leaf.rotation.set(0.14 + (i % 3) * 0.06, baseYaw, (i % 2 === 0 ? 1 : -1) * 0.12);
+      leaf.castShadow = true;
+
+      // Subtle russet red-edge margin rim that reveals itself as fermentation advances
+      const edgeRimMat = new THREE.MeshBasicMaterial({
+        color: 0x6fc44a,
+        transparent: true,
+        opacity: 0.0,
+        side: THREE.DoubleSide
+      });
+      const edgeRim = new THREE.Mesh(this.smallTeaLeafGeo, edgeRimMat);
+      edgeRim.scale.set(1.08, 0.96, 1.06);
+      edgeRim.position.y = -0.008;
+      leaf.add(edgeRim);
+
+      leaf.userData = {
+        baseX: bx,
+        baseY: by,
+        baseZ: bz,
+        baseYaw,
+        stagger: (i % 10) * 0.032,
+        peakHeight: 0.95 + (i % 7) * 0.16,
+        spinX: (i % 2 === 0 ? 1 : -1) * (4.2 + (i % 5) * 0.9),
+        spinZ: (i % 3 === 0 ? 1 : -1) * (2.6 + (i % 4) * 0.7),
+        driftX: Math.cos(angle) * 0.14,
+        driftZ: Math.sin(angle) * 0.14,
+        isOuterRedEdge: i % 2 === 0,
+        mat,
+        edgeRimMat
+      };
+      trayGroup.add(leaf);
+      shakeLeaves.push(leaf);
+    }
+
+    root.add(trayGroup);
+
+    // 18 floral aroma particles rising gently during rest (靜置走水)
+    const aromaParticles = [];
+    const pGeo = new THREE.SphereGeometry(0.055, 8, 6);
+    for (let i = 0; i < 18; i++) {
+      const pMat = new THREE.MeshBasicMaterial({
+        color: i % 2 === 0 ? 0xf2b5c4 : 0xf3d883,
+        transparent: true,
+        opacity: 0.0
+      });
+      const pMesh = new THREE.Mesh(pGeo, pMat);
+      const a = (i / 18) * Math.PI * 2;
+      const r = 0.25 + (i % 4) * 0.32;
+      pMesh.position.set(Math.cos(a) * r, 1.05 + (i % 5) * 0.22, Math.sin(a) * r + 0.12);
+      pMesh.userData = {
+        speed: 0.42 + (i % 4) * 0.14,
+        phase: i * 0.9,
+        baseX: Math.cos(a) * r,
+        mat: pMat
+      };
+      root.add(pMesh);
+      aromaParticles.push(pMesh);
+    }
+
+    root.visible = false;
+    this.scene.add(root);
+    this.stepObjects.shake = { root, trayGroup, shakeLeaves, aromaParticles };
+  }
+
+  /* -----------------------------------------------------------------------
+     STEP 4 SCENE: 04 殺菁 — 台灣茶廠橫置旋轉不鏽鋼滾筒式殺菁機 + 內壁瀑布翻落茶菁
      ----------------------------------------------------------------------- */
   buildStep3RotaryDrum() {
     const root = new THREE.Group();
@@ -2127,7 +2373,9 @@ class TeaCraftExperience {
         (gltf) => {
           const styled = applyToonStyleToGltf(gltf.scene, this.gradientMap);
           styled.name = 'glb_' + slot;
-          if (slot === 'teaTray' && this.stepObjects.finale) {
+          if (slot === 'bambooTray' && this.stepObjects.shake) {
+            this.stepObjects.shake.trayGroup.add(styled);
+          } else if (slot === 'teaTray' && this.stepObjects.finale) {
             this.stepObjects.finale.cupAssembly.add(styled);
           }
         },
@@ -2139,7 +2387,7 @@ class TeaCraftExperience {
 
   switchSceneGroup(idx) {
     if (!this.initialized) return;
-    const ids = ['pluck', 'wither', 'panfire', 'roll', 'roast', 'finale'];
+    const ids = ['pluck', 'wither', 'shake', 'panfire', 'roll', 'roast', 'finale'];
     const targetId = ids[idx];
 
     Object.entries(this.stepObjects).forEach(([key, obj]) => {
@@ -2148,7 +2396,7 @@ class TeaCraftExperience {
       }
     });
 
-    const isWorkshop = targetId === 'panfire' || targetId === 'roll' || targetId === 'roast';
+    const isWorkshop = targetId === 'shake' || targetId === 'panfire' || targetId === 'roll' || targetId === 'roast';
     this.outdoorEnvGroup.visible = !isWorkshop;
     this.workshopEnvGroup.visible = isWorkshop;
     const bgHex = isWorkshop ? 0xe4dfd4 : 0xe6efee;
@@ -2158,6 +2406,7 @@ class TeaCraftExperience {
     const camPresets = {
       pluck: { pos: [0.1, 2.75, 5.85], look: [0.05, 0.85, 0.15] },
       wither: { pos: [0.0, 2.25, 6.75], look: [0.0, 1.15, 0] },
+      shake: { pos: [0.0, 3.25, 4.95], look: [0.0, 0.88, 0.1] },
       panfire: { pos: [-0.95, 2.45, 5.45], look: [0.15, 1.44, 0.05] },
       roll: { pos: [0.25, 2.95, 5.85], look: [0.25, 0.72, 0.15] },
       roast: { pos: [0, 3.05, 5.45], look: [0, 1.28, 0] },
@@ -2188,6 +2437,8 @@ class TeaCraftExperience {
       this.isDragging = true;
       this.lastPointerX = e.clientX;
       this.lastPointerY = e.clientY;
+      this.shakeSwipeAccumY = 0;
+      this.shakeTossUsedInDrag = false;
       this.canvasShell.classList.add('is-dragging');
 
       try {
@@ -2221,6 +2472,7 @@ class TeaCraftExperience {
       if (e.pointerId !== this.activePointerId) return;
 
       const dx = e.clientX - this.lastPointerX;
+      const dy = e.clientY - this.lastPointerY;
       this.lastPointerX = e.clientX;
       this.lastPointerY = e.clientY;
 
@@ -2228,6 +2480,15 @@ class TeaCraftExperience {
         this.tryPluckAtPointer(e);
       } else if (stepId === 'wither') {
         this.handleWitherSwingDelta(dx);
+      } else if (stepId === 'shake') {
+        if (dy < 0 && !this.shakeTossUsedInDrag) {
+          this.shakeSwipeAccumY += -dy;
+          if (this.shakeSwipeAccumY >= 28) {
+            this.shakeTossUsedInDrag = true;
+            this.shakeSwipeAccumY = 0;
+            this.triggerShakeToss(false);
+          }
+        }
       } else if (stepId === 'panfire') {
         if (Math.abs(dx) > 4) {
           this.triggerPanfireStir(Math.min(1.0, Math.abs(dx) / 26));
@@ -2259,6 +2520,15 @@ class TeaCraftExperience {
     this.canvasShell.addEventListener('pointerup', releasePointer);
     this.canvasShell.addEventListener('pointercancel', releasePointer);
     this.canvasShell.addEventListener('lostpointercapture', releasePointer);
+    this.canvasShell.addEventListener('keydown', (e) => {
+      if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+        if (STEPS[this.currentStepIdx].id === 'shake') {
+          e.preventDefault();
+          this.sound.unlock();
+          this.triggerShakeToss(false);
+        }
+      }
+    });
     window.addEventListener('blur', clearInteractionState);
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) clearInteractionState();
@@ -2344,16 +2614,51 @@ class TeaCraftExperience {
     }
   }
 
+  triggerShakeToss(isAssist = false) {
+    if (!isAssist && this.shakeRestTimer > 0) {
+      this.sound.playOldLeafBrush();
+      this.showToast('浪菁後要靜置走水喔！等葉片落回竹篩再拋翻', 'warn');
+      return false;
+    }
+
+    this.shakeTossAnim = 1.0;
+    this.shakeSettlePlayed = false;
+    this.shakeRestTimer = 1.4;
+    this.shakeLastStatusBucket = -1;
+    this.sound.playShakeToss();
+
+    if (this.stepObjects.shake && this.stepObjects.shake.trayGroup) {
+      this.spawnBurstParticles(
+        this.stepObjects.shake.trayGroup.position.clone().add(new THREE.Vector3(0, 0.45, 0)),
+        0xf2b5c4
+      );
+    }
+
+    if (!this.completedSteps[2]) {
+      this.shakeTossCount = Math.min(4, this.shakeTossCount + 1);
+      this.shakeProgress = Math.min(100, this.shakeProgress + 25);
+      if (this.shakeProgress >= 100) {
+        this.markStepComplete(2);
+        this.sound.playSweetspotChime(false);
+        this.showToast('浪菁完成！茶菁已養出綠葉鑲紅邊與清雅花果香', 'success');
+      } else {
+        this.showToast(`拋翻成功（${this.shakeTossCount} / 4）！靜置片刻讓葉緣走水發酵`, 'normal');
+      }
+    }
+    this.updateUI();
+    return true;
+  }
+
   triggerPanfireStir(strength = 0.6) {
     this.drumSpinSpeed = Math.min(4.6, this.drumSpinSpeed + 2.2 * strength);
-    if (this.completedSteps[2]) return;
+    if (this.completedSteps[3]) return;
 
     this.panfireTemp = Math.min(100, this.panfireTemp + 11 * strength);
 
     if (this.panfireTemp >= 55 && this.panfireTemp <= 88) {
       this.panfireProgress = Math.min(100, this.panfireProgress + 11 * strength);
       if (this.panfireProgress >= 100) {
-        this.markStepComplete(2);
+        this.markStepComplete(3);
         this.sound.playSweetspotChime(true);
         this.showToast('滾筒殺菁完成！生青氣散盡、高山果膠已鎖住', 'success');
       }
@@ -2391,10 +2696,10 @@ class TeaCraftExperience {
     this.rollCrankAngle += delta * 1.45;
     this.rollSpinEnergy = Math.min(1.0, this.rollSpinEnergy + absDelta * 1.65);
 
-    if (!this.completedSteps[3]) {
+    if (!this.completedSteps[4]) {
       this.rollProgress = Math.min(100, this.rollProgress + (absDelta / (Math.PI * 8)) * 100);
       if (this.rollProgress >= 100) {
-        this.markStepComplete(3);
+        this.markStepComplete(4);
         this.sound.playSweetspotChime(false);
         this.showToast('布球團揉完成！竹箕裡的茶條已緊縮為飽滿半球顆粒', 'success');
       }
@@ -2403,7 +2708,7 @@ class TeaCraftExperience {
   }
 
   setHoldingHeat(holding) {
-    if (this.currentStepIdx !== 4 || this.overheatCooldown > 0) {
+    if (this.currentStepIdx !== 5 || this.overheatCooldown > 0) {
       this.isHoldingHeat = false;
     } else {
       this.isHoldingHeat = holding;
@@ -2420,10 +2725,10 @@ class TeaCraftExperience {
     }
     this.roastOutcome = this.roastProgress >= 79 ? 'roasted' : 'light';
     if (this.roastProgress >= 60) {
-      this.markStepComplete(4);
+      this.markStepComplete(5);
     }
-    this.markStepComplete(5);
-    this.goToStep(5);
+    this.markStepComplete(6);
+    this.goToStep(6);
   }
 
   spawnBurstParticles(originPos, colorHex) {
@@ -2502,7 +2807,7 @@ class TeaCraftExperience {
     if (this.nextStepBtn) {
       this.nextStepBtn.addEventListener('click', () => {
         this.sound.unlock();
-        if (this.currentStepIdx === 4) {
+        if (this.currentStepIdx === 5) {
           this.finalizeRoastAndEnterFinale(true);
         } else if (this.currentStepIdx < STEPS.length - 1) {
           this.goToStep(this.currentStepIdx + 1);
@@ -2592,6 +2897,8 @@ class TeaCraftExperience {
         this.showToast('遮雨棚走水完成！茶菁微顯紅邊、蘭花清香已甦醒', 'success');
       }
       this.updateUI();
+    } else if (id === 'shake') {
+      this.triggerShakeToss(true);
     } else if (id === 'panfire') {
       this.panfireTemp = 72;
       this.triggerPanfireStir(1.1);
@@ -2601,19 +2908,19 @@ class TeaCraftExperience {
       this.rollSpinEnergy = 0.88;
       this.rollProgress = Math.min(100, this.rollProgress + 25);
       if (this.rollProgress >= 100) {
-        this.markStepComplete(3);
+        this.markStepComplete(4);
         this.sound.playSweetspotChime(false);
         this.showToast('布球團揉完成！竹箕裡的茶條已緊縮為飽滿半球顆粒', 'success');
       }
       this.updateUI();
     } else if (id === 'roast') {
       this.roastProgress = this.roastProgress < 65 ? 70 : 85;
-      if (this.roastProgress >= 60) this.markStepComplete(4);
+      if (this.roastProgress >= 60) this.markStepComplete(5);
       this.sound.playSweetspotChime(this.roastProgress >= 79);
       this.showToast(
         this.roastProgress >= 79
-          ? '已烘至 85% 中度熟香區，可點選確認出焙或再重置體驗'
-          : '已乾燥至 70% 輕焙清香區（含水量 <4%），可立即出焙或再長按轉熟香',
+          ? '已烘至 85% 凍頂／重焙熟香區，可點選確認出焙或再重置體驗'
+          : '已乾燥至 70% 高山茶／金萱輕焙區（含水量 <4%），可立即出焙或再長按轉熟香',
         'success'
       );
       this.updateUI();
@@ -2670,6 +2977,22 @@ class TeaCraftExperience {
       this.witherSwingCurrent = 0;
       this.witherWaveEnergy = 0;
       this.stepObjects.wither.canopyLeaves.forEach((l) => l.userData.mat.color.setHex(0x7fd452));
+    } else if (id === 'shake' && this.stepObjects.shake) {
+      this.shakeProgress = 0;
+      this.shakeTossCount = 0;
+      this.shakeRestTimer = 0;
+      this.shakeTossAnim = 0;
+      this.shakeSettlePlayed = true;
+      this.shakeSwipeAccumY = 0;
+      this.shakeTossUsedInDrag = false;
+      this.shakeLastStatusBucket = -1;
+      this.stepObjects.shake.trayGroup.position.set(0, 0.90, 0.12);
+      this.stepObjects.shake.trayGroup.rotation.set(0, 0, 0);
+      this.stepObjects.shake.shakeLeaves.forEach((l) => {
+        l.userData.mat.color.setHex(0x6fc44a);
+        l.userData.edgeRimMat.opacity = 0.0;
+        l.position.set(l.userData.baseX, l.userData.baseY, l.userData.baseZ);
+      });
     } else if (id === 'panfire') {
       this.panfireTemp = 32;
       this.panfireProgress = 0;
@@ -2686,9 +3009,9 @@ class TeaCraftExperience {
   }
 
   resetEntireExperience() {
-    this.completedSteps = [false, false, false, false, false, false];
+    this.completedSteps = [false, false, false, false, false, false, false];
     this.roastOutcome = 'light';
-    for (let i = 4; i >= 0; i--) {
+    for (let i = 5; i >= 0; i--) {
       this.currentStepIdx = i;
       this.resetCurrentStep();
     }
@@ -2742,6 +3065,7 @@ class TeaCraftExperience {
     if (this.knowledgeEffectEl) this.knowledgeEffectEl.textContent = step.knowledgeEffect;
 
     this.witherWrapEl.classList.remove('is-visible');
+    if (this.shakeWrapEl) this.shakeWrapEl.classList.remove('is-visible');
     this.panfireWrapEl.classList.remove('is-visible');
     this.holdWrapEl.classList.remove('is-visible');
     this.roastChoiceEl.classList.remove('is-visible');
@@ -2770,6 +3094,12 @@ class TeaCraftExperience {
           ? `遮雨黑網防護中 ｜ 含水率降至 ${moisture}% · 茶菁微顯紅邊與蘭花清香`
           : `遮雨黑網防護中 ｜ 茶菁含水率：${moisture}%（左右拉動棚布擺盪讓葉片均勻消水）`;
       }
+    } else if (step.id === 'shake') {
+      if (this.shakeWrapEl) this.shakeWrapEl.classList.add('is-visible');
+      pct = this.shakeProgress;
+      countDisplay = isDone ? '綠葉鑲紅邊完成' : `已拋翻 ${this.shakeTossCount} / 4`;
+      meterDisplay = `${Math.round(pct)}%（${this.shakeTossCount} / 4 次）`;
+      this.updateShakeStatusUI();
     } else if (step.id === 'panfire') {
       this.panfireWrapEl.classList.add('is-visible');
       this.bandLightEl.className = 'tea3d-sweetspot-band is-panfire';
@@ -2797,7 +3127,7 @@ class TeaCraftExperience {
         ? '< 4%（安全久存標準）'
         : `${Math.max(4, Math.round(58 - this.roastProgress * 0.9))}%`;
       if (this.roastMoistureEl) {
-        this.roastMoistureEl.textContent = `茶葉含水量：${moisture} ｜ 輕焙區 60–78% · 熟香區 79–92%`;
+        this.roastMoistureEl.textContent = `茶葉含水量：${moisture} ｜ 輕焙清香區 60–78% · 熟香慢焙區 79–92%`;
       }
 
       if (this.roastProgress >= 60) {
@@ -2805,12 +3135,12 @@ class TeaCraftExperience {
         const isDeep = this.roastProgress >= 79;
         if (this.roastChoiceHintEl) {
           this.roastChoiceHintEl.textContent = isDeep
-            ? '目前火候：中度慢焙「熟香烏龍」風味（琥珀橙金茶湯）'
-            : '目前火候：輕焙清香「杉林溪春茶／冬茶」風味（蜜綠金黃茶湯）';
+            ? '目前火候：中重火慢焙「凍頂烏龍／精緻重焙烏龍」風味（琥珀橙金茶湯）'
+            : '目前火候：輕焙清香「杉林溪高山茶／清香金萱」風味（蜜綠金黃茶湯）';
         }
         if (this.confirmRoastBtn) {
           this.confirmRoastBtn.textContent = isDeep
-            ? '以熟香風味出焙品茗 →'
+            ? '以凍頂／重焙熟香出焙品茗 →'
             : '以輕焙清香出焙品茗 →';
         }
         if (this.continueRoastBtn) {
@@ -2855,14 +3185,25 @@ class TeaCraftExperience {
       if (step.id === 'finale') {
         this.nextStepBtn.textContent = '回到第一關重看製程 ↺';
       } else if (step.id === 'roast') {
-        const modeLabel = this.roastProgress >= 79 ? '熟香烏龍' : '輕焙清香';
+        const modeLabel = this.roastProgress >= 79 ? '熟香慢焙' : '輕焙清香';
         this.nextStepBtn.textContent = `直接前往下一關：品茗完成（${modeLabel}）→`;
-        if (this.roastProgress >= 60) this.markStepComplete(4);
+        if (this.roastProgress >= 60) this.markStepComplete(5);
       } else {
         this.nextStepBtn.textContent = isDone
           ? `進入下一步：${STEPS[this.currentStepIdx + 1].shortTitle} →`
           : `直接前往下一關：${STEPS[this.currentStepIdx + 1].shortTitle} →`;
       }
+    }
+  }
+
+  updateShakeStatusUI() {
+    if (!this.shakeStatusEl) return;
+    if (this.completedSteps[2]) {
+      this.shakeStatusEl.textContent = '浪菁完成 ｜ 葉緣已轉紅褐鑲邊、花果香甦醒（可續玩拋翻或前往殺菁）';
+    } else if (this.shakeRestTimer > 0.05) {
+      this.shakeStatusEl.textContent = `靜置走水中（請稍候 ${this.shakeRestTimer.toFixed(1)} 秒）｜ 葉緣摩擦微氧化、香氣轉化中⋯`;
+    } else {
+      this.shakeStatusEl.textContent = '竹篩靜置完成 ｜ 向上快速滑動（或按 Space）再次拋翻茶菁';
     }
   }
 
@@ -3039,14 +3380,88 @@ class TeaCraftExperience {
       });
     }
 
-    // Step 3: Horizontal Rotary Fixation Drum with Waterfall Tumbling Leaves Inside!
+    // Step 3: Bamboo Winnowing Tray Toss & Rest (綠葉鑲紅邊)
+    if (stepId === 'shake' && this.stepObjects.shake) {
+      const { trayGroup, shakeLeaves, aromaParticles } = this.stepObjects.shake;
+
+      if (this.shakeRestTimer > 0) {
+        this.shakeRestTimer = Math.max(0, this.shakeRestTimer - dt);
+        const bucket = Math.ceil(this.shakeRestTimer * 5);
+        if (bucket !== this.shakeLastStatusBucket) {
+          this.shakeLastStatusBucket = bucket;
+          this.updateShakeStatusUI();
+        }
+      }
+
+      if (this.shakeTossAnim > 0) {
+        this.shakeTossAnim = Math.max(0, this.shakeTossAnim - dt * 1.45);
+        const u = 1 - this.shakeTossAnim; // 0 -> 1
+        // Tray lifts & tilts upward quickly, then settles cleanly
+        const trayLift = u < 0.35 ? Math.sin((u / 0.35) * Math.PI) * 0.34 : 0;
+        const trayTilt = u < 0.4 ? Math.sin((u / 0.4) * Math.PI) * -0.22 : 0;
+        trayGroup.position.y = 0.90 + trayLift;
+        trayGroup.rotation.x = trayTilt;
+
+        if (!this.shakeSettlePlayed && u > 0.68) {
+          this.shakeSettlePlayed = true;
+          this.sound.playLeafSettle();
+        }
+      } else {
+        trayGroup.position.y = THREE.MathUtils.lerp(trayGroup.position.y, 0.90, dt * 8);
+        trayGroup.rotation.x = THREE.MathUtils.lerp(trayGroup.rotation.x, 0, dt * 8);
+      }
+
+      const progressRatio = this.shakeProgress / 100;
+      const freshGreen = new THREE.Color(0x6fc44a);
+      const oliveGreen = new THREE.Color(0x4d8a3f);
+      const russetEdge = new THREE.Color(0x9c4c2f);
+      const tossU = this.shakeTossAnim > 0 ? 1 - this.shakeTossAnim : 0;
+
+      shakeLeaves.forEach((leaf) => {
+        const d = leaf.userData;
+        const localT = this.shakeTossAnim > 0
+          ? THREE.MathUtils.clamp((tossU - d.stagger * 0.4) / 0.78, 0, 1)
+          : 0;
+        const arc = localT > 0 && localT < 1 ? Math.sin(localT * Math.PI) : 0;
+
+        leaf.position.set(
+          d.baseX + d.driftX * arc,
+          d.baseY + arc * d.peakHeight,
+          d.baseZ + d.driftZ * arc
+        );
+        if (arc > 0.01) {
+          leaf.rotation.x = 0.14 + localT * Math.PI * 2 * (d.spinX > 0 ? 1 : -1);
+          leaf.rotation.z = localT * Math.PI * (d.spinZ > 0 ? 0.5 : -0.5);
+        } else {
+          leaf.rotation.x = THREE.MathUtils.lerp(leaf.rotation.x, 0.14, dt * 10);
+          leaf.rotation.z = THREE.MathUtils.lerp(leaf.rotation.z, 0.08, dt * 10);
+        }
+
+        d.mat.color.copy(freshGreen).lerp(d.isOuterRedEdge ? oliveGreen : freshGreen, progressRatio * 0.85);
+        d.edgeRimMat.color.copy(russetEdge);
+        d.edgeRimMat.opacity = d.isOuterRedEdge ? progressRatio * 0.92 : progressRatio * 0.52;
+      });
+
+      const restGlow = this.shakeRestTimer > 0 && this.shakeTossAnim < 0.45 ? 0.75 : 0.25;
+      const aromaOpacity = progressRatio * restGlow;
+      aromaParticles.forEach((ap) => {
+        ap.position.y += ap.userData.speed * dt;
+        ap.position.x = ap.userData.baseX + Math.sin(elapsed * 2.2 + ap.userData.phase) * 0.18;
+        if (ap.position.y > 2.55) ap.position.y = 1.05;
+        ap.userData.mat.opacity = aromaOpacity;
+      });
+
+      this.sound.updateContinuous('shake', { airEnergy: this.shakeTossAnim > 0.2 ? this.shakeTossAnim * 0.8 : 0 });
+    }
+
+    // Step 4: Horizontal Rotary Fixation Drum with Waterfall Tumbling Leaves Inside!
     if (stepId === 'panfire' && this.stepObjects.panfire) {
       const { drumGroup, drumLeaves, steamParticles, flameMats } = this.stepObjects.panfire;
 
       this.drumSpinSpeed = THREE.MathUtils.lerp(this.drumSpinSpeed, 0.72, dt * 1.4);
       drumGroup.rotation.z -= this.drumSpinSpeed * dt;
 
-      if (!this.completedSteps[2]) {
+      if (!this.completedSteps[3]) {
         this.panfireTemp = Math.max(28, this.panfireTemp - dt * 5.0);
         if (this.panfireTempEl) {
           this.panfireTempEl.textContent = `滾筒轉速與鍋溫指標：${Math.round(this.panfireTemp)}%（黃金殺菁區 55%～85% · 約 280°C）`;
@@ -3240,6 +3655,9 @@ if (rootSection) {
       completedSteps: [...app.completedSteps],
       pluckPicked: app.pluckPicked,
       witherProgress: app.witherProgress,
+      shakeProgress: app.shakeProgress,
+      shakeTossCount: app.shakeTossCount,
+      shakeRestTimer: app.shakeRestTimer,
       panfireProgress: app.panfireProgress,
       rollProgress: app.rollProgress,
       roastProgress: app.roastProgress,
@@ -3251,26 +3669,31 @@ if (rootSection) {
       app.ensureInitialized();
       app.goToStep(idx);
     },
+    triggerShakeToss: (isAssist = false) => {
+      app.ensureInitialized();
+      return app.triggerShakeToss(isAssist);
+    },
     completeStepForTest: (idx, roastMode = 'light') => {
       app.ensureInitialized();
       app.markStepComplete(idx);
       if (idx === 0) app.pluckPicked = 5;
       if (idx === 1) app.witherProgress = 100;
-      if (idx === 2) { app.panfireTemp = 72; app.panfireProgress = 100; }
-      if (idx === 3) app.rollProgress = 100;
-      if (idx === 4) {
+      if (idx === 2) { app.shakeTossCount = 4; app.shakeProgress = 100; }
+      if (idx === 3) { app.panfireTemp = 72; app.panfireProgress = 100; }
+      if (idx === 4) app.rollProgress = 100;
+      if (idx === 5) {
         app.roastProgress = roastMode === 'roasted' ? 86 : 70;
         app.roastOutcome = roastMode === 'roasted' ? 'roasted' : 'light';
-        app.markStepComplete(5);
+        app.markStepComplete(6);
       }
       app.goToStep(idx);
     },
     finalizeForTest: (roastMode = 'roasted') => {
       app.ensureInitialized();
-      for (let i = 0; i < 6; i++) app.markStepComplete(i);
+      for (let i = 0; i < 7; i++) app.markStepComplete(i);
       app.roastProgress = roastMode === 'roasted' ? 86 : 70;
       app.roastOutcome = roastMode === 'roasted' ? 'roasted' : 'light';
-      app.goToStep(5);
+      app.goToStep(6);
     }
   };
 }

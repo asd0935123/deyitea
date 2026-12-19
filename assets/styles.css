@@ -62,9 +62,12 @@
   --c-success-text: #1b4d20;
   --c-success-text-dark: #143d18;
   --c-status-open-soft: #a8e6af;
-  --c-swatch-spring: #8fa83b;
-  --c-swatch-winter: #e5c547;
-  --c-swatch-roasted: #c4762a;
+  --c-swatch-alpine: #8fa83b;
+  --c-swatch-dongding: #d99b2e;
+  --c-swatch-heavyroast: #9e4b1d;
+  --c-swatch-black: #a83228;
+  --c-swatch-jinxuan: #d9cf6a;
+  --c-swatch-seasonal: #b6624f;
 
   /* Fonts matching DESIGN.md */
   --f-serif: 'Noto Serif TC', Georgia, serif;
@@ -641,11 +644,13 @@ section[id] {
   align-items: center;
   justify-content: center;
   font-family: var(--f-serif);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 900;
   color: var(--c-paper-ink);
-  letter-spacing: 0.14em;
-  padding: 12px 10px;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
+  padding: 10px 8px;
 }
 
 .spec-sheet-td {
@@ -758,17 +763,34 @@ section[id] {
   margin-right: 6px;
 }
 
-/* Process 5-step row inside Spec Sheet (clickable link to story.html#process) */
+/* Process step row inside Spec Sheet (clickable link to story.html#process) */
 .spec-process-grid {
   padding: 10px 12px;
   min-height: 44px;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1.35fr;
-  gap: 5px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 4px;
   align-items: center;
   text-decoration: none;
   color: inherit;
   transition: background 0.18s ease;
+}
+
+.spec-process-grid.steps-count-6 {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.spec-process-grid.steps-count-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.spec-process-grid.steps-count-8 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.spec-process-grid.steps-count-1 {
+  grid-template-columns: 1fr;
 }
 
 .spec-process-grid:hover {
@@ -779,12 +801,18 @@ section[id] {
   border: 1px solid var(--c-border-control);
   background: var(--c-surface-card);
   color: var(--c-paper-ink);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 6px 4px;
+  padding: 5px 3px;
   text-align: center;
   white-space: nowrap;
   transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.spec-step-box.is-note {
+  white-space: normal;
+  padding: 6px 8px;
+  font-size: 12px;
 }
 
 .spec-process-grid:hover .spec-step-box {
@@ -942,6 +970,36 @@ section[id] {
 
 .tea-specimen-card.is-highlighted-card {
   box-shadow: 0 0 0 2px rgba(143, 67, 24, 0.24), 0 12px 28px rgba(20, 38, 48, 0.1);
+}
+
+.tea-specimen-card--seasonal {
+  background: var(--c-paper-spec);
+  border-color: var(--c-copper-deep);
+}
+
+.tea-card-price--inquiry {
+  color: var(--c-copper-deep);
+}
+
+.tea-seasonal-box {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  background: var(--c-copper-tint);
+  border: 1px dashed var(--c-copper-deep);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--c-paper-ink);
+}
+
+.tea-seasonal-badge {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--c-copper-deep);
+  letter-spacing: 0.06em;
 }
 
 .tea-plate-figure {
@@ -1134,18 +1192,19 @@ section[id] {
   border: 1px solid var(--c-paper-ink);
   padding: 18px 24px;
   display: grid;
-  grid-template-columns: auto repeat(3, 1fr);
-  gap: 18px 24px;
-  align-items: center;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px 16px;
+  align-items: stretch;
 }
 
 .compare-label {
+  grid-column: 1 / -1;
   font-family: var(--f-serif);
   font-size: 16px;
   font-weight: 900;
   color: var(--c-paper-ink);
-  padding-right: 18px;
-  border-right: 1px solid var(--c-rule-light);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--c-rule-light);
   white-space: nowrap;
 }
 
@@ -1404,7 +1463,7 @@ button.compare-item.is-active {
 
 .process-tabs-bar {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-bottom: 1.5px solid var(--c-paper-ink);
   background: var(--c-paper-warm);
 }
@@ -1578,7 +1637,7 @@ button.compare-item.is-active {
 
 .process-all-summary {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   border-top: 1px solid var(--c-rule-light);
   background: var(--c-paper);
 }
@@ -1600,6 +1659,22 @@ button.compare-item.is-active {
   color: var(--c-paper-ink);
   font-size: 14px;
   margin-bottom: 4px;
+}
+
+.process-variant-note {
+  padding: 16px 20px;
+  border-top: 1px solid var(--c-rule-light);
+  background: var(--c-paper-spec);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 24px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--c-paper-ink);
+}
+
+.process-variant-note strong {
+  color: var(--c-copper-deep);
 }
 
 .process-3d-banner {
@@ -2862,15 +2937,28 @@ footer {
   }
 
   .products-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .process-all-summary {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .process-mini-item:nth-child(3n) {
+    border-right: none;
+  }
+
+  .process-mini-item:nth-child(-n+3) {
+    border-bottom: 1px solid var(--c-rule-light);
   }
 
   .tea-compare-strip {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
     gap: 12px;
   }
 
   .compare-label {
+    grid-column: 1 / -1;
     border-right: none;
     border-bottom: 1px solid var(--c-rule-light);
     padding-right: 0;
@@ -3213,8 +3301,10 @@ footer {
 
   .hero-tea-tab {
     min-height: 44px;
-    padding: 9px 6px;
-    font-size: 13.5px;
+    padding: 8px 4px;
+    font-size: 13px;
+    gap: 5px;
+    white-space: nowrap;
   }
 
   .hero-pack-col {
@@ -3333,10 +3423,25 @@ footer {
     line-height: 1.35;
   }
 
-  .spec-process-grid {
+  .spec-process-grid,
+  .spec-process-grid.steps-count-6 {
     padding: 5px 5px;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) 1.38fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .spec-process-grid.steps-count-8 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .spec-process-grid.steps-count-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
+  }
+
+  .spec-process-grid.steps-count-1 {
+    grid-template-columns: 1fr;
   }
 
   .spec-step-box {
@@ -3463,13 +3568,22 @@ footer {
   }
 
   .process-tabs-bar {
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .process-step-tab {
+    min-height: 54px;
     padding: 12px 8px;
     align-items: center;
     text-align: center;
+  }
+
+  .process-step-tab:nth-child(3n) {
+    border-right: none;
+  }
+
+  .process-step-tab:nth-child(-n+3) {
+    border-bottom: 1px solid var(--c-rule-light);
   }
 
   .p-tab-name {
@@ -3484,6 +3598,11 @@ footer {
     grid-template-columns: 1fr;
   }
 
+  .process-variant-note {
+    grid-template-columns: 1fr;
+    padding: 14px 16px;
+  }
+
   .process-mini-item {
     border-right: none;
     border-bottom: 1px solid var(--c-rule-light);
@@ -3491,6 +3610,10 @@ footer {
 
   .process-mini-item:last-child {
     border-bottom: none;
+  }
+
+  .process-mini-item:nth-child(3n) {
+    border-right: none;
   }
 
   .brewing-params-grid {
@@ -3508,8 +3631,23 @@ footer {
   .mobile-tea-tabs {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 18px;
+  }
+
+  .mobile-tea-tab {
+    padding: 9px 4px;
+    font-size: 13px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .tea-compare-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .products-grid {
+    grid-template-columns: 1fr;
   }
 
   .products-grid .tea-specimen-card {
@@ -3653,8 +3791,9 @@ footer {
   }
 
   .hero-tea-tab {
-    font-size: 13px;
-    padding: 9px 4px;
+    font-size: 12.5px;
+    padding: 8px 3px;
+    gap: 4px;
   }
 
   .steep-chips {
@@ -3663,7 +3802,7 @@ footer {
 }
 
 @media (max-width: 370px) {
-  .spec-process-grid {
+  .spec-process-grid.steps-count-5 {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -3809,9 +3948,12 @@ footer {
   
 
 /* Utility classes for strict CSP (zero inline styles) */
-.swatch--spring { background-color: var(--c-swatch-spring); }
-.swatch--winter { background-color: var(--c-swatch-winter); }
-.swatch--roasted { background-color: var(--c-swatch-roasted); }
+.swatch--alpine { background-color: var(--c-swatch-alpine); }
+.swatch--dongding { background-color: var(--c-swatch-dongding); }
+.swatch--heavyroast { background-color: var(--c-swatch-heavyroast); }
+.swatch--black { background-color: var(--c-swatch-black); }
+.swatch--jinxuan { background-color: var(--c-swatch-jinxuan); }
+.swatch--seasonal { background-color: var(--c-swatch-seasonal); }
 .status-dot--open { background-color: var(--c-status-open-dot); }
 .status-dot--closed { background-color: var(--c-copper-on-dark); }
 .map-embed-frame { width: 100%; height: 210px; border: 0; display: block; }
