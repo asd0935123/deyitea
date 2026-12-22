@@ -2612,25 +2612,26 @@ class TeaCraftExperience {
   buildStep6Finale() {
     const root = new THREE.Group();
     const trayAssembly = new THREE.Group();
-    trayAssembly.position.set(-0.68, 0, 0.08);
+    trayAssembly.position.set(-0.72, 0, 0.05);
 
-    // Slatted dark timber Gongfu Tea Tray (工夫木茶盤)
-    const trayBase = new THREE.Mesh(new THREE.BoxGeometry(3.45, 0.22, 2.15), this.toonMat(0x47301f));
+    // Slatted dark timber Taiwanese Tea Tray (台灣木茶盤)
+    const trayBase = new THREE.Mesh(new THREE.BoxGeometry(4.30, 0.22, 2.55), this.toonMat(0x47301f));
     trayBase.position.y = 0.11;
     trayBase.receiveShadow = true;
-    addToonOutline(trayBase, 1.025);
+    addToonOutline(trayBase, 1.02);
     trayAssembly.add(trayBase);
 
-    for (let s = -4; s <= 4; s++) {
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(3.25, 0.04, 0.16), this.toonMat(0x5e412c));
+    for (let s = -5; s <= 5; s++) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(4.06, 0.04, 0.16), this.toonMat(0x5e412c));
       slat.position.set(0, 0.24, s * 0.22);
       trayAssembly.add(slat);
     }
 
-    // Classic Clay Teapot (茶壺) on Left
+    // Classic Clay Teapot (茶壺) at back-left
     const potGroup = new THREE.Group();
-    potGroup.position.set(-1.12, 0.26, -0.10);
-    potGroup.rotation.y = 0.35;
+    potGroup.scale.setScalar(0.86);
+    potGroup.position.set(-1.26, 0.26, -0.32);
+    potGroup.rotation.y = 0.28;
     const clayMat = this.toonMat(0x7c4530);
 
     const potPoints = [
@@ -2666,62 +2667,80 @@ class TeaCraftExperience {
     potGroup.add(handle);
     trayAssembly.add(potGroup);
 
-    // Taiwanese Tea Pitcher / Gongdao Cup (茶海 / 公道杯) at Center
+    // Taiwanese Glass Tea Pitcher / Gongdao Cup (茶海 / 公道杯) at front-center
     const pitcherGroup = new THREE.Group();
-    pitcherGroup.position.set(-0.06, 0.26, 0.22);
+    pitcherGroup.position.set(-0.08, 0.26, 0.44);
+    pitcherGroup.rotation.y = -0.20;
     const pitcherPoints = [
       new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.32, 0.0),
-      new THREE.Vector2(0.48, 0.28),
-      new THREE.Vector2(0.45, 0.72),
-      new THREE.Vector2(0.52, 0.94),
-      new THREE.Vector2(0.46, 0.96),
-      new THREE.Vector2(0.39, 0.70),
-      new THREE.Vector2(0.42, 0.28),
-      new THREE.Vector2(0.0, 0.10)
+      new THREE.Vector2(0.28, 0.0),
+      new THREE.Vector2(0.38, 0.28),
+      new THREE.Vector2(0.37, 0.64),
+      new THREE.Vector2(0.40, 0.84)
     ];
     const pitcherGlassMat = new THREE.MeshToonMaterial({
-      color: 0xf0f4f5,
+      color: 0xeaf2f5,
       gradientMap: this.gradientMap,
       transparent: true,
-      opacity: 0.56
+      opacity: 0.42,
+      depthWrite: false,
+      side: THREE.DoubleSide
     });
     const pitcherMesh = new THREE.Mesh(new THREE.LatheGeometry(pitcherPoints, 28), pitcherGlassMat);
-    pitcherMesh.castShadow = true;
-    addToonOutline(pitcherMesh, 1.03);
+    pitcherMesh.renderOrder = 2;
     pitcherGroup.add(pitcherMesh);
+
+    const glassEdgeMat = this.toonMat(0x8ca2ab);
+    const pitcherRim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.40, 0.018, 8, 28),
+      glassEdgeMat
+    );
+    pitcherRim.rotation.x = Math.PI / 2;
+    pitcherRim.position.y = 0.84;
+    pitcherRim.renderOrder = 3;
+    pitcherGroup.add(pitcherRim);
+
+    const pitcherFoot = new THREE.Mesh(
+      new THREE.TorusGeometry(0.28, 0.016, 8, 24),
+      glassEdgeMat
+    );
+    pitcherFoot.rotation.x = Math.PI / 2;
+    pitcherFoot.position.y = 0.02;
+    pitcherGroup.add(pitcherFoot);
 
     const pitcherLiquorMat = new THREE.MeshBasicMaterial({
       color: FINALE_OUTCOMES.light.liquorHex,
       transparent: true,
       opacity: 0.88
     });
-    const pitcherLiquorBody = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.34, 0.54, 24), pitcherLiquorMat);
-    pitcherLiquorBody.position.y = 0.36;
+    const pitcherLiquorBody = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.27, 0.48, 24), pitcherLiquorMat);
+    pitcherLiquorBody.position.y = 0.34;
+    pitcherLiquorBody.renderOrder = 1;
     pitcherGroup.add(pitcherLiquorBody);
 
+    // Clean outer glass C-handle flush with exterior wall (zero stubs poking inside)
     const pitcherHandle = new THREE.Mesh(
-      new THREE.TorusGeometry(0.24, 0.04, 8, 16, Math.PI * 1.05),
-      this.toonMat(0xd6dee0)
+      new THREE.TorusGeometry(0.18, 0.032, 8, 16, Math.PI),
+      glassEdgeMat
     );
-    pitcherHandle.position.set(-0.46, 0.52, 0);
-    pitcherHandle.rotation.z = Math.PI * 0.45;
+    pitcherHandle.position.set(-0.37, 0.46, 0);
+    pitcherHandle.rotation.z = Math.PI * 0.5;
     pitcherGroup.add(pitcherHandle);
     trayAssembly.add(pitcherGroup);
 
     // White Porcelain Tasting Cup (白瓷品茗杯) at front-right
     const cupGroup = new THREE.Group();
-    cupGroup.position.set(0.92, 0.26, 0.28);
+    cupGroup.position.set(1.16, 0.26, 0.48);
     const cupPoints = [
       new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.34, 0.0),
-      new THREE.Vector2(0.42, 0.14),
-      new THREE.Vector2(0.66, 0.54),
-      new THREE.Vector2(0.75, 0.92),
-      new THREE.Vector2(0.68, 0.94),
-      new THREE.Vector2(0.58, 0.55),
-      new THREE.Vector2(0.36, 0.14),
-      new THREE.Vector2(0.0, 0.12)
+      new THREE.Vector2(0.24, 0.0),
+      new THREE.Vector2(0.31, 0.12),
+      new THREE.Vector2(0.42, 0.36),
+      new THREE.Vector2(0.48, 0.64),
+      new THREE.Vector2(0.43, 0.64),
+      new THREE.Vector2(0.38, 0.36),
+      new THREE.Vector2(0.26, 0.12),
+      new THREE.Vector2(0.0, 0.09)
     ];
     const cupMesh = new THREE.Mesh(new THREE.LatheGeometry(cupPoints, 32), this.toonMat(0xf4f1ea));
     cupMesh.castShadow = true;
@@ -2733,20 +2752,20 @@ class TeaCraftExperience {
       transparent: true,
       opacity: 0.92
     });
-    const liquorDisc = new THREE.Mesh(new THREE.CircleGeometry(0.66, 30), liquorMat);
+    const liquorDisc = new THREE.Mesh(new THREE.CircleGeometry(0.42, 28), liquorMat);
     liquorDisc.rotation.x = -Math.PI / 2;
-    liquorDisc.position.y = 0.86;
+    liquorDisc.position.y = 0.58;
     cupGroup.add(liquorDisc);
 
-    // Bamboo Tea Scoop Presentation Vessel (賞茶竹則) beside cup
+    // Bamboo Tea Scoop Presentation Vessel (賞茶竹則) at back-right
     const teaPickTray = new THREE.Group();
-    teaPickTray.position.set(1.22, 0.34, -0.45);
-    teaPickTray.rotation.set(0.18, -0.35, 0);
+    teaPickTray.position.set(1.06, 0.32, -0.56);
+    teaPickTray.rotation.set(0.14, -0.32, 0);
     const scoopDish = new THREE.Mesh(
       new THREE.CylinderGeometry(0.42, 0.38, 0.10, 18),
       new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xdab27c, gradientMap: this.gradientMap })
     );
-    scoopDish.scale.set(1.25, 1, 0.8);
+    scoopDish.scale.set(1.20, 1, 0.78);
     addToonOutline(scoopDish, 1.04);
     teaPickTray.add(scoopDish);
 
@@ -2754,7 +2773,7 @@ class TeaCraftExperience {
     for (let i = 0; i < 12; i++) {
       const p = new THREE.Mesh(dryGeo, this.toonMat(0x284e34));
       const a = i * 2.4;
-      const r = Math.sqrt(i / 12) * 0.28;
+      const r = Math.sqrt(i / 12) * 0.26;
       p.position.set(Math.cos(a) * r, 0.08, Math.sin(a) * r * 0.72);
       teaPickTray.add(p);
     }
@@ -2762,12 +2781,13 @@ class TeaCraftExperience {
 
     // Gentle rising steam curls above cup
     const cupSteam = [];
-    const sGeo = new THREE.SphereGeometry(0.11, 10, 8);
+    const sGeo = new THREE.SphereGeometry(0.095, 10, 8);
     for (let i = 0; i < 16; i++) {
       const sMat = new THREE.MeshBasicMaterial({ color: 0xfbf6ed, transparent: true, opacity: 0.42 });
       const sMesh = new THREE.Mesh(sGeo, sMat);
-      sMesh.position.set((Math.random() - 0.5) * 0.48, 0.98 + Math.random() * 1.5, (Math.random() - 0.5) * 0.48);
-      sMesh.userData = { speed: 0.45 + Math.random() * 0.35, phase: Math.random() * Math.PI * 2, mat: sMat };
+      const baseX = (Math.random() - 0.5) * 0.32;
+      sMesh.position.set(baseX, 0.68 + Math.random() * 1.4, (Math.random() - 0.5) * 0.32);
+      sMesh.userData = { speed: 0.45 + Math.random() * 0.35, phase: Math.random() * Math.PI * 2, baseX, mat: sMat };
       cupSteam.push(sMesh);
       cupGroup.add(sMesh);
     }
@@ -2823,7 +2843,9 @@ class TeaCraftExperience {
       panfire: { pos: [-0.85, 3.10, 7.25], look: [0.05, 0.98, 0.55] },
       roll: { pos: [0.25, 3.05, 6.95], look: [0.18, 0.98, 0.1] },
       roast: { pos: [0.85, 2.55, 5.25], look: [0.0, 1.15, 0.25] },
-      finale: { pos: [-0.72, 2.55, 6.15], look: [0.55, 0.65, 0.08] }
+      finale: window.innerWidth <= 992
+        ? { pos: [-0.72, 3.05, 8.65], look: [-0.72, 0.58, 0.05] }
+        : { pos: [-0.75, 2.95, 7.25], look: [0.52, 0.68, 0.05] }
     };
     const preset = camPresets[targetId] || camPresets.pluck;
     this.camera.position.set(...preset.pos);
@@ -4043,7 +4065,7 @@ class TeaCraftExperience {
       });
     }
 
-    // Step 6: Gongfu Tea Tray Gentle Orbit & Steam
+    // Step 7: Taiwanese Tea Tray Gentle Orbit & Steam
     if (stepId === 'finale' && this.stepObjects.finale) {
       this.sound.updateContinuous('finale', {});
       const { cupAssembly, cupSteam } = this.stepObjects.finale;
@@ -4053,9 +4075,9 @@ class TeaCraftExperience {
       cupAssembly.rotation.y = this.finaleOrbitYaw;
       cupSteam.forEach((cs) => {
         cs.position.y += cs.userData.speed * dt;
-        cs.position.x += Math.sin(elapsed * 1.8 + cs.userData.phase) * 0.16 * dt;
-        if (cs.position.y > 2.6) cs.position.y = 0.98;
-        const heightRatio = (cs.position.y - 0.98) / 1.62;
+        cs.position.x = cs.userData.baseX + Math.sin(elapsed * 1.8 + cs.userData.phase) * 0.08;
+        if (cs.position.y > 2.15) cs.position.y = 0.68;
+        const heightRatio = (cs.position.y - 0.68) / 1.47;
         cs.userData.mat.opacity = Math.max(0, 0.45 * (1 - heightRatio));
       });
     }
