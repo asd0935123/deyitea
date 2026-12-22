@@ -2820,13 +2820,14 @@ class TeaCraftExperience {
       beltSlats.push(slat);
     }
 
-    // 72 rolled Oolong tea pellets traveling smoothly along the conveyor mesh belt
+    // 72 fresh damp rolled Oolong tea pellets traveling smoothly into the dryer throat
     const roastPellets = [];
+    const freshIncomingColors = [0x5c9648, 0x67a352, 0x528a3f];
     const pelletGeo = new THREE.SphereGeometry(0.082, 8, 6);
     for (let i = 0; i < 72; i++) {
       const px = -0.82 + ((i * 0.6180339887) % 1) * 1.64;
       const pz = -0.68 + ((i / 72)) * 1.42;
-      const pMat = this.toonMat(0x4b7740);
+      const pMat = this.toonMat(freshIncomingColors[i % freshIncomingColors.length]);
       const pMesh = new THREE.Mesh(pelletGeo, pMat);
       pMesh.scale.set(1.12, 0.72, 0.96);
       pMesh.position.set(px, 0.115 + (i % 2) * 0.02, pz);
@@ -2886,7 +2887,7 @@ class TeaCraftExperience {
     dryerCatchTray.add(dTrayRim);
 
     // Dried Oolong mound accumulating inside 大笳藶 as drying progresses
-    const driedPileMat = this.toonMat(0x4b7740);
+    const driedPileMat = this.toonMat(0x3e5235);
     const driedPileGroup = new THREE.Group();
     driedPileGroup.visible = false;
     driedPileGroup.scale.set(0.01, 0.01, 0.01);
@@ -2899,7 +2900,7 @@ class TeaCraftExperience {
 
     for (let i = 0; i < 34; i++) {
       const dp = new THREE.Mesh(pelletGeo, driedPileMat);
-      dp.scale.set(1.12, 0.72, 0.96);
+      dp.scale.set(0.86, 0.64, 0.80);
       const a = i * 2.39996;
       const r = Math.sqrt((i + 0.5) / 34) * 0.58;
       const py = 0.11 + Math.max(0, 1 - (r / 0.66) ** 2) * 0.11;
@@ -2914,7 +2915,7 @@ class TeaCraftExperience {
     const fallingDriedPellets = [];
     for (let i = 0; i < 26; i++) {
       const fp = new THREE.Mesh(pelletGeo, driedPileMat);
-      fp.scale.set(1.12, 0.72, 0.96);
+      fp.scale.set(0.86, 0.64, 0.80);
       fp.visible = false;
       const a = i * 2.39996;
       const r = Math.sqrt(((i % 13) + 0.5) / 13) * 0.56;
@@ -3786,6 +3787,9 @@ class TeaCraftExperience {
       this.isHoldingHeat = false;
       if (this.stepObjects.roast) {
         const rt = this.stepObjects.roast;
+        if (rt.driedPileMat) {
+          rt.driedPileMat.color.setHex(0x3e5235);
+        }
         if (rt.driedPileGroup) {
           rt.driedPileGroup.visible = false;
           rt.driedPileGroup.scale.set(0.01, 0.01, 0.01);
@@ -4494,21 +4498,19 @@ class TeaCraftExperience {
         });
       }
 
-      const wetGreen = new THREE.Color(0x4b7740);
-      const lightGloss = new THREE.Color(0x1f3d28);
-      const roastedAmber = new THREE.Color(0x4a311e);
-      const activeDryCol = p < 0.78
-        ? wetGreen.clone().lerp(lightGloss, p / 0.78)
-        : lightGloss.clone().lerp(roastedAmber, (p - 0.78) / 0.22);
-
       roastPellets.forEach((pel) => {
         pel.userData.zLocal -= beltSpeed * dt;
         if (pel.userData.zLocal < -0.72) pel.userData.zLocal += 1.46;
         pel.position.z = pel.userData.zLocal;
-        pel.userData.mat.color.copy(activeDryCol);
       });
 
       if (driedPileMat) {
+        const dryStart = new THREE.Color(0x3e5235);
+        const lightDryFinish = new THREE.Color(0x2a3f29);
+        const roastedDryBrown = new THREE.Color(0x5c3c22);
+        const activeDryCol = p < 0.78
+          ? dryStart.clone().lerp(lightDryFinish, THREE.MathUtils.clamp(p / 0.78, 0, 1))
+          : lightDryFinish.clone().lerp(roastedDryBrown, THREE.MathUtils.clamp((p - 0.78) / 0.14, 0, 1));
         driedPileMat.color.copy(activeDryCol);
       }
 
