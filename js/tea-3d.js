@@ -430,6 +430,9 @@ class TeaSoundEngine {
     this.compressor = null;
     this.whiteNoiseBuffer = null;
     this.pinkNoiseBuffer = null;
+    this.leafGrainBuffer = null;
+    this.lastWitherGrainTime = 0;
+    this.lastKneadStrokeTime = 0;
     this.customBuffers = {};
     this.loops = null;
   }
@@ -497,6 +500,26 @@ class TeaSoundEngine {
       b1 = 0.96300 * b1 + w * 0.2965164;
       b2 = 0.57000 * b2 + w * 1.0526913;
       pinkData[i] = Math.max(-1, Math.min(1, (b0 + b1 + b2 + w * 0.1848) * 0.14));
+    }
+
+    // Pre-generate 1.5s granular leaf-tumble buffer (220 short Hann-windowed foliage micro-impulses)
+    const grainLen = Math.floor(ctx.sampleRate * 1.5);
+    this.leafGrainBuffer = ctx.createBuffer(1, grainLen, ctx.sampleRate);
+    const leafData = this.leafGrainBuffer.getChannelData(0);
+    for (let g = 0; g < 220; g++) {
+      const burstMs = 8 + Math.random() * 14; // 8–22 ms crisp micro-burst
+      const burstLen = Math.max(16, Math.floor((burstMs / 1000) * ctx.sampleRate));
+      const startIdx = Math.floor(Math.random() * Math.max(1, grainLen - burstLen));
+      const amp = 0.25 + Math.random() * 0.65;
+      let prevW = 0;
+      for (let j = 0; j < burstLen; j++) {
+        const win = 0.5 * (1 - Math.cos((2 * Math.PI * j) / (burstLen - 1)));
+        const w = Math.random() * 2 - 1;
+        const crisp = w - prevW * 0.65; // high-frequency weighted zero-mean foliage snap
+        prevW = w;
+        const val = leafData[startIdx + j] + crisp * win * amp * 0.68;
+        leafData[startIdx + j] = Math.max(-1, Math.min(1, val));
+      }
     }
 
     // Helper to spin up persistent silent filtered noise loops
@@ -645,6 +668,166 @@ class TeaSoundEngine {
     this.playTone({ type: 'sine', startFreq: 165, endFreq: 105, duration: 0.11, gain: 0.12 });
   }
 
+  // 02 萎凋：顆粒化鮮葉翻滾沙沙聲 + 換向短促乾爽帆布輕抖聲（取代原本像燒火的連續低頻噪聲）
+  playWitherLeafTumble(intensity = 0.7, isReversal = false) {
+    if (!this.enabled || !this.ctx || !this.leafGrainBuffer) return;
+    try {
+      const amp = Math.max(0.18, Math.min(1, intensity));
+      this.lastWitherGrainTime = this.ctx.currentTime;
+
+      // Layer 1: Crisp fluttering leaf-on-leaf tumble grains
+      const count = 4 + (Math.random() > 0.45 ? 1 : 0);
+      for (let i = 0; i < count; i++) {
+        this.playFilteredBurst(this.leafGrainBuffer, {
+          filterType: 'bandpass',
+          freq: 2500 + Math.random() * 2000,
+          q: 1.7 + Math.random() * 0.5,
+          duration: 0.048 + Math.random() * 0.047,
+          gain: (0.14 + Math.random() * 0.08) * amp,
+          attack: 0.008,
+          delay: (i / count) * 0.085 + Math.random() * 0.012
+        });
+      }
+
+      // Layer 2: Fresh leafy body brush
+      [0.015, 0.055].forEach((d, idx) => {
+        this.playFilteredBurst(this.leafGrainBuffer, {
+          filterType: 'bandpass',
+          freq: 1250 + idx * 320 + Math.random() * 180,
+          q: 1.5,
+          duration: 0.065 + idx * 0.04,
+          gain: 0.11 * amp,
+          attack: 0.01,
+          delay: d
+        });
+      });
+
+      // Layer 3: Brief dry tarp flick ONLY on swing reversal (zero sustained rumble)
+      if (isReversal && this.pinkNoiseBuffer) {
+        const now = this.ctx.currentTime;
+        const dur = 0.065;
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.pinkNoiseBuffer;
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.Q.setValueAtTime(2.2, now);
+        bp.frequency.setValueAtTime(300, now);
+        bp.frequency.exponentialRampToValueAtTime(520, now + dur);
+
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(0.12 * amp, now + 0.01);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        src.connect(bp);
+        bp.connect(g);
+        g.connect(this.compressor);
+        src.start(now, Math.random() * 0.8, dur + 0.02);
+      }
+    } catch {
+      // Safe fallback
+    }
+  }
+
+  // 05 揉捻：棉布茶糰壓揉觸感聲（厚實悶壓 + 木盤粗布顆粒摩擦 + 茶葉壓實微脆聲，取代像風吹的連續音）
+  playClothKneadStroke(intensity = 0.75, tightness = 0.3, delay = 0) {
+    if (!this.enabled || !this.ctx || !this.pinkNoiseBuffer) return;
+    try {
+      const amp = Math.max(0.22, Math.min(1, intensity));
+      const tight = Math.max(0, Math.min(1, tightness));
+      const now = this.ctx.currentTime + delay;
+      this.lastKneadStrokeTime = now;
+
+      // Layer 1: Weighty cloth-ball compression thump
+      const thumpOsc = this.ctx.createOscillator();
+      thumpOsc.type = 'triangle';
+      thumpOsc.frequency.setValueAtTime(126 + tight * 18, now);
+      thumpOsc.frequency.exponentialRampToValueAtTime(62, now + 0.135);
+
+      const thumpLP = this.ctx.createBiquadFilter();
+      thumpLP.type = 'lowpass';
+      thumpLP.frequency.setValueAtTime(260, now);
+
+      const thumpGain = this.ctx.createGain();
+      thumpGain.gain.setValueAtTime(0.0001, now);
+      thumpGain.gain.linearRampToValueAtTime(0.22 * amp, now + 0.018);
+      thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.145);
+
+      thumpOsc.connect(thumpLP);
+      thumpLP.connect(thumpGain);
+      thumpGain.connect(this.compressor);
+      thumpOsc.start(now);
+      thumpOsc.stop(now + 0.17);
+
+      // Layer 2: Coarse cotton-fabric & ribbed wood-disc rubbing friction (LFO amplitude-modulated grain)
+      const rubDur = 0.15;
+      const rubSrc = this.ctx.createBufferSource();
+      rubSrc.buffer = this.pinkNoiseBuffer;
+      const rubBP = this.ctx.createBiquadFilter();
+      rubBP.type = 'bandpass';
+      rubBP.frequency.setValueAtTime(760 + tight * 260, now);
+      rubBP.Q.setValueAtTime(2.1, now);
+
+      const rubModGain = this.ctx.createGain();
+      rubModGain.gain.setValueAtTime(0.65, now);
+      const rubLfo = this.ctx.createOscillator();
+      rubLfo.type = 'sine';
+      rubLfo.frequency.setValueAtTime(28 + Math.random() * 6, now);
+      const rubLfoDepth = this.ctx.createGain();
+      rubLfoDepth.gain.setValueAtTime(0.35, now);
+      rubLfo.connect(rubLfoDepth);
+      rubLfoDepth.connect(rubModGain.gain);
+
+      const rubEnv = this.ctx.createGain();
+      rubEnv.gain.setValueAtTime(0.0001, now);
+      rubEnv.gain.linearRampToValueAtTime(0.24 * amp, now + 0.018);
+      rubEnv.gain.exponentialRampToValueAtTime(0.0001, now + rubDur);
+
+      rubSrc.connect(rubBP);
+      rubBP.connect(rubModGain);
+      rubModGain.connect(rubEnv);
+      rubEnv.connect(this.compressor);
+      rubSrc.start(now, Math.random() * 0.8, rubDur + 0.03);
+      rubLfo.start(now);
+      rubLfo.stop(now + rubDur + 0.03);
+
+      // Subtle woody-cloth twist creak
+      const creakOsc = this.ctx.createOscillator();
+      creakOsc.type = 'sawtooth';
+      creakOsc.frequency.setValueAtTime(190 + tight * 35, now);
+      creakOsc.frequency.exponentialRampToValueAtTime(140, now + 0.11);
+      const creakLP = this.ctx.createBiquadFilter();
+      creakLP.type = 'lowpass';
+      creakLP.frequency.setValueAtTime(460, now);
+      const creakGain = this.ctx.createGain();
+      creakGain.gain.setValueAtTime(0.0001, now);
+      creakGain.gain.linearRampToValueAtTime(0.042 * amp, now + 0.015);
+      creakGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.115);
+      creakOsc.connect(creakLP);
+      creakLP.connect(creakGain);
+      creakGain.connect(this.compressor);
+      creakOsc.start(now);
+      creakOsc.stop(now + 0.13);
+
+      // Layer 3: Compacting tea-leaves micro-crunch inside cloth ball
+      if (this.leafGrainBuffer) {
+        [0.03, 0.075].forEach((offset, idx) => {
+          this.playFilteredBurst(this.leafGrainBuffer, {
+            filterType: 'bandpass',
+            freq: 1650 + idx * 320 + tight * 250,
+            q: 2.4,
+            duration: 0.045,
+            gain: 0.095 * amp,
+            attack: 0.005,
+            delay: delay + offset
+          });
+        });
+      }
+    } catch {
+      // Safe fallback
+    }
+  }
+
   // 03 浪菁：竹編浪菁筒慢轉翻滾沙沙聲
   playShakeToss() {
     if (this.playCustomSlot('shakeToss', 0.72)) return;
@@ -775,12 +958,12 @@ class TeaSoundEngine {
       let clothFreq = 520;
 
       if (stepId === 'wither') {
-        const energy = params.waveEnergy || 0;
-        const beat = params.cascadeBeat || 0.5;
-        tarpWind = energy * 0.28;
-        tarpWindFreq = 210 + energy * 240;
-        leafRustle = energy * (0.14 + 0.24 * beat);
-        leafFreq = 1950 + energy * 1050;
+        // Discrete granular leaf-tumble bursts replace continuous fire-like noise loops
+        tarpWind = 0;
+        leafRustle = 0;
+        drumHearth = 0;
+        sizzle = 0;
+        clothKnead = 0;
       } else if (stepId === 'shake') {
         const air = params.airEnergy || 0;
         leafRustle = air * 0.22;
@@ -795,10 +978,12 @@ class TeaSoundEngine {
         leafFreq = 1800 + spinNorm * 900;
         sizzle = params.sizzleLevel ? params.sizzleLevel * 0.11 : 0;
       } else if (stepId === 'roll') {
-        const knead = params.kneadEnergy || 0;
-        clothKnead = knead * 0.34;
-        clothFreq = 420 + knead * 300;
-        drumHearth = knead * 0.12;
+        // Discrete tactile cloth-ball kneading strokes replace continuous wind-like loop
+        clothKnead = 0;
+        drumHearth = 0;
+        tarpWind = 0;
+        leafRustle = 0;
+        sizzle = 0;
       } else if (stepId === 'roast') {
         if (params.isHoldingHeat) {
           drumHearth = 0.14;
@@ -913,6 +1098,7 @@ class TeaCraftExperience {
     this.witherSwingCurrent = 0;
     this.witherWaveEnergy = 0;
     this.witherWavePhase = 0;
+    this.witherGrainTimer = 0;
 
     this.shakeProgress = 0; // 0..100 (4 toss+rest cycles)
     this.shakeTossCount = 0;
@@ -932,6 +1118,7 @@ class TeaCraftExperience {
     this.rollProgress = 0; // 0..100
     this.rollCrankAngle = 0;
     this.rollSpinEnergy = 0;
+    this.rollSoundAngleAccum = 0;
 
     this.roastProgress = 0; // 0..100
     this.isHoldingHeat = false;
@@ -3148,11 +3335,17 @@ class TeaCraftExperience {
     if (absDx < 3) return;
 
     const dir = Math.sign(dx);
-    const dirReverseBonus = (this.lastMoveDir !== 0 && dir !== this.lastMoveDir) ? 1.85 : 0.75;
+    const isReversal = this.lastMoveDir !== 0 && dir !== this.lastMoveDir;
+    const dirReverseBonus = isReversal ? 1.85 : 0.75;
     this.lastMoveDir = dir;
 
     this.witherSwingTarget = THREE.MathUtils.clamp(this.witherSwingTarget + dx * 0.015, -0.56, 0.56);
     this.witherWaveEnergy = Math.min(1.0, this.witherWaveEnergy + absDx * 0.025);
+
+    if (isReversal && absDx >= 6) {
+      this.sound.playWitherLeafTumble(Math.min(1, 0.45 + absDx * 0.015), true);
+      this.witherGrainTimer = 0.095;
+    }
 
     if (!this.completedSteps[1]) {
       this.witherProgress = Math.min(100, this.witherProgress + absDx * 0.12 * dirReverseBonus);
@@ -3250,6 +3443,16 @@ class TeaCraftExperience {
 
     this.rollCrankAngle += delta * 1.45;
     this.rollSpinEnergy = Math.min(1.0, this.rollSpinEnergy + absDelta * 1.65);
+    this.rollSoundAngleAccum += absDelta;
+
+    const nowSec = this.sound.ctx ? this.sound.ctx.currentTime : performance.now() / 1000;
+    if (this.rollSoundAngleAccum >= 0.85 && nowSec - this.sound.lastKneadStrokeTime >= 0.13) {
+      this.rollSoundAngleAccum = 0;
+      this.sound.playClothKneadStroke(
+        Math.min(1, 0.45 + this.rollSpinEnergy * 0.55),
+        this.rollProgress / 100
+      );
+    }
 
     if (!this.completedSteps[4]) {
       this.rollProgress = Math.min(100, this.rollProgress + (absDelta / (Math.PI * 8)) * 100);
@@ -3445,6 +3648,8 @@ class TeaCraftExperience {
       this.witherSwingTarget = (this.lastMoveDir >= 0 ? -0.45 : 0.45);
       this.lastMoveDir = Math.sign(this.witherSwingTarget);
       this.witherWaveEnergy = 0.95;
+      this.witherGrainTimer = 0.095;
+      this.sound.playWitherLeafTumble(0.85, true);
       this.witherProgress = Math.min(100, this.witherProgress + 25);
       if (this.witherProgress >= 100) {
         this.markStepComplete(1);
@@ -3461,6 +3666,9 @@ class TeaCraftExperience {
       this.hideCircleGuide();
       this.rollCrankAngle += Math.PI * 2;
       this.rollSpinEnergy = 0.88;
+      this.rollSoundAngleAccum = 0;
+      this.sound.playClothKneadStroke(0.85, this.rollProgress / 100, 0);
+      this.sound.playClothKneadStroke(0.72, Math.min(1, this.rollProgress / 100 + 0.1), 0.20);
       this.rollProgress = Math.min(100, this.rollProgress + 25);
       if (this.rollProgress >= 100) {
         this.markStepComplete(4);
@@ -3499,6 +3707,8 @@ class TeaCraftExperience {
     this.currentStepIdx = idx;
     this.setHoldingHeat(false);
     this.rollSpinEnergy = 0;
+    this.witherGrainTimer = 0;
+    this.rollSoundAngleAccum = 0;
     this.sound.muteAllContinuous();
     if (this.toastEl) {
       clearTimeout(this.toastTimer);
@@ -3532,6 +3742,7 @@ class TeaCraftExperience {
       this.witherSwingTarget = 0;
       this.witherSwingCurrent = 0;
       this.witherWaveEnergy = 0;
+      this.witherGrainTimer = 0;
       this.stepObjects.wither.canopyLeaves.forEach((l) => l.userData.mat.color.setHex(0x7fd452));
     } else if (id === 'shake' && this.stepObjects.shake) {
       this.shakeProgress = 0;
@@ -3569,6 +3780,7 @@ class TeaCraftExperience {
     } else if (id === 'roll') {
       this.rollProgress = 0;
       this.rollCrankAngle = 0;
+      this.rollSoundAngleAccum = 0;
     } else if (id === 'roast') {
       this.roastProgress = 0;
       this.isHoldingHeat = false;
@@ -3934,10 +4146,14 @@ class TeaCraftExperience {
         ap.userData.mat.opacity = mistOpacity;
       });
 
-      this.sound.updateContinuous('wither', {
-        waveEnergy: this.witherWaveEnergy,
-        cascadeBeat: 0.4 + 0.6 * Math.abs(Math.sin(this.witherWavePhase))
-      });
+      this.sound.updateContinuous('wither', {});
+      if (this.witherWaveEnergy > 0.14) {
+        this.witherGrainTimer -= dt;
+        if (this.witherGrainTimer <= 0) {
+          this.sound.playWitherLeafTumble(this.witherWaveEnergy, false);
+          this.witherGrainTimer = 0.095 + (1 - this.witherWaveEnergy) * 0.065;
+        }
+      }
     }
 
     // Step 3: Taiwanese Bamboo Tumbling Cage (竹編浪菁筒) — Gentle Slow Roll + Rest!
