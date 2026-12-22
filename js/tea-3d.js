@@ -51,11 +51,11 @@ const STEPS = [
     id: 'pluck',
     shortTitle: '採菁',
     badge: '工序 壹 · 茶園手工採菁',
-    prompt: '點擊杉林溪高山茶行頂端鮮綠亮眼的「一心二葉」嫩芽（共 5 株）採進竹簍，老葉留在枝頭繼續養護喔！',
+    prompt: '點擊杉林溪高山茶樹頂端鮮綠亮眼的「一心二葉」嫩芽（共 5 株）採進竹簍，老葉留在枝頭繼續養護喔！',
     assistLabel: '輔助採摘一株',
     meterLabel: '採菁進度',
     knowledgeTitle: '01 · 採菁 — 離枝留嫩，只取一心二葉',
-    knowledgeBody: '海拔 1,600 公尺杉林溪茶區清晨露水退去後，沿著修剪整齊的高山茶坡茶行，手工採下頂端「一心二葉」至「一心三葉」鮮嫩茶梢，裝入腰掛式採茶竹簍，保留完整葉脈與果膠質。',
+    knowledgeBody: '海拔 1,600 公尺杉林溪茶區清晨露水退去後，沿著山坡上生長翠綠的高山茶樹，手工採下頂端「一心二葉」至「一心三葉」鮮嫩茶梢，裝入腰掛式採茶竹簍，保留完整葉脈與果膠質。',
     knowledgeEffect: '只取鮮嫩芽葉不混老梗老葉，茶湯才能維持清澈透亮、喝起來甘醇不苦澀。'
   },
   {
@@ -121,7 +121,7 @@ const STEPS = [
     assistLabel: '切換看另一種湯色',
     meterLabel: '製茶工藝展示',
     knowledgeTitle: '品茗時刻 — 喝之前，您已走完六道台灣茶廠真實工序',
-    knowledgeBody: '從杉林溪高山茶行的手工嫩採、遮雨黑網棚帆布消水、竹編浪菁筒輕轉靜置、斜傾不鏽鋼殺菁、四柱平揉機包布團揉，到甲種熱風乾燥機穩定收乾，每一沖好茶都是台灣製茶師傅經驗與時間的累積。',
+    knowledgeBody: '從杉林溪高山茶樹的手工嫩採、遮雨黑網棚帆布消水、竹編浪菁筒輕轉靜置、斜傾不鏽鋼殺菁、四柱平揉機包布團揉，到甲種熱風乾燥機穩定收乾，每一沖好茶都是台灣製茶師傅經驗與時間的累積。',
     knowledgeEffect: '歡迎預約來德億茶莊鹿谷門市坐下喝杯熱茶，或直接點右側連結帶入詢價表單。'
   }
 ];
@@ -1182,7 +1182,7 @@ class TeaCraftExperience {
   /**
    * 建立寫實「一心二葉」茶梢或「對口老葉」枝條（具真實茶葉片、葉脈紋與自然下彎）
    */
-  buildRealisticTeaShoot(isBud = true) {
+  buildRealisticTeaShoot(isBud = true, showHalo = true) {
     const group = new THREE.Group();
     const stemMat = this.toonMat(isBud ? 0x7bc94f : 0x3b4d37);
     const tipMat = this.toonMat(isBud ? 0xc2f57c : 0x224a2d);
@@ -1225,13 +1225,15 @@ class TeaCraftExperience {
       group.add(leaf2);
 
       // Subtle warm highlight ring at stem node so interactive targets read clearly against dense leaves
-      const halo = new THREE.Mesh(
-        new THREE.RingGeometry(0.11, 0.15, 20),
-        new THREE.MeshBasicMaterial({ color: 0xfbf6ed, side: THREE.DoubleSide, transparent: true, opacity: 0.5 })
-      );
-      halo.rotation.x = -Math.PI / 2;
-      halo.position.y = 0.05;
-      group.add(halo);
+      if (showHalo) {
+        const halo = new THREE.Mesh(
+          new THREE.RingGeometry(0.11, 0.15, 20),
+          new THREE.MeshBasicMaterial({ color: 0xfbf6ed, side: THREE.DoubleSide, transparent: true, opacity: 0.5 })
+        );
+        halo.rotation.x = -Math.PI / 2;
+        halo.position.y = 0.05;
+        group.add(halo);
+      }
     } else {
       // Mature leathery double leaves (no tender upright bud)
       const oldMat = this.toonMat(leafColorHex, { map: this.leafVeinTex, side: THREE.DoubleSide });
@@ -1271,47 +1273,199 @@ class TeaCraftExperience {
   }
 
   /* -----------------------------------------------------------------------
-     STEP 1 SCENE: 01 採菁 — 杉林溪弧形修剪高山茶行、280片實葉 InstancedMesh 與細編採茶竹簍
+     STEP 1 SCENE: 01 採菁 — 杉林溪山坡多株台灣高山茶樹、梯田茶園遠景、480片實葉 InstancedMesh 與細編採茶竹簍
      ----------------------------------------------------------------------- */
   buildStep1Pluck() {
     const root = new THREE.Group();
 
-    // Raised mountain black-soil mound (茶畦)
-    const ridgeSoilGeo = new THREE.CylinderGeometry(1.1, 1.38, 3.85, 18);
-    ridgeSoilGeo.rotateZ(Math.PI / 2);
-    ridgeSoilGeo.scale(1, 0.34, 0.85);
-    const soilMound = new THREE.Mesh(ridgeSoilGeo, this.toonMat(0x463527));
-    soilMound.position.set(-0.72, 0.14, 0.08);
-    soilMound.receiveShadow = true;
-    addToonOutline(soilMound, 1.02);
-    root.add(soilMound);
+    // Gentle moss-green hillside contour merging naturally into outdoorGround (NO planter box)
+    const hillGeo = new THREE.SphereGeometry(8.6, 26, 14);
+    hillGeo.scale(1.55, 0.085, 0.92);
+    const hillMesh = new THREE.Mesh(hillGeo, this.toonMat(0x89a47a));
+    hillMesh.position.set(0, -0.58, -1.65);
+    hillMesh.receiveShadow = true;
+    root.add(hillMesh);
 
-    // Forked woody tea trunks & branches visible under hedge skirt
-    const woodMat = this.toonMat(0x5d4129);
-    [-1.95, -1.35, -0.75, -0.15, 0.45].forEach((tx, idx) => {
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.085, 0.56, 7), woodMat);
-      trunk.position.set(tx, 0.42, (idx % 2 === 0 ? -0.12 : 0.16));
-      trunk.rotation.z = (idx % 2 === 0 ? 0.12 : -0.12);
-      addToonOutline(trunk, 1.05);
-      root.add(trunk);
+    // Stepped background terraced tea-plantation rows receding up the misty hillside
+    const buildTerraceRow = (zPos, baseY, colorHex, width, count, seedOffset) => {
+      const rowGroup = new THREE.Group();
+      const rowMat = this.toonMat(colorHex);
+      for (let i = 0; i < count; i++) {
+        const u = count === 1 ? 0 : (i / (count - 1)) * 2 - 1;
+        const rGeo = new THREE.IcosahedronGeometry(0.72 + (i % 3) * 0.09, 1);
+        rGeo.scale(1.55, 0.62, 0.95);
+        const mound = new THREE.Mesh(rGeo, rowMat);
+        mound.position.set(
+          u * (width * 0.5),
+          baseY + Math.sin(u * 2.2 + seedOffset) * 0.14 + (i % 2) * 0.06,
+          zPos + Math.cos(u * 1.8 + seedOffset) * 0.22
+        );
+        mound.rotation.y = (i + seedOffset) * 0.7;
+        mound.receiveShadow = true;
+        rowGroup.add(mound);
+      }
+      root.add(rowGroup);
+    };
+    buildTerraceRow(-2.55, 0.35, 0x2f613d, 14.5, 14, 0.3);
+    buildTerraceRow(-4.45, 0.90, 0x3d704a, 16.5, 16, 1.4);
 
-      [-0.38, 0.38].forEach((forkTilt) => {
-        const limb = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.045, 0.42, 6), woodMat);
-        limb.position.set(tx + forkTilt * 0.25, 0.68, (idx % 2 === 0 ? -0.12 : 0.16));
-        limb.rotation.z = forkTilt * 1.1;
-        root.add(limb);
+    // 3 distinct multi-branched Taiwanese high-mountain tea trees (茶樹株)
+    const treeSpecs = [
+      {
+        x: -1.78, z: -0.05, s: 0.94,
+        trunkTiltZ: 0.06, trunkTiltX: -0.04,
+        lobes: [
+          { dx: 0.0, dy: 1.24, dz: 0.0, rx: 0.56, ry: 0.30, rz: 0.46, c: 0x1b4729 },
+          { dx: -0.34, dy: 1.18, dz: 0.16, rx: 0.39, ry: 0.27, rz: 0.34, c: 0x225632 },
+          { dx: 0.34, dy: 1.22, dz: -0.08, rx: 0.40, ry: 0.28, rz: 0.34, c: 0x2a663c },
+          { dx: -0.22, dy: 1.38, dz: 0.10, rx: 0.34, ry: 0.22, rz: 0.30, c: 0x2a663c },
+          { dx: 0.24, dy: 1.42, dz: -0.06, rx: 0.32, ry: 0.24, rz: 0.28, c: 0x225632 },
+          { dx: 0.0, dy: 1.14, dz: 0.28, rx: 0.36, ry: 0.22, rz: 0.28, c: 0x1b4729 }
+        ]
+      },
+      {
+        x: -0.62, z: 0.12, s: 1.06,
+        trunkTiltZ: -0.05, trunkTiltX: 0.03,
+        lobes: [
+          { dx: 0.0, dy: 1.30, dz: 0.0, rx: 0.62, ry: 0.33, rz: 0.50, c: 0x1b4729 },
+          { dx: -0.38, dy: 1.22, dz: 0.18, rx: 0.42, ry: 0.28, rz: 0.36, c: 0x225632 },
+          { dx: 0.36, dy: 1.24, dz: 0.08, rx: 0.44, ry: 0.29, rz: 0.36, c: 0x2a663c },
+          { dx: -0.22, dy: 1.44, dz: 0.11, rx: 0.35, ry: 0.25, rz: 0.32, c: 0x2a663c },
+          { dx: 0.22, dy: 1.42, dz: -0.14, rx: 0.35, ry: 0.24, rz: 0.32, c: 0x225632 },
+          { dx: 0.04, dy: 1.18, dz: 0.34, rx: 0.38, ry: 0.23, rz: 0.28, c: 0x1b4729 }
+        ]
+      },
+      {
+        x: 0.56, z: -0.08, s: 0.96,
+        trunkTiltZ: 0.05, trunkTiltX: 0.02,
+        lobes: [
+          { dx: 0.0, dy: 1.26, dz: 0.0, rx: 0.58, ry: 0.31, rz: 0.46, c: 0x1b4729 },
+          { dx: -0.34, dy: 1.18, dz: 0.14, rx: 0.39, ry: 0.27, rz: 0.34, c: 0x2a663c },
+          { dx: 0.38, dy: 1.20, dz: 0.12, rx: 0.40, ry: 0.26, rz: 0.34, c: 0x225632 },
+          { dx: -0.08, dy: 1.40, dz: 0.12, rx: 0.36, ry: 0.24, rz: 0.32, c: 0x2a663c },
+          { dx: 0.20, dy: 1.38, dz: -0.12, rx: 0.34, ry: 0.22, rz: 0.30, c: 0x225632 },
+          { dx: 0.02, dy: 1.14, dz: 0.26, rx: 0.34, ry: 0.21, rz: 0.28, c: 0x1b4729 }
+        ]
+      }
+    ];
+
+    const barkMat = this.toonMat(0x63452c);
+    const branchMat = this.toonMat(0x6d4e33);
+    const soilPatchMat = this.toonMat(0x5c4734);
+    const allLobeCenters = [];
+
+    treeSpecs.forEach((tree, tIdx) => {
+      const s = tree.s;
+      const treeGroup = new THREE.Group();
+      treeGroup.position.set(tree.x, 0, tree.z);
+
+      // Soft organic earth patch beneath trunk base (NO outlined pot or slab)
+      const earthPatch = new THREE.Mesh(new THREE.CircleGeometry(0.42 * s, 18), soilPatchMat);
+      earthPatch.rotation.x = -Math.PI / 2;
+      earthPatch.position.y = 0.015;
+      earthPatch.receiveShadow = true;
+      treeGroup.add(earthPatch);
+
+      // Flared woody root collar
+      const collar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.082 * s, 0.155 * s, 0.22 * s, 8),
+        barkMat
+      );
+      collar.position.y = 0.11 * s;
+      collar.castShadow = true;
+      addToonOutline(collar, 1.05);
+      treeGroup.add(collar);
+
+      // Gnarled lower + upper trunk segments clearly visible below canopy
+      const lowerTrunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.070 * s, 0.095 * s, 0.44 * s, 8),
+        barkMat
+      );
+      lowerTrunk.position.set(0.01 * s, 0.34 * s, 0);
+      lowerTrunk.rotation.set(tree.trunkTiltX, tIdx * 0.6, tree.trunkTiltZ);
+      lowerTrunk.castShadow = true;
+      addToonOutline(lowerTrunk, 1.05);
+      treeGroup.add(lowerTrunk);
+
+      const upperTrunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.056 * s, 0.074 * s, 0.34 * s, 8),
+        barkMat
+      );
+      upperTrunk.position.set(tree.trunkTiltZ * -0.18 * s, 0.64 * s, tree.trunkTiltX * 0.18 * s);
+      upperTrunk.rotation.set(-tree.trunkTiltX * 0.8, tIdx * 0.9, -tree.trunkTiltZ * 1.15);
+      upperTrunk.castShadow = true;
+      addToonOutline(upperTrunk, 1.05);
+      treeGroup.add(upperTrunk);
+
+      // 5 diverging forked wooden limbs fanning outward & upward inside canopy (NO sticks poking above leaves!)
+      const limbDirs = [
+        { yaw: -2.4, tilt: 0.72, len: 0.56 },
+        { yaw: -0.95, tilt: 0.62, len: 0.54 },
+        { yaw: 0.15, tilt: 0.66, len: 0.52 },
+        { yaw: 1.35, tilt: 0.58, len: 0.55 },
+        { yaw: 2.55, tilt: 0.70, len: 0.52 }
+      ];
+      const junction = new THREE.Vector3(tree.trunkTiltZ * -0.22 * s, 0.58 * s, 0);
+      limbDirs.forEach((ld, li) => {
+        const yaw = ld.yaw + tIdx * 0.35;
+        const limbLen = ld.len * s;
+        const dir = new THREE.Vector3(
+          Math.sin(ld.tilt) * Math.cos(yaw),
+          Math.cos(ld.tilt),
+          Math.sin(ld.tilt) * Math.sin(yaw)
+        ).normalize();
+        const mid = junction.clone().addScaledVector(dir, limbLen * 0.5);
+        const limb = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.026 * s, 0.044 * s, limbLen, 7),
+          branchMat
+        );
+        limb.position.copy(mid);
+        limb.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+        limb.castShadow = true;
+        addToonOutline(limb, 1.04);
+        treeGroup.add(limb);
+
+        // Short secondary twig tucked neatly beneath foliage lobes
+        const twigDir = dir.clone().add(new THREE.Vector3((li % 2 === 0 ? 0.25 : -0.25), 0.15, 0.1)).normalize();
+        const twigStart = junction.clone().addScaledVector(dir, limbLen * 0.65);
+        const twigLen = 0.26 * s;
+        const twig = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.016 * s, 0.025 * s, twigLen, 6),
+          branchMat
+        );
+        twig.position.copy(twigStart).addScaledVector(twigDir, twigLen * 0.5);
+        twig.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), twigDir);
+        treeGroup.add(twig);
       });
+
+      // Multi-lobed rounded leafy crown per tree
+      tree.lobes.forEach((lb, lIdx) => {
+        const lobeGeo = new THREE.IcosahedronGeometry(1, 1);
+        lobeGeo.scale(lb.rx * s, lb.ry * s, lb.rz * s);
+        const lobeMesh = new THREE.Mesh(lobeGeo, this.toonMat(lb.c));
+        lobeMesh.position.set(lb.dx * s, lb.dy * s, lb.dz * s);
+        lobeMesh.rotation.set(0.1 * lIdx, tIdx * 0.9 + lIdx * 1.1, 0.08 * (lIdx % 2 ? -1 : 1));
+        lobeMesh.castShadow = true;
+        lobeMesh.receiveShadow = true;
+        addToonOutline(lobeMesh, 1.03);
+        treeGroup.add(lobeMesh);
+
+        allLobeCenters.push({
+          cx: tree.x + lb.dx * s,
+          cy: lb.dy * s,
+          cz: tree.z + lb.dz * s,
+          rx: lb.rx * s,
+          ry: lb.ry * s,
+          rz: lb.rz * s,
+          minY: 0.78 * s
+        });
+      });
+
+      root.add(treeGroup);
     });
 
-    // Rounded softly domed shaded foliage core tucked cleanly inside leaf blanket
-    const coreGeo = new THREE.SphereGeometry(1, 20, 14);
-    coreGeo.scale(1.68, 0.42, 0.64);
-    const coreMesh = new THREE.Mesh(coreGeo, this.toonMat(0x163822));
-    coreMesh.position.set(-0.72, 0.56, 0.08);
-    root.add(coreMesh);
-
-    // 460 real curved veined mature leaves completely blanketing the terraced tea row (InstancedMesh)
-    const leafCount = 460;
+    // 480 real curved veined mature leaves cloaking the upper & outer lobes of all 3 tea tree crowns
+    const leafCount = 480;
     const canopyMat = this.toonMat(0xffffff, {
       map: this.leafVeinTex,
       side: THREE.DoubleSide
@@ -1325,26 +1479,30 @@ class TeaCraftExperience {
       new THREE.Color(0x215431),
       new THREE.Color(0x2a663c),
       new THREE.Color(0x327546),
-      new THREE.Color(0x1b4628),
-      new THREE.Color(0x3a824c)
+      new THREE.Color(0x3b854d),
+      new THREE.Color(0x1d4d2c)
     ];
 
     for (let i = 0; i < leafCount; i++) {
-      // Rounded dome cross-section across length & arched crown
-      const uLen = ((i * 0.6180339887) % 1) * 2 - 1; // [-1 .. +1]
-      const endArch = Math.sqrt(Math.max(0.08, 1 - Math.pow(uLen, 4)));
-      const hx = -0.72 + uLen * 1.82;
-      const ang = ((i * 2.39996) % (Math.PI * 1.24)) - Math.PI * 0.12;
-      const archRatio = Math.max(0, Math.sin(ang));
-      const rCross = (0.64 + (i % 5) * 0.045) * endArch;
-      const hz = 0.08 + Math.cos(ang) * rCross;
-      const hy = 0.34 + archRatio * 0.66 * endArch + (i % 3) * 0.02;
+      const lobe = allLobeCenters[i % allLobeCenters.length];
+      // Golden-angle hemisphere distribution over upper & outer lobe shell
+      const t = ((i * 0.6180339887) % 1);
+      const phi = Math.acos(Math.max(-0.22, 1 - t * 1.24)); // favors crown top & sides, avoids hanging below trunk
+      const theta = i * 2.3999632;
+      const nx = Math.sin(phi) * Math.cos(theta);
+      const ny = Math.cos(phi);
+      const nz = Math.sin(phi) * Math.sin(theta);
 
-      dummy.position.set(hx, hy, hz);
-      const yaw = Math.atan2(hz - 0.08, uLen * 0.45) + (Math.sin(i * 1.7) * 0.65);
-      const pitch = 0.22 + (1 - archRatio) * 0.55;
-      dummy.rotation.set(pitch, yaw, Math.sin(i) * 0.25);
-      const sc = 0.86 + (i % 4) * 0.13;
+      const radialJitter = 0.94 + (i % 5) * 0.045;
+      const lx = lobe.cx + nx * lobe.rx * radialJitter;
+      const ly = Math.max(lobe.minY, lobe.cy + ny * lobe.ry * radialJitter);
+      const lz = lobe.cz + nz * lobe.rz * radialJitter;
+
+      dummy.position.set(lx, ly, lz);
+      const yaw = Math.atan2(nx, nz) + Math.sin(i * 1.7) * 0.45;
+      const pitch = 0.25 + Math.max(0, 1 - ny) * 0.45;
+      dummy.rotation.set(pitch, yaw, Math.sin(i * 1.3) * 0.22);
+      const sc = 0.78 + (i % 4) * 0.11;
       dummy.scale.set(sc, sc, sc);
       dummy.updateMatrix();
       canopyInst.setMatrixAt(i, dummy.matrix);
@@ -1356,7 +1514,7 @@ class TeaCraftExperience {
 
     // Woven Bamboo Tea-Picking Basket on right (採茶竹簍)
     const basket = new THREE.Group();
-    basket.position.set(2.15, 0.52, 0.42);
+    basket.position.set(2.06, 0.46, 0.58);
     basket.rotation.z = 0.08;
     const basketPoints = [
       new THREE.Vector2(0.42, -0.45),
@@ -1413,7 +1571,7 @@ class TeaCraftExperience {
       [0.12, 0.34, 0.06]
     ];
     slotOffsets.forEach(([sx, sy, sz], idx) => {
-      const sample = this.buildRealisticTeaShoot(true);
+      const sample = this.buildRealisticTeaShoot(true, false);
       sample.group.scale.setScalar(0.82);
       sample.group.position.set(sx, sy, sz);
       sample.group.rotation.set(1.1, idx * 1.2, 0.4);
@@ -1423,25 +1581,27 @@ class TeaCraftExperience {
     });
     root.add(basket);
 
-    // 5 Interactive tender "one-bud two-leaves" shoots crowning the hedge
+    // 5 Interactive tender "one-bud two-leaves" shoots crowning the 3 tea trees
     const budCoords = [
-      new THREE.Vector3(-2.05, 1.06, 0.12),
-      new THREE.Vector3(-1.35, 1.15, -0.18),
-      new THREE.Vector3(-0.72, 1.18, 0.28),
-      new THREE.Vector3(-0.08, 1.14, -0.08),
-      new THREE.Vector3(0.58, 1.08, 0.24)
+      new THREE.Vector3(-2.04, 1.48, 0.16),
+      new THREE.Vector3(-1.48, 1.56, -0.10),
+      new THREE.Vector3(-0.86, 1.70, 0.24),
+      new THREE.Vector3(-0.36, 1.66, -0.05),
+      new THREE.Vector3(0.54, 1.54, 0.10)
     ];
 
     const buds = [];
     const hitTargets = [];
     budCoords.forEach((pos, idx) => {
-      const shoot = this.buildRealisticTeaShoot(true);
+      const shoot = this.buildRealisticTeaShoot(true, true);
+      shoot.group.scale.setScalar(1.12);
       shoot.group.position.copy(pos);
       shoot.group.rotation.y = idx * 0.85;
       shoot.group.userData = {
         type: 'bud',
         index: idx,
         originPos: pos.clone(),
+        baseScale: 1.12,
         picked: false,
         flying: false,
         flyT: 0
@@ -1452,14 +1612,14 @@ class TeaCraftExperience {
       root.add(shoot.group);
     });
 
-    // 6 Mature dark-leaf twigs along the skirt/flanks (penalized wobble if clicked)
+    // 6 Mature dark-leaf twigs along the lower outer canopy flanks (cleanly separated from upper buds)
     const oldLeafCoords = [
-      new THREE.Vector3(-2.22, 0.72, 0.56),
-      new THREE.Vector3(-1.55, 0.80, 0.64),
-      new THREE.Vector3(-0.92, 0.82, -0.45),
-      new THREE.Vector3(-0.34, 0.78, 0.68),
-      new THREE.Vector3(0.28, 0.84, -0.42),
-      new THREE.Vector3(0.84, 0.74, 0.58)
+      new THREE.Vector3(-2.24, 1.06, 0.34),
+      new THREE.Vector3(-1.42, 1.02, 0.44),
+      new THREE.Vector3(-0.96, 1.12, 0.62),
+      new THREE.Vector3(-0.22, 1.04, 0.58),
+      new THREE.Vector3(0.24, 1.08, 0.46),
+      new THREE.Vector3(0.96, 1.04, 0.22)
     ];
     const oldLeaves = [];
     oldLeafCoords.forEach((pos, idx) => {
@@ -2657,7 +2817,7 @@ class TeaCraftExperience {
     this.scene.fog.color.setHex(bgHex);
 
     const camPresets = {
-      pluck: { pos: [0.1, 2.75, 5.85], look: [0.05, 0.85, 0.15] },
+      pluck: { pos: [0.16, 2.55, 7.65], look: [0.14, 1.05, 0.05] },
       wither: { pos: [0.0, 2.35, 6.95], look: [0.0, 0.88, 0] },
       shake: { pos: [-0.3, 2.35, 5.25], look: [0.0, 1.18, 0.0] },
       panfire: { pos: [-0.85, 3.10, 7.25], look: [0.05, 0.98, 0.55] },
@@ -3228,7 +3388,7 @@ class TeaCraftExperience {
         b.userData.picked = false;
         b.userData.flying = false;
         b.position.copy(b.userData.originPos);
-        b.scale.setScalar(1);
+        b.scale.setScalar(b.userData.baseScale || 1);
         b.rotation.set(0, b.userData.index * 0.85, 0);
         b.visible = true;
       });
