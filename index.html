@@ -284,8 +284,8 @@
         </div>
 
         <div class="hero-switcher-wrap">
-          <p class="hero-switcher-caption">點擊切換五款經典茶與季節限定，即時對照產地、發酵與製程：</p>
-          <div class="hero-tea-switcher" role="tablist" aria-label="經典茶款與季節限定切換">
+          <p class="hero-switcher-caption">點擊試看三款代表風味，即時對照茶包規格：</p>
+          <div class="hero-tea-switcher" role="tablist" aria-label="三款代表風味快速預覽">
             <button type="button" id="hero-tab-alpine" class="hero-tea-tab is-active" role="tab" aria-selected="true" aria-controls="hero-spec-sheet" tabindex="0" data-hero-tea="alpine">
               <span class="tab-swatch swatch--alpine" aria-hidden="true"></span>
               <span>高山茶</span>
@@ -294,23 +294,12 @@
               <span class="tab-swatch swatch--dongding" aria-hidden="true"></span>
               <span>凍頂烏龍</span>
             </button>
-            <button type="button" id="hero-tab-heavyroast" class="hero-tea-tab" role="tab" aria-selected="false" aria-controls="hero-spec-sheet" tabindex="-1" data-hero-tea="heavyroast">
-              <span class="tab-swatch swatch--heavyroast" aria-hidden="true"></span>
-              <span>重焙烏龍</span>
-            </button>
             <button type="button" id="hero-tab-black" class="hero-tea-tab" role="tab" aria-selected="false" aria-controls="hero-spec-sheet" tabindex="-1" data-hero-tea="black">
               <span class="tab-swatch swatch--black" aria-hidden="true"></span>
               <span>小葉紅茶</span>
             </button>
-            <button type="button" id="hero-tab-jinxuan" class="hero-tea-tab" role="tab" aria-selected="false" aria-controls="hero-spec-sheet" tabindex="-1" data-hero-tea="jinxuan">
-              <span class="tab-swatch swatch--jinxuan" aria-hidden="true"></span>
-              <span>清香金萱</span>
-            </button>
-            <button type="button" id="hero-tab-seasonal" class="hero-tea-tab" role="tab" aria-selected="false" aria-controls="hero-spec-sheet" tabindex="-1" data-hero-tea="seasonal">
-              <span class="tab-swatch swatch--seasonal" aria-hidden="true"></span>
-              <span>季節限定</span>
-            </button>
           </div>
+          <a href="#teas" class="hero-view-all-link">看全部 5 款經典茶與季節限定 ↓</a>
         </div>
 
         <div class="hero-actions">
@@ -399,47 +388,89 @@
     </div>
   </section>
 
-  <!-- SECTION 2: 5 CLASSIC TEAS + 1 SEASONAL LIMITED (WARM RICE PAPER LIGHT SURFACE) -->
+  <!-- TRUST ANCHOR: REAL ESTATE & FACTORY PHOTOGRAPHY -->
+  <section class="section-estate-proof" aria-label="自家杉林溪茶園與製茶現場實拍">
+    <div class="container">
+      <div class="estate-proof-bar">
+        <h2 class="estate-proof-title">南投杉林溪自家茶園・鹿谷製茶現場實拍</h2>
+        <a href="story.html" class="estate-proof-link">看產地與六道製程 →</a>
+      </div>
+      <div class="home-estate-strip">
+        <figure class="home-estate-card">
+          <picture>
+            <source srcset="assets/photos/terroir-estate.webp" type="image/webp">
+            <img src="assets/photos/terroir-estate.jpg" alt="德億茶莊自家杉林溪高山茶園與竹林山嵐實景" width="1280" height="720" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="home-estate-caption">自家杉林溪高山茶園實拍</figcaption>
+        </figure>
+        <figure class="home-estate-card">
+          <picture>
+            <source srcset="assets/photos/terroir-buds.webp" type="image/webp">
+            <img src="assets/photos/terroir-buds.jpg" alt="雲霧杉林間鮮綠肥厚的一心二葉高山烏龍茶芽" width="960" height="720" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="home-estate-caption">雲霧孕育的一心二葉茶芽</figcaption>
+        </figure>
+        <figure class="home-estate-card">
+          <picture>
+            <source srcset="assets/photos/step-3-panfire.webp" type="image/webp">
+            <img src="assets/photos/step-3-panfire.jpg" alt="德億製茶廠滾筒式殺菁機與竹篩茶菁實拍現場" class="estate-img-panfire" width="960" height="720" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="home-estate-caption">茶廠滾筒殺菁現場實拍</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: 5 CLASSIC TEAS + SEASONAL BANNER (WARM RICE PAPER LIGHT SURFACE) -->
   <section id="teas" class="section-products">
     <div class="container">
       <div class="section-header section-header--on-light">
         <h2 class="section-title section-title--on-light"><span class="text-nowrap">德億嚴選 ·</span> <span class="text-nowrap">五款經典茶品與季節限定</span></h2>
-        <p class="section-lead section-lead--on-light">五款經典茶品皆為標準四兩真空鋁箔裝（150g），售價 <span class="text-nowrap tabular-nums">NT$ 2,000</span>，清楚標示產地、發酵與製程；另有依季節少量釋出之「季節限定」歡迎直接洽詢。</p>
+        <p class="section-lead section-lead--on-light">五款經典茶一律四兩真空鋁箔裝（<span class="tabular-nums">150g</span>）· 均一價 <span class="text-nowrap tabular-nums">NT$ 2,000</span>。先依口味挑選，再一鍵帶入訂購單。</p>
       </div>
 
-      <!-- 手機版茶品頁籤切換列 (<= 992px 顯示) -->
-      <div class="mobile-tea-tabs" role="tablist" aria-label="切換瀏覽德億茶品">
-        <button type="button" id="mobile-tab-alpine" class="mobile-tea-tab is-active" role="tab" aria-selected="true" aria-controls="tea-panel-alpine" tabindex="0" data-tea-panel="alpine">
+      <!-- 頂部白話口味快篩列 -->
+      <div class="taste-guide-bar" role="group" aria-label="依口味快速挑選適合的茶">
+        <span class="taste-guide-label">不知怎麼挑？</span>
+        <div class="taste-chip-group">
+          <button type="button" class="taste-chip is-active" aria-pressed="true" data-taste-filter="all">全部 5 款</button>
+          <button type="button" class="taste-chip" aria-pressed="false" data-taste-filter="floral">清雅花香・入門首選</button>
+          <button type="button" class="taste-chip" aria-pressed="false" data-taste-filter="roasted">經典焙火・醇厚暖胃</button>
+          <button type="button" class="taste-chip" aria-pressed="false" data-taste-filter="sweet">蜜香甜順・無火味</button>
+        </div>
+        <p class="taste-guide-hint" id="taste-guide-hint" aria-live="polite"></p>
+      </div>
+
+      <!-- 手機版茶品頁籤切換列 (<= 992px 顯示，5 款經典常態茶) -->
+      <div class="mobile-tea-tabs" role="tablist" aria-label="切換瀏覽五款經典茶">
+        <button type="button" id="mobile-tab-alpine" class="mobile-tea-tab is-active" role="tab" aria-selected="true" aria-controls="tea-panel-alpine" tabindex="0" data-tea-panel="alpine" data-taste-group="floral">
           <span class="tab-swatch swatch--alpine" aria-hidden="true"></span>
           <span>高山茶</span>
         </button>
-        <button type="button" id="mobile-tab-dongding" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-dongding" tabindex="-1" data-tea-panel="dongding">
+        <button type="button" id="mobile-tab-dongding" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-dongding" tabindex="-1" data-tea-panel="dongding" data-taste-group="roasted">
           <span class="tab-swatch swatch--dongding" aria-hidden="true"></span>
           <span>凍頂烏龍</span>
         </button>
-        <button type="button" id="mobile-tab-heavyroast" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-heavyroast" tabindex="-1" data-tea-panel="heavyroast">
+        <button type="button" id="mobile-tab-heavyroast" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-heavyroast" tabindex="-1" data-tea-panel="heavyroast" data-taste-group="roasted">
           <span class="tab-swatch swatch--heavyroast" aria-hidden="true"></span>
           <span>重焙烏龍</span>
         </button>
-        <button type="button" id="mobile-tab-black" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-black" tabindex="-1" data-tea-panel="black">
+        <button type="button" id="mobile-tab-black" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-black" tabindex="-1" data-tea-panel="black" data-taste-group="sweet">
           <span class="tab-swatch swatch--black" aria-hidden="true"></span>
           <span>小葉紅茶</span>
         </button>
-        <button type="button" id="mobile-tab-jinxuan" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-jinxuan" tabindex="-1" data-tea-panel="jinxuan">
+        <button type="button" id="mobile-tab-jinxuan" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-jinxuan" tabindex="-1" data-tea-panel="jinxuan" data-taste-group="floral">
           <span class="tab-swatch swatch--jinxuan" aria-hidden="true"></span>
           <span>清香金萱</span>
         </button>
-        <button type="button" id="mobile-tab-seasonal" class="mobile-tea-tab" role="tab" aria-selected="false" aria-controls="tea-panel-seasonal" tabindex="-1" data-tea-panel="seasonal">
-          <span class="tab-swatch swatch--seasonal" aria-hidden="true"></span>
-          <span>季節限定</span>
-        </button>
       </div>
 
-      <div class="products-grid">
+      <div class="products-grid" id="products-grid">
 
         <!-- Tea 1: 杉林溪高山茶 -->
-        <article id="tea-panel-alpine" class="tea-specimen-card is-mobile-active" data-tea-panel="alpine">
+        <article id="tea-panel-alpine" class="tea-specimen-card is-mobile-active" data-tea-panel="alpine" data-taste-group="floral">
           <figure class="tea-plate-figure">
+            <span class="tea-role-badge tea-role-badge--signature">茶莊招牌</span>
             <picture>
               <source srcset="assets/plates/tea-spring.webp" type="image/webp">
               <img src="assets/plates/tea-spring.jpg" alt="杉林溪高山茶一心二葉嫩芽與山蘭花版畫插畫" width="960" height="717" loading="lazy" decoding="async">
@@ -455,33 +486,22 @@
               <span class="tea-card-price tabular-nums">NT$ 2,000</span>
             </div>
             <ul class="tea-spec-rows">
-              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m 高山茶區）</strong></li>
+              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m）</strong></li>
               <li><span class="k">發酵焙度</span> <strong>輕發酵 · 輕焙清香</strong></li>
               <li><span class="k">製程工序</span> <strong>採菁→萎凋→浪菁→殺菁→揉捻→乾燥</strong></li>
-              <li><span class="k">標準包裝</span> <strong>真空四兩鋁箔裝（150g）</strong></li>
             </ul>
-            <div class="sensory-meters" aria-label="風味指標">
-              <div class="meter-row">
-                <span>花果香氣</span>
-                <div class="meter-blocks" role="meter" aria-label="花果香氣" aria-valuenow="5" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span></div>
-              </div>
-              <div class="meter-row">
-                <span>焙火熟度</span>
-                <div class="meter-blocks" role="meter" aria-label="焙火熟度" aria-valuenow="1" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 1"><span class="is-filled"></span><span></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="meter-row">
-                <span>茶湯醇厚</span>
-                <div class="meter-blocks" role="meter" aria-label="茶湯醇厚" aria-valuenow="4" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 4"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span></div>
-              </div>
+            <div class="tea-profile-strip" aria-label="風味關鍵字">
+              <span>花果香：高</span>
+              <span>焙火：輕焙</span>
             </div>
             <p class="tea-flavor-desc">雲霧冷涼氣候孕育肥厚嫩芽，茶湯金黃透亮，帶清雅蘭花冷香與山嵐甘韻，入口滑順生津。</p>
             <p class="tea-fit-note"><strong>適合品飲：</strong>初識高山烏龍、喜愛清雅花香與清爽甘甜的茶友。</p>
-            <a href="#order-form" class="btn-product-inquire" data-tea="杉林溪高山茶 (四兩 150g)">填單訂購高山茶 · NT$ 2,000</a>
+            <a href="#order-form" class="btn-product-inquire" data-tea="杉林溪高山茶 (四兩 150g)">預約訂購高山茶 →</a>
           </div>
         </article>
 
         <!-- Tea 2: 凍頂烏龍 -->
-        <article id="tea-panel-dongding" class="tea-specimen-card" data-tea-panel="dongding">
+        <article id="tea-panel-dongding" class="tea-specimen-card" data-tea-panel="dongding" data-taste-group="roasted">
           <figure class="tea-plate-figure">
             <picture>
               <source srcset="assets/plates/tea-dongding.webp" type="image/webp">
@@ -501,30 +521,19 @@
               <li><span class="k">產地</span> <strong>南投・鹿谷（凍頂茶區）</strong></li>
               <li><span class="k">發酵焙度</span> <strong>中發酵 · 中焙火</strong></li>
               <li><span class="k">製程工序</span> <strong>同高山茶六道工序（採菁至乾燥）</strong></li>
-              <li><span class="k">標準包裝</span> <strong>真空四兩鋁箔裝（150g）</strong></li>
             </ul>
-            <div class="sensory-meters" aria-label="風味指標">
-              <div class="meter-row">
-                <span>花果香氣</span>
-                <div class="meter-blocks" role="meter" aria-label="花果香氣" aria-valuenow="3" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 3"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span><span></span></div>
-              </div>
-              <div class="meter-row">
-                <span>焙火熟度</span>
-                <div class="meter-blocks" role="meter" aria-label="焙火熟度" aria-valuenow="3" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 3"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span><span></span></div>
-              </div>
-              <div class="meter-row">
-                <span>茶湯醇厚</span>
-                <div class="meter-blocks" role="meter" aria-label="茶湯醇厚" aria-valuenow="4" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 4"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span></div>
-              </div>
+            <div class="tea-profile-strip" aria-label="風味關鍵字">
+              <span>花果香：中</span>
+              <span>焙火：中焙</span>
             </div>
             <p class="tea-flavor-desc">中度發酵結合均衡中焙火，香氣兼有熟果韻與焙火暖香，茶湯甘醇圓潤，喉韻紮實持久。</p>
             <p class="tea-fit-note"><strong>適合品飲：</strong>喜歡經典台灣烏龍火候、香甜平衡且耐沖回甘的茶友。</p>
-            <a href="#order-form" class="btn-product-inquire" data-tea="凍頂烏龍 (四兩 150g)">填單訂購凍頂烏龍 · NT$ 2,000</a>
+            <a href="#order-form" class="btn-product-inquire" data-tea="凍頂烏龍 (四兩 150g)">預約訂購凍頂烏龍 →</a>
           </div>
         </article>
 
         <!-- Tea 3: 精緻重焙烏龍 -->
-        <article id="tea-panel-heavyroast" class="tea-specimen-card" data-tea-panel="heavyroast">
+        <article id="tea-panel-heavyroast" class="tea-specimen-card" data-tea-panel="heavyroast" data-taste-group="roasted">
           <figure class="tea-plate-figure">
             <picture>
               <source srcset="assets/plates/tea-roasted.webp" type="image/webp">
@@ -541,33 +550,22 @@
               <span class="tea-card-price tabular-nums">NT$ 2,000</span>
             </div>
             <ul class="tea-spec-rows">
-              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m 高山茶區）</strong></li>
+              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m）</strong></li>
               <li><span class="k">發酵焙度</span> <strong>中發酵 · 重焙火</strong></li>
-              <li><span class="k">製程工序</span> <strong>六道製程後，另增「人工挑梗、重火精焙」</strong></li>
-              <li><span class="k">標準包裝</span> <strong>真空四兩鋁箔裝（150g）</strong></li>
+              <li><span class="k">製程工序</span> <strong>六道製程後另加挑梗、重焙</strong></li>
             </ul>
-            <div class="sensory-meters" aria-label="風味指標">
-              <div class="meter-row">
-                <span>花果香氣</span>
-                <div class="meter-blocks" role="meter" aria-label="花果香氣" aria-valuenow="2" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 2"><span class="is-filled"></span><span class="is-filled"></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="meter-row">
-                <span>焙火熟度</span>
-                <div class="meter-blocks" role="meter" aria-label="焙火熟度" aria-valuenow="5" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span></div>
-              </div>
-              <div class="meter-row">
-                <span>茶湯醇厚</span>
-                <div class="meter-blocks" role="meter" aria-label="茶湯醇厚" aria-valuenow="5" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span></div>
-              </div>
+            <div class="tea-profile-strip" aria-label="風味關鍵字">
+              <span>焙香：重焙</span>
+              <span>口感：醇厚</span>
             </div>
             <p class="tea-flavor-desc">六道製程完成後再經細心挑梗與慢火重焙，轉化出濃郁堅果與焦糖熟果香，茶湯溫潤醇厚不刮胃。</p>
             <p class="tea-fit-note"><strong>適合品飲：</strong>偏愛厚重焙香、飯後解膩或送禮給長輩的暖胃首選。</p>
-            <a href="#order-form" class="btn-product-inquire" data-tea="精緻重焙烏龍 (四兩 150g)">填單訂購重焙烏龍 · NT$ 2,000</a>
+            <a href="#order-form" class="btn-product-inquire" data-tea="精緻重焙烏龍 (四兩 150g)">預約訂購重焙烏龍 →</a>
           </div>
         </article>
 
         <!-- Tea 4: 小葉紅茶 -->
-        <article id="tea-panel-black" class="tea-specimen-card" data-tea-panel="black">
+        <article id="tea-panel-black" class="tea-specimen-card" data-tea-panel="black" data-taste-group="sweet">
           <figure class="tea-plate-figure">
             <picture>
               <source srcset="assets/plates/tea-black.webp" type="image/webp">
@@ -584,34 +582,24 @@
               <span class="tea-card-price tabular-nums">NT$ 2,000</span>
             </div>
             <ul class="tea-spec-rows">
-              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m 高山茶區）</strong></li>
+              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m）</strong></li>
               <li><span class="k">發酵焙度</span> <strong>全發酵 · 無焙火</strong></li>
-              <li><span class="k">製程工序</span> <strong>採菁→萎凋→發酵→揉捻→乾燥（無殺菁）</strong></li>
-              <li><span class="k">標準包裝</span> <strong>真空四兩鋁箔裝（150g）</strong></li>
+              <li><span class="k">製程工序</span> <strong>採菁→萎凋→發酵→揉捻→乾燥</strong></li>
             </ul>
-            <div class="sensory-meters" aria-label="風味指標">
-              <div class="meter-row">
-                <span>花果香氣</span>
-                <div class="meter-blocks" role="meter" aria-label="花果香氣" aria-valuenow="5" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span></div>
-              </div>
-              <div class="meter-row">
-                <span>焙火熟度</span>
-                <div class="meter-blocks" role="meter" aria-label="焙火熟度" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 0（無焙火）"><span></span><span></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="meter-row">
-                <span>茶湯醇厚</span>
-                <div class="meter-blocks" role="meter" aria-label="茶湯醇厚" aria-valuenow="4" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 4"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span></div>
-              </div>
+            <div class="tea-profile-strip" aria-label="風味關鍵字">
+              <span>蜜果香：高</span>
+              <span>焙火：無焙火</span>
             </div>
             <p class="tea-flavor-desc">高山小葉種全發酵製成，茶湯紅潤清亮，散發天然蜜香與溫柔果香，入口甜柔順口、不苦不澀。</p>
             <p class="tea-fit-note"><strong>適合品飲：</strong>喜歡天然蜜果甜香、午後獨飲或冷泡都適宜的茶友。</p>
-            <a href="#order-form" class="btn-product-inquire" data-tea="小葉紅茶 (四兩 150g)">填單訂購小葉紅茶 · NT$ 2,000</a>
+            <a href="#order-form" class="btn-product-inquire" data-tea="小葉紅茶 (四兩 150g)">預約訂購小葉紅茶 →</a>
           </div>
         </article>
 
         <!-- Tea 5: 清香金萱 -->
-        <article id="tea-panel-jinxuan" class="tea-specimen-card" data-tea-panel="jinxuan">
+        <article id="tea-panel-jinxuan" class="tea-specimen-card" data-tea-panel="jinxuan" data-taste-group="floral">
           <figure class="tea-plate-figure">
+            <span class="tea-role-badge tea-role-badge--starter">新手入門</span>
             <picture>
               <source srcset="assets/plates/tea-jinxuan.webp" type="image/webp">
               <img src="assets/plates/tea-jinxuan.jpg" alt="杉林溪清香金萱寬圓嫩葉與白色茶花版畫插畫" width="960" height="717" loading="lazy" decoding="async">
@@ -627,94 +615,39 @@
               <span class="tea-card-price tabular-nums">NT$ 2,000</span>
             </div>
             <ul class="tea-spec-rows">
-              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m 高山茶區）</strong></li>
+              <li><span class="k">產地</span> <strong class="tabular-nums">南投・杉林溪（1,600m）</strong></li>
               <li><span class="k">發酵焙度</span> <strong>輕發酵 · 無焙火</strong></li>
               <li><span class="k">製程工序</span> <strong>同高山茶六道工序（採菁至乾燥）</strong></li>
-              <li><span class="k">標準包裝</span> <strong>真空四兩鋁箔裝（150g）</strong></li>
             </ul>
-            <div class="sensory-meters" aria-label="風味指標">
-              <div class="meter-row">
-                <span>花果香氣</span>
-                <div class="meter-blocks" role="meter" aria-label="花果香氣" aria-valuenow="5" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 5"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span></div>
-              </div>
-              <div class="meter-row">
-                <span>焙火熟度</span>
-                <div class="meter-blocks" role="meter" aria-label="焙火熟度" aria-valuenow="0" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 0（無焙火）"><span></span><span></span><span></span><span></span><span></span></div>
-              </div>
-              <div class="meter-row">
-                <span>茶湯醇厚</span>
-                <div class="meter-blocks" role="meter" aria-label="茶湯醇厚" aria-valuenow="3" aria-valuemin="0" aria-valuemax="5" aria-valuetext="5 分之 3"><span class="is-filled"></span><span class="is-filled"></span><span class="is-filled"></span><span></span><span></span></div>
-              </div>
+            <div class="tea-profile-strip" aria-label="風味關鍵字">
+              <span>清雅奶香</span>
+              <span>焙火：無焙火</span>
             </div>
             <p class="tea-flavor-desc">輕發酵不焙火守住金萱原生清新，帶淡雅奶香與桂花般的清甜尾韻，茶湯明亮柔滑、輕鬆好入口。</p>
             <p class="tea-fit-note"><strong>適合品飲：</strong>偏好清爽無火味、自然花奶香的日常品飲入門款。</p>
-            <a href="#order-form" class="btn-product-inquire" data-tea="清香金萱 (四兩 150g)">填單訂購清香金萱 · NT$ 2,000</a>
-          </div>
-        </article>
-
-        <!-- Tea 6: 季節限定 -->
-        <article id="tea-panel-seasonal" class="tea-specimen-card tea-specimen-card--seasonal" data-tea-panel="seasonal">
-          <figure class="tea-plate-figure">
-            <picture>
-              <source srcset="assets/plates/tea-seasonal.webp" type="image/webp">
-              <img src="assets/plates/tea-seasonal.jpg" alt="季節限定節氣圓環茶芽與山花杉枝版畫插畫" width="960" height="717" loading="lazy" decoding="async">
-            </picture>
-            <figcaption class="tea-liquor-tag">
-              <span class="tab-swatch swatch--seasonal" aria-hidden="true"></span>
-              <span>依當季批次</span>
-            </figcaption>
-          </figure>
-          <div class="tea-card-body">
-            <div class="tea-card-head">
-              <h3 class="tea-card-title">季節限定</h3>
-              <span class="tea-card-price tea-card-price--inquiry">請洽詢</span>
-            </div>
-            <ul class="tea-spec-rows">
-              <li><span class="k">產地</span> <strong>依當季精選批次（南投茶區）</strong></li>
-              <li><span class="k">發酵焙度</span> <strong>隨節氣批次調整</strong></li>
-              <li><span class="k">製程工序</span> <strong>當季限量精製 · 歡迎詢問現貨</strong></li>
-              <li><span class="k">包裝售價</span> <strong>規格與售價請洽詢茶莊</strong></li>
-            </ul>
-            <div class="tea-seasonal-box">
-              <span class="tea-seasonal-badge">當季限量・售完為止</span>
-              <span>每季茶園氣候與採收條件皆不同，茶莊會依實際狀況推出限量批次；歡迎透過 LINE、電話或訂購單確認當季品項與庫存。</span>
-            </div>
-            <p class="tea-flavor-desc">不定期釋出的季節限定批次，保留當下節氣最鮮明的山頭風土與香氣特色。</p>
-            <p class="tea-fit-note"><strong>適合品飲：</strong>想品嚐當季限量批號，或正在尋找特色送禮茶品的茶友。</p>
-            <a href="#order-form" class="btn-product-inquire" data-tea="季節限定茶品（詢問當季現貨）">詢問當季限定茶品 →</a>
+            <a href="#order-form" class="btn-product-inquire" data-tea="清香金萱 (四兩 150g)">預約訂購清香金萱 →</a>
           </div>
         </article>
 
       </div>
 
-      <!-- 一分鐘選茶對照列 -->
-      <div class="tea-compare-strip">
-        <div class="compare-label">不知怎麼挑？一分鐘快速對照</div>
-        <button type="button" class="compare-item" data-compare-tea="alpine">
-          <span><strong>想喝經典高山清香</strong> 選「杉林溪高山茶」，蘭花香顯、甘甜滑順。</span>
-          <span class="compare-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="compare-item" data-compare-tea="dongding">
-          <span><strong>喜歡均衡焙火韻味</strong> 選「凍頂烏龍」，中發酵中焙火、喉韻紮實。</span>
-          <span class="compare-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="compare-item" data-compare-tea="heavyroast">
-          <span><strong>偏愛濃厚熟香暖胃</strong> 選「精緻重焙烏龍」，挑梗重焙、醇厚順口。</span>
-          <span class="compare-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="compare-item" data-compare-tea="black">
-          <span><strong>偏好蜜香甜柔無火味</strong> 選「小葉紅茶」，全發酵無焙火、冷熱皆宜。</span>
-          <span class="compare-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="compare-item" data-compare-tea="jinxuan">
-          <span><strong>剛入門愛淡雅奶香</strong> 選「清香金萱」，輕發酵無焙火、柔和好喝。</span>
-          <span class="compare-go" aria-hidden="true">→</span>
-        </button>
-        <button type="button" class="compare-item" data-compare-tea="seasonal">
-          <span><strong>想問當季限量批次</strong> 選「季節限定」，直接聯繫確認現貨與售價。</span>
-          <span class="compare-go" aria-hidden="true">→</span>
-        </button>
-      </div>
+      <!-- 季節限定精簡橫幅 -->
+      <aside id="tea-panel-seasonal" class="seasonal-banner" aria-label="季節限定茶品洽詢">
+        <div class="seasonal-banner-thumb">
+          <picture>
+            <source srcset="assets/plates/tea-seasonal.webp" type="image/webp">
+            <img src="assets/plates/tea-seasonal.jpg" alt="季節限定節氣圓環茶芽與山花杉枝版畫插畫" width="960" height="717" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="seasonal-banner-body">
+          <div class="seasonal-banner-head">
+            <h3 class="seasonal-banner-title">季節限定茶品</h3>
+            <span class="seasonal-banner-pill">限量批次 · 售價請洽詢</span>
+          </div>
+          <p class="seasonal-banner-desc">每季氣候與採收條件不同，茶莊不定期推出限量批號；歡迎先詢問當季現貨與規格。</p>
+        </div>
+        <a href="#order-form" class="btn-product-inquire btn-seasonal-inquire" data-tea="季節限定茶品（詢問當季現貨）">詢問當季限定 →</a>
+      </aside>
     </div>
   </section>
 
@@ -723,31 +656,7 @@
     <div class="container">
       <div class="section-header section-header--on-dark">
         <h2 class="section-title section-title--on-dark">想進一步了解？按主題分頁細看</h2>
-        <p class="section-lead section-lead--on-dark">把產地製程故事、泡茶工具與互動體驗分別收進專屬頁面，挑茶時不被長篇文字打斷。</p>
-      </div>
-
-      <div class="home-estate-strip" aria-label="德億自家杉林溪茶園與製茶現場實拍">
-        <figure class="home-estate-card">
-          <picture>
-            <source srcset="assets/photos/terroir-estate.webp" type="image/webp">
-            <img src="assets/photos/terroir-estate.jpg" alt="德億茶莊自家杉林溪高山茶園與竹林山嵐實景" width="1280" height="720" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="home-estate-caption">自家杉林溪高山茶園實拍</figcaption>
-        </figure>
-        <figure class="home-estate-card">
-          <picture>
-            <source srcset="assets/photos/terroir-buds.webp" type="image/webp">
-            <img src="assets/photos/terroir-buds.jpg" alt="雲霧杉林間鮮綠肥厚的一心二葉高山烏龍茶芽" width="960" height="720" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="home-estate-caption">雲霧孕育的一心二葉茶芽</figcaption>
-        </figure>
-        <figure class="home-estate-card">
-          <picture>
-            <source srcset="assets/photos/step-3-panfire.webp" type="image/webp">
-            <img src="assets/photos/step-3-panfire.jpg" alt="德億製茶廠滾筒式殺菁機與竹篩茶菁實拍現場" width="960" height="720" loading="lazy" decoding="async">
-          </picture>
-          <figcaption class="home-estate-caption">茶廠滾筒殺菁現場實拍</figcaption>
-        </figure>
+        <p class="section-lead section-lead--on-dark">從海拔 1,600 公尺茶園風土、第一沖 90 秒沖泡計時到 3D 互動製茶，按主題細看德億的茶。</p>
       </div>
 
       <div class="explore-hub-grid">
@@ -880,8 +789,17 @@
               <p id="err-utea" class="field-error" aria-live="polite"></p>
             </div>
             <div class="form-group">
+              <span class="form-label-text" id="qty-label">預計包數（選填）</span>
+              <div class="qty-chips" role="group" aria-labelledby="qty-label">
+                <button type="button" class="qty-chip" aria-pressed="false" data-qty="1 包 (150g)">1 包 (150g)</button>
+                <button type="button" class="qty-chip" aria-pressed="false" data-qty="2 包 (300g)">2 包 (300g)</button>
+                <button type="button" class="qty-chip" aria-pressed="false" data-qty="4 包 (一斤)">4 包 (一斤)</button>
+                <button type="button" class="qty-chip" aria-pressed="false" data-qty="多款合購">多款合購</button>
+              </div>
+            </div>
+            <div class="form-group">
               <label for="umsg">備註或提問需求</label>
-              <textarea id="umsg" name="entry.1008197756" rows="3" maxlength="400" aria-describedby="err-umsg" placeholder="例如：自飲兩罐、想了解寄送方式等"></textarea>
+              <textarea id="umsg" name="entry.1008197756" rows="3" maxlength="400" aria-describedby="err-umsg" placeholder="例如：自飲、送禮需求、多款組合或指定到貨時段"></textarea>
               <p id="err-umsg" class="field-error" aria-live="polite"></p>
             </div>
             <button type="submit" id="btn-submit-inquiry" class="btn-submit-form">送出訂購／詢價單</button>

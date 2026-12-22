@@ -294,36 +294,57 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   setupTablistKeyboard(heroTabs);
 
-  // Interactive Compare Strip -> switches mobile tab / highlights desktop card
-  const compareItems = document.querySelectorAll('.compare-item[data-compare-tea]');
-  let cardHighlightTimer = null;
-  compareItems.forEach((item) => {
-    item.addEventListener('click', () => {
-      const teaKey = item.getAttribute('data-compare-tea');
-      if (!teaKey) return;
-      compareItems.forEach((btn) => btn.classList.toggle('is-active', btn === item));
-      const matchedHeroTab = document.querySelector(`.hero-tea-tab[data-hero-tea="${teaKey}"]`);
-      if (matchedHeroTab) applyHeroTea(matchedHeroTab, false);
-      else syncMobileTeaPanel(teaKey);
+  // Top Taste Guide Filter Bar (desktop filters grid, mobile activates primary match)
+  const productsGrid = document.getElementById('products-grid');
+  const tasteChips = document.querySelectorAll('.taste-chip[data-taste-filter]');
+  const tasteGuideHint = document.getElementById('taste-guide-hint');
+  const TASTE_META = {
+    all: {
+      hint: '',
+      primary: 'alpine'
+    },
+    floral: {
+      hint: '已為您篩選清雅花香茶款：「杉林溪高山茶（茶莊招牌）」與「清香金萱（新手入門）」。',
+      primary: 'alpine'
+    },
+    roasted: {
+      hint: '已為您篩選焙火暖厚茶款：「凍頂烏龍（均衡中焙）」與「精緻重焙烏龍（醇厚重焙）」。',
+      primary: 'dongding'
+    },
+    sweet: {
+      hint: '已為您篩選無火味蜜香茶款：「小葉紅茶（全發酵・冷熱皆宜）」。',
+      primary: 'black'
+    }
+  };
 
-      const targetCard = document.getElementById(`tea-panel-${teaKey}`);
-      if (!targetCard) return;
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const headerEl = window.innerWidth <= 992
-        ? document.getElementById('mobile-header')
-        : document.querySelector('.site-topbar');
-      const headerH = headerEl ? headerEl.offsetHeight : 60;
-      const rect = targetCard.getBoundingClientRect();
-      if (window.innerWidth <= 992 || rect.top < headerH || rect.bottom > window.innerHeight) {
-        const y = window.scrollY + rect.top - headerH - 16;
-        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+  tasteChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const filter = chip.getAttribute('data-taste-filter') || 'all';
+      const meta = TASTE_META[filter] || TASTE_META.all;
+      tasteChips.forEach((btn) => {
+        const active = btn === chip;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+      if (tasteGuideHint) {
+        tasteGuideHint.textContent = meta.hint;
       }
-      teaSpecimenCards.forEach((c) => c.classList.remove('is-highlighted-card'));
-      targetCard.classList.add('is-highlighted-card');
-      if (cardHighlightTimer) window.clearTimeout(cardHighlightTimer);
-      cardHighlightTimer = window.setTimeout(() => {
-        targetCard.classList.remove('is-highlighted-card');
-      }, 1600);
+
+      if (productsGrid) {
+        productsGrid.classList.toggle('is-filtered', filter !== 'all');
+      }
+      teaSpecimenCards.forEach((card) => {
+        const group = card.getAttribute('data-taste-group');
+        const matches = filter === 'all' || group === filter;
+        card.classList.toggle('is-filtered-out', !matches);
+      });
+      mobileTeaTabs.forEach((tab) => {
+        const group = tab.getAttribute('data-taste-group');
+        tab.classList.toggle('is-taste-match', filter !== 'all' && group === filter);
+      });
+      if (window.innerWidth <= 992 && filter !== 'all' && meta.primary) {
+        syncMobileTeaPanel(meta.primary);
+      }
     });
   });
 
@@ -349,8 +370,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const queryTea = rawQueryTea && LEGACY_TEA_ALIAS[rawQueryTea] ? LEGACY_TEA_ALIAS[rawQueryTea] : rawQueryTea;
   if (queryTea && URL_TEA_ALLOWLIST.has(queryTea)) {
     const matchedTab = document.querySelector(`.hero-tea-tab[data-hero-tea="${queryTea}"]`);
-    if (matchedTab) matchedTab.click();
-    syncMobileTeaPanel(queryTea);
+    if (matchedTab) {
+      applyHeroTea(matchedTab, false);
+    } else if (queryTea !== 'seasonal') {
+      syncMobileTeaPanel(queryTea);
+    }
     if (HERO_TEA_DATA[queryTea]) {
       selectTeaInForm(HERO_TEA_DATA[queryTea].formValue, false);
     }
@@ -1001,6 +1025,38 @@ document.addEventListener('DOMContentLoaded', () => {
     statusMsg.className = 'form-status-msg';
   };
 
+  const qtyChips = document.querySelectorAll('.qty-chip[data-qty]');
+  let selectedQty = '';
+  const syncQtyChips = (val) => {
+    selectedQty = val || '';
+    qtyChips.forEach((chip) => {
+      const active = chip.getAttribute('data-qty') === selectedQty && selectedQty !== '';
+      chip.classList.toggle('is-active', active);
+      chip.setAttribute('aria-pressed', String(active));
+    });
+  };
+  qtyChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const val = chip.getAttribute('data-qty') || '';
+      syncQtyChips(selectedQty === val ? '' : val);
+    });
+  });
+
+  const copyPlainText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.className = 'form-hp-field';
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand('copy');
+    document.body.removeChild(helper);
+  };
+
   const renderReceipt = (data) => {
     statusMsg.replaceChildren();
     statusMsg.setAttribute('role', 'status');
@@ -1022,6 +1078,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['聯絡方式：', data.contact],
       ['選購品項：', data.teaLabel]
     ];
+    if (data.qty) items.push(['預計包數：', data.qty]);
     if (data.msg) items.push(['備註：', data.msg]);
     items.forEach(([label, val]) => {
       const li = document.createElement('li');
@@ -1055,6 +1112,32 @@ document.addEventListener('DOMContentLoaded', () => {
     note.appendChild(document.createTextNode('。'));
     statusMsg.appendChild(note);
 
+    const actions = document.createElement('div');
+    actions.className = 'receipt-actions';
+
+    const copyLineBtn = document.createElement('button');
+    copyLineBtn.type = 'button';
+    copyLineBtn.className = 'btn-receipt-line-copy';
+    copyLineBtn.textContent = '複製明細傳 LINE';
+    copyLineBtn.addEventListener('click', async () => {
+      const lines = [
+        '您好，想詢問／訂購德億茶莊：',
+        `稱呼：${data.name}`,
+        `聯絡方式：${data.contact}`,
+        `品項：${data.teaLabel}`
+      ];
+      if (data.qty) lines.push(`預計包數：${data.qty}`);
+      if (data.msg) lines.push(`備註：${data.msg}`);
+      try {
+        await copyPlainText(lines.join('\n'));
+        copyLineBtn.textContent = '✓ 已複製！請貼至官方 LINE';
+        copyLineBtn.classList.add('is-copied');
+      } catch {
+        copyLineBtn.textContent = '請長按上方明細複製';
+      }
+    });
+    actions.appendChild(copyLineBtn);
+
     const editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.className = 'btn-receipt-edit';
@@ -1064,6 +1147,7 @@ document.addEventListener('DOMContentLoaded', () => {
       nameInput.value = lastSubmitted.name;
       contactInput.value = lastSubmitted.contact;
       teaSelect.value = lastSubmitted.teaValue;
+      syncQtyChips(lastSubmitted.qty || '');
       msgInput.value = lastSubmitted.msg;
       clearFieldError(nameInput, errName);
       clearFieldError(contactInput, errContact);
@@ -1072,7 +1156,9 @@ document.addEventListener('DOMContentLoaded', () => {
       clearStatusMsg();
       contactInput.focus();
     });
-    statusMsg.appendChild(editBtn);
+    actions.appendChild(editBtn);
+
+    statusMsg.appendChild(actions);
   };
 
   if (inquiryForm && submitBtn && statusMsg && nameInput && contactInput && teaSelect && msgInput) {
@@ -1104,11 +1190,16 @@ document.addEventListener('DOMContentLoaded', () => {
         ? teaSelect.options[teaSelect.selectedIndex].textContent
         : rawTea;
       const rawMsg = msgInput.value.trim();
+      const rawQty = selectedQty;
+      const composedMsg = rawQty
+        ? `[預計數量：${rawQty}] ${rawMsg}`.trim().slice(0, 400)
+        : rawMsg;
 
       // Honeypot trap: silently accept bot submissions without hitting Google Form
       if (honeypotInput && honeypotInput.value.trim() !== '') {
-        lastSubmitted = { name: rawName || '訪客', contact: rawContact, teaValue: rawTea, teaLabel: rawTeaLabel, msg: rawMsg };
+        lastSubmitted = { name: rawName || '訪客', contact: rawContact, teaValue: rawTea, teaLabel: rawTeaLabel, qty: rawQty, msg: rawMsg };
         inquiryForm.reset();
+        syncQtyChips('');
         teaSelect.classList.remove('is-preselected');
         if (preselectNote) preselectNote.textContent = '';
         renderReceipt(lastSubmitted);
@@ -1142,7 +1233,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Smart duplicate cooldown (blocks identical resubmission within 30s, allows fixing typo after 3s debounce)
       const now = Date.now();
-      const fingerprint = [rawName, rawContact, rawTea, rawMsg].join('|');
+      const fingerprint = [rawName, rawContact, rawTea, rawQty, rawMsg].join('|');
       const prevMeta = getLastSubmitMeta();
       const elapsed = now - prevMeta.ts;
       if (prevMeta.ts > 0 && elapsed >= 0) {
@@ -1168,7 +1259,7 @@ document.addEventListener('DOMContentLoaded', () => {
       urlEncodedData.append('entry.1445876736', sanitizeForSheet(rawName));
       urlEncodedData.append('entry.797744910', sanitizeForSheet(rawContact));
       urlEncodedData.append('entry.1473249251', rawTea);
-      urlEncodedData.append('entry.1008197756', sanitizeForSheet(rawMsg));
+      urlEncodedData.append('entry.1008197756', sanitizeForSheet(composedMsg));
 
       try {
         await fetch(EXPECTED_FORM_ACTION, {
@@ -1181,8 +1272,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         recordSubmitMeta(Date.now(), fingerprint);
-        lastSubmitted = { name: rawName, contact: rawContact, teaValue: rawTea, teaLabel: rawTeaLabel, msg: rawMsg };
+        lastSubmitted = { name: rawName, contact: rawContact, teaValue: rawTea, teaLabel: rawTeaLabel, qty: rawQty, msg: rawMsg };
         inquiryForm.reset();
+        syncQtyChips('');
         teaSelect.classList.remove('is-preselected');
         if (preselectNote) preselectNote.textContent = '';
         renderReceipt(lastSubmitted);
