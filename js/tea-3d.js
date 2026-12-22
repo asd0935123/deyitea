@@ -14,10 +14,10 @@ const GLB_MODEL_PATHS = {
   teaBush: null,
   teaBud: null,
   canopyRack: null,
-  bambooTray: null,   // 浪菁用大圓竹篩（笳藶），e.g. 'assets/models/bamboo-tray.glb'
+  bambooTray: null,   // 竹編浪菁筒（滾籠），e.g. 'assets/models/bamboo-drum.glb'
   rotaryDrum: null,
   rollingMachine: null,
-  roastingBasket: null,
+  roastingBasket: null, // 甲種不鏽鋼履帶式熱風乾燥機，e.g. 'assets/models/hot-air-dryer.glb'
   teaTray: null
 };
 
@@ -34,11 +34,11 @@ const AUDIO_CLIP_PATHS = {
   pluckSnap: null,     // e.g. 'assets/audio/pluck-snap.mp3'
   basketRustle: null,  // e.g. 'assets/audio/basket-rustle.mp3'
   tarpRustle: null,    // e.g. 'assets/audio/tarp-rustle.mp3'
-  shakeToss: null,     // e.g. 'assets/audio/shake-toss.mp3'（浪菁竹篩拋翻沙沙聲）
-  leafSettle: null,    // e.g. 'assets/audio/leaf-settle.mp3'（浪菁葉片翻落竹篩聲）
+  shakeToss: null,     // e.g. 'assets/audio/shake-toss.mp3'（竹編浪菁筒慢轉翻滾聲）
+  leafSettle: null,    // e.g. 'assets/audio/leaf-settle.mp3'（浪菁葉片翻落聲）
   drumTumble: null,    // e.g. 'assets/audio/drum-tumble.mp3'
   clothKnead: null,    // e.g. 'assets/audio/cloth-knead.mp3'
-  charcoalRoast: null, // e.g. 'assets/audio/charcoal-roast.mp3'
+  charcoalRoast: null, // e.g. 'assets/audio/dryer-blower.mp3'（甲種熱風乾燥機鼓風聲）
   teaPour: null        // e.g. 'assets/audio/tea-pour.mp3'
 };
 
@@ -51,77 +51,77 @@ const STEPS = [
     id: 'pluck',
     shortTitle: '採菁',
     badge: '工序 壹 · 茶園手工採菁',
-    prompt: '點擊茶樹壟頂端鮮綠亮眼的「一心二葉」嫩芽（共 5 株）採進竹簍，老葉留在枝頭繼續養護喔！',
+    prompt: '點擊杉林溪高山茶行頂端鮮綠亮眼的「一心二葉」嫩芽（共 5 株）採進竹簍，老葉留在枝頭繼續養護喔！',
     assistLabel: '輔助採摘一株',
     meterLabel: '採菁進度',
     knowledgeTitle: '01 · 採菁 — 離枝留嫩，只取一心二葉',
-    knowledgeBody: '海拔 1,600 公尺杉林溪茶區清晨露水退去後，沿著修剪整齊的弧形茶樹壟頂冠採下頂端「一心二葉」鮮嫩茶梢，保留完整葉脈與果膠質。',
+    knowledgeBody: '海拔 1,600 公尺杉林溪茶區清晨露水退去後，沿著修剪整齊的高山茶坡茶行，手工採下頂端「一心二葉」至「一心三葉」鮮嫩茶梢，裝入腰掛式採茶竹簍，保留完整葉脈與果膠質。',
     knowledgeEffect: '只取鮮嫩芽葉不混老梗老葉，茶湯才能維持清澈透亮、喝起來甘醇不苦澀。'
   },
   {
     id: 'wither',
     shortTitle: '萎凋',
-    badge: '工序 貳 · 遮雨棚萎凋',
-    prompt: '左右來回拖曳畫面，拉動遮雨黑網下的「萎凋棚布」左右擺盪翻動茶菁，讓水分均勻走水並喚醒蘭花香！',
-    assistLabel: '輔助拉棚擺盪一次',
-    meterLabel: '遮雨棚走水進度',
-    knowledgeTitle: '02 · 遮雨棚萎凋 — 拉動棚布擺盪，讓茶菁均勻走水',
-    knowledgeBody: '台灣山區氣候多變，室外萎凋場上方架設防雨浪板與黑色遮陽網避免烈日曬傷或午後驟雨；師傅們兩人對拉萎凋棚布左右擺盪翻茶，讓葉緣輕微摩擦走水並啟動輕發酵。',
-    knowledgeEffect: '水分由葉梗均勻散失，沖泡後香氣高揚清雅，不會悶臭或帶生青水味。'
+    badge: '工序 貳 · 遮雨棚日光萎凋',
+    prompt: '左右來回拖曳畫面，拉動遮雨黑網下的「萎凋帆布」左右抖翻茶菁，讓表層水分均勻散失、葉片轉軟！',
+    assistLabel: '輔助抖翻一次',
+    meterLabel: '日光萎凋進度',
+    knowledgeTitle: '02 · 萎凋 — 遮雨棚日光消水，讓茶菁柔軟失水',
+    knowledgeBody: '台灣山區午後易起霧降雨，茶廠常在室外萎凋場上方架設半透明防雨浪板與黑色遮陽網；地上鋪放白底藍邊帆布，透過拉動帆布抖翻讓茶菁溫和消水、葉質轉軟，為接下來的浪菁打好底子。',
+    knowledgeEffect: '水分由葉梗均勻散失，後續浪菁走水才會順暢清香，不會悶青或帶生水味。'
   },
   {
     id: 'shake',
     shortTitle: '浪菁',
-    badge: '工序 參 · 竹篩浪菁',
-    prompt: '在畫面上「快速向上甩動」，把大圓竹篩裡的茶菁拋起翻面；每拋一次都要靜置片刻讓葉片走水（鍵盤：點選畫面後按 Space／Enter）。',
-    assistLabel: '輔助拋翻一次',
-    meterLabel: '浪菁發酵度',
-    knowledgeTitle: '03 · 浪菁 — 拋翻摩擦再靜置，養出綠葉鑲紅邊',
-    knowledgeBody: '茶菁移入室內萎凋後，師傅雙手在大圓竹篩（笳藶）上把茶菁輕輕往上拋翻、讓葉緣彼此摩擦，再攤回萎凋架靜置走水；如此反覆數次，葉緣細胞微微破損氧化，慢慢轉成紅褐色。',
-    knowledgeEffect: '拋翻與靜置的節奏決定發酵深淺，香氣由青草味轉為花果香，茶湯更柔順有層次。'
+    badge: '工序 參 · 竹編浪菁筒浪菁',
+    prompt: '在畫面上「輕柔滑動」轉動台灣茶廠竹編浪菁筒（或按 Space／Enter），每次慢轉翻滾後靜置走水片刻，動靜交替喚醒清雅高山花香（共 4 輪）。',
+    assistLabel: '輔助輕浪一輪',
+    meterLabel: '浪菁走水進度',
+    knowledgeTitle: '03 · 浪菁 — 浪菁筒輕轉翻滾，動靜交替喚醒高山花香',
+    knowledgeBody: '茶菁移入室內萎凋後，台灣茶廠多以大型旋轉「竹編浪菁筒」搭配堆疊的竹編笳藶架進行室內萎凋；以慢轉、輕翻、靜置的「動靜交替」節奏促進 15%～25% 輕發酵，保留杉林溪高山茶最珍貴的清雅蘭花香，不刻意重摔葉緣。',
+    knowledgeEffect: '溫柔控管浪菁與靜置時間，香氣由青草氣轉為細緻花香，茶湯甘甜不澀。'
   },
   {
     id: 'panfire',
     shortTitle: '殺菁',
-    badge: '工序 肆 · 滾筒高溫殺菁',
-    prompt: '左右滑動或點擊滾筒，加速不鏽鋼滾筒旋轉並讓茶菁在內壁導葉間翻轉滾落，將火力保持在綠色黃金殺菁區！',
-    assistLabel: '輔助旋轉滾筒一次',
+    badge: '工序 肆 · 斜傾滾筒高溫殺菁',
+    prompt: '左右滑動或點擊台灣斜傾式不鏽鋼殺菁機，帶動滾筒翻炒茶菁並將火力維持在黃金殺菁區！',
+    assistLabel: '輔助翻炒一輪',
     meterLabel: '滾筒殺菁進度',
-    knowledgeTitle: '04 · 殺菁 — 滾筒旋轉翻落止酵，高溫鎖住鮮甜果膠',
-    knowledgeBody: '浪菁後的茶菁進入 260°C～300°C 的橫置不鏽鋼滾筒式殺菁機，順著旋轉筒壁與內壁導葉被帶上高處再瀑布般翻落，瞬間破壞氧化酶停止發酵、散出草菁味。',
+    knowledgeTitle: '04 · 殺菁 — 斜傾滾筒高溫止酵，鎖住鮮甜果膠',
+    knowledgeBody: '浪菁後的茶菁進入 260°C～300°C 的台灣斜傾式不鏽鋼滾筒殺菁機（配有溫控電箱），順著旋轉內壁導葉翻落，瞬間破壞氧化酵素停止發酵、散出草菁味，出鍋直接落入前方大笳藶。',
     knowledgeEffect: '決定高山烏龍「青不青、甜不甜」的關鍵分水嶺，鎖住天然清花香。'
   },
   {
     id: 'roll',
     shortTitle: '揉捻',
-    badge: '工序 伍 · 平揉機布球團揉',
-    prompt: '在畫布上「畫圈轉動」帶動平揉機曲柄壓揉白色棉布茶球！觀察右側竹箕裡的茶條如何一步步縮成飽滿半球形顆粒。',
+    badge: '工序 伍 · 四柱平揉機布球團揉',
+    prompt: '在畫布上「畫圈轉動」帶動台灣四柱平揉機壓揉白色棉布茶球！觀察右側竹箕裡的茶條如何一步步縮成飽滿半球形顆粒。',
     assistLabel: '輔助平揉一圈',
     meterLabel: '團揉緊結度',
-    knowledgeTitle: '05 · 揉捻 — 包布團揉反覆壓揉與解塊，塑出半球形顆粒',
-    knowledgeBody: '將初乾後的茶葉緊緊包入棉布束成布球，放上有放射狀稜條的平揉機盤面旋轉壓揉，並反覆「解塊散熱 → 復炒 → 再包布揉捻」，將鬆散條索塑形為緊結半球形茶粒。',
-    knowledgeEffect: '顆粒愈飽滿緊實，熱水沖下才會逐泡慢慢舒展，連泡六至八泡依然厚實有喉韻。'
+    knowledgeTitle: '05 · 揉捻 — 四柱平揉包布團揉，塑出半球形顆粒',
+    knowledgeBody: '將初乾後的茶葉緊緊包入白棉布束成布球，放進台灣茶廠常見的四柱綠色鐵架平揉機壓揉，並反覆「解塊散熱 → 回溫熱揉 → 再包布團揉」，將鬆散條索塑形為緊結飽滿的半球形茶粒。',
+    knowledgeEffect: '顆粒愈飽滿緊實，熱水沖下才會逐沖慢慢舒展，連沖六至八沖依然厚實有喉韻。'
   },
   {
     id: 'roast',
     shortTitle: '乾燥',
-    badge: '工序 陸 · 竹篾焙籠乾燥焙火',
-    prompt: '長按「長按文火焙茶」按鈕（或長按畫布）控火乾燥！停在 60%~78% 可取輕焙清香，烘至 79%~92% 則得熟香熟果韻（過頭會微焦喔）。',
-    assistLabel: '一鍵穩火烘乾',
-    meterLabel: '焙火與乾燥度',
-    knowledgeTitle: '06 · 乾燥 — 焙籠文火慢烘，決定清香或熟香韻',
-    knowledgeBody: '覆於傳統細編竹篾焙籠上以文火慢烘降低含水量至 4% 以下；輕焙守住杉林溪高山茶的清雅蘭花香，中度以上慢焙則醇化出凍頂、重焙烏龍般溫潤的熟果蜜香。',
-    knowledgeEffect: '出焙火候直接決定茶湯色澤是由蜜綠金黃轉為琥珀橙金，以及整體甘潤度。'
+    badge: '工序 陸 · 甲種熱風乾燥機',
+    prompt: '長按「長按熱風乾燥」按鈕（或長按畫布）控溫輸送收乾！停在 60%~78% 完成高山毛茶封乾（含水量 <4%）；續烘至 79%~92% 則模擬挑梗後的進階焙火熟香韻。',
+    assistLabel: '一鍵穩溫收乾',
+    meterLabel: '乾燥與焙度',
+    knowledgeTitle: '06 · 乾燥 — 甲種履帶熱風收乾，含水量 4% 以下封香',
+    knowledgeBody: '台灣製茶廠完成團揉後，主要以不鏽鋼「甲種履帶式熱風乾燥機」穩定控溫收乾至含水量 4% 以下，鎖住高山清香成為毛茶；若要做凍頂或精緻重焙烏龍，則於挑梗後再進入進階慢火焙火工序。',
+    knowledgeEffect: '含水量確實降到 4% 以下並真空封存，清香與熟香都能長久保存穩定風味。'
   },
   {
     id: 'finale',
     shortTitle: '品茗完成',
-    badge: '完成品茗 · 工夫茶席上桌',
-    prompt: '左右拖曳茶席可細看茶湯色澤、茶乾與紫砂壺；亦可隨時點選上方任一工序重玩或切換看兩種焙度湯色！',
+    badge: '完成品茗 · 台灣茶席上桌',
+    prompt: '左右拖曳台灣茶席可細看茶壺、茶海（公道杯）、白瓷品茗杯與茶乾；亦可隨時點選上方工序重玩或切換看兩種湯色！',
     assistLabel: '切換看另一種湯色',
     meterLabel: '製茶工藝展示',
-    knowledgeTitle: '品茗時刻 — 喝之前，您已走完六道茶廠真實工序',
-    knowledgeBody: '從杉林溪茶樹壟上的一心二葉、遮雨黑網棚布走水、竹篩浪菁養出紅邊、滾筒高溫殺菁、平揉機包布團揉到焙籠收乾，六道工序環環相扣，每一泡好茶都是師傅經驗與時間的累積。',
+    knowledgeTitle: '品茗時刻 — 喝之前，您已走完六道台灣茶廠真實工序',
+    knowledgeBody: '從杉林溪高山茶行的手工嫩採、遮雨黑網棚帆布消水、竹編浪菁筒輕轉靜置、斜傾不鏽鋼殺菁、四柱平揉機包布團揉，到甲種熱風乾燥機穩定收乾，每一沖好茶都是台灣製茶師傅經驗與時間的累積。',
     knowledgeEffect: '歡迎預約來德億茶莊鹿谷門市坐下喝杯熱茶，或直接點右側連結帶入詢價表單。'
   }
 ];
@@ -165,7 +165,7 @@ function createToonGradientMap() {
 }
 
 /**
- * 細編台灣傳統竹篾紋理（取代大格棋盤感，用於竹簍、解塊竹箕、焙籠）
+ * 細編台灣傳統竹篾紋理（取代大格棋盤感，用於採茶竹簍、竹編浪菁筒、解塊竹箕）
  */
 function createFineBambooStripTexture() {
   const canvas = document.createElement('canvas');
@@ -645,59 +645,59 @@ class TeaSoundEngine {
     this.playTone({ type: 'sine', startFreq: 165, endFreq: 105, duration: 0.11, gain: 0.12 });
   }
 
-  // 03 浪菁：竹篩向上拋翻茶菁沙沙呼響聲
+  // 03 浪菁：竹編浪菁筒慢轉翻滾沙沙聲
   playShakeToss() {
     if (this.playCustomSlot('shakeToss', 0.72)) return;
-    this.playFilteredBurst(this.whiteNoiseBuffer, {
-      filterType: 'bandpass',
-      freq: 1450,
-      q: 1.1,
-      duration: 0.22,
-      gain: 0.30,
-      attack: 0.015
-    });
     this.playFilteredBurst(this.pinkNoiseBuffer, {
       filterType: 'bandpass',
-      freq: 780,
-      q: 1.4,
-      duration: 0.18,
-      gain: 0.20,
-      attack: 0.01,
-      delay: 0.03
+      freq: 920,
+      q: 1.2,
+      duration: 0.28,
+      gain: 0.26,
+      attack: 0.02
     });
-    this.playTone({ type: 'triangle', startFreq: 195, endFreq: 310, duration: 0.12, gain: 0.09 });
+    this.playFilteredBurst(this.whiteNoiseBuffer, {
+      filterType: 'bandpass',
+      freq: 1750,
+      q: 1.3,
+      duration: 0.22,
+      gain: 0.22,
+      attack: 0.015,
+      delay: 0.04
+    });
+    this.playTone({ type: 'triangle', startFreq: 160, endFreq: 240, duration: 0.14, gain: 0.07 });
   }
 
-  // 03 浪菁：葉片翻落回竹篩輕響聲
+  // 03 浪菁：茶菁於竹筒內輕落回底沙沙聲
   playLeafSettle() {
     if (this.playCustomSlot('leafSettle', 0.6)) return;
     for (let i = 0; i < 3; i++) {
       this.playFilteredBurst(this.whiteNoiseBuffer, {
         filterType: 'bandpass',
-        freq: 2200 + i * 380,
-        q: 1.8,
-        duration: 0.09,
-        gain: 0.14 - i * 0.025,
-        attack: 0.005,
-        delay: i * 0.055
+        freq: 2050 + i * 320,
+        q: 1.9,
+        duration: 0.10,
+        gain: 0.13 - i * 0.025,
+        attack: 0.006,
+        delay: i * 0.06
       });
     }
   }
 
-  // 05 焙籠：文火微炭火劈啪聲
+  // 06 乾燥：甲種熱風乾燥機鼓風低頻柔和運轉（保留方法相容）
   playEmberCrackle() {
-    if (!this.enabled || !this.ctx || !this.whiteNoiseBuffer) return;
-    this.playFilteredBurst(this.whiteNoiseBuffer, {
-      filterType: 'bandpass',
-      freq: 3600 + Math.random() * 1800,
-      q: 3.4,
-      duration: 0.026,
-      gain: 0.07 + Math.random() * 0.06,
-      attack: 0.002
+    if (!this.enabled || !this.ctx || !this.pinkNoiseBuffer) return;
+    this.playFilteredBurst(this.pinkNoiseBuffer, {
+      filterType: 'lowpass',
+      freq: 420,
+      q: 0.9,
+      duration: 0.08,
+      gain: 0.05,
+      attack: 0.02
     });
   }
 
-  // 05 焙籠：進入輕焙／熟香甜區溫潤提示泛音
+  // 06 乾燥：進入毛茶封乾／進階焙火甜區溫潤提示泛音
   playSweetspotChime(isDeep = false) {
     const f1 = isDeep ? 660 : 528;
     const f2 = isDeep ? 990 : 792;
@@ -705,7 +705,7 @@ class TeaSoundEngine {
     this.playTone({ type: 'sine', startFreq: f2, endFreq: f2, duration: 0.30, gain: 0.08, delay: 0.06 });
   }
 
-  // 05 焙籠：焙過頭微焦警示音
+  // 06 乾燥：控溫過高警示音
   playScorchWarn() {
     this.playTone({ type: 'triangle', startFreq: 340, endFreq: 190, duration: 0.19, gain: 0.16 });
   }
@@ -801,8 +801,10 @@ class TeaSoundEngine {
         drumHearth = knead * 0.12;
       } else if (stepId === 'roast') {
         if (params.isHoldingHeat) {
-          drumHearth = 0.11;
-          drumFreq = 240;
+          drumHearth = 0.14;
+          drumFreq = 260;
+          tarpWind = 0.18;
+          tarpWindFreq = 360;
         }
       }
 
@@ -1269,7 +1271,7 @@ class TeaCraftExperience {
   }
 
   /* -----------------------------------------------------------------------
-     STEP 1 SCENE: 01 採菁 — 杉林溪弧形修剪茶樹壟、280片實葉 InstancedMesh 與細編竹簍
+     STEP 1 SCENE: 01 採菁 — 杉林溪弧形修剪高山茶行、280片實葉 InstancedMesh 與細編採茶竹簍
      ----------------------------------------------------------------------- */
   buildStep1Pluck() {
     const root = new THREE.Group();
@@ -1382,6 +1384,17 @@ class TeaCraftExperience {
     rimTorus.position.y = 0.47;
     basket.add(rimTorus);
 
+    // Woven bamboo shoulder/waist straps (台灣腰掛式採茶竹簍背帶)
+    [-0.28, 0.28].forEach((sx) => {
+      const strap = new THREE.Mesh(
+        new THREE.TorusGeometry(0.32, 0.024, 6, 18, Math.PI * 0.95),
+        this.toonMat(0x2c4b59)
+      );
+      strap.position.set(sx, 0.36, -0.45);
+      strap.rotation.set(0.35, Math.PI / 2, 0.1);
+      basket.add(strap);
+    });
+
     // Inner dark weave bottom + pre-placed harvested shoots revealed inside basket
     const innerBase = new THREE.Mesh(
       new THREE.CircleGeometry(0.52, 20),
@@ -1465,64 +1478,74 @@ class TeaCraftExperience {
   }
 
   /* -----------------------------------------------------------------------
-     STEP 2 SCENE: 02 遮雨棚萎凋 — 室外黑網遮雨棚與可拉動左右擺盪之萎凋棚布
+     STEP 2 SCENE: 02 遮雨棚日光萎凋 — 水泥萎凋場 + 防雨黑網棚 + 貼地白底藍邊帆布
      ----------------------------------------------------------------------- */
   buildStep2CanopyWither() {
     const root = new THREE.Group();
+
+    // Concrete withering courtyard slab (水泥萎凋場地板)
+    const courtyard = new THREE.Mesh(
+      new THREE.BoxGeometry(6.4, 0.08, 4.1),
+      this.toonMat(0xaeb4b6)
+    );
+    courtyard.position.set(0, 0.04, 0);
+    courtyard.receiveShadow = true;
+    addToonOutline(courtyard, 1.008);
+    root.add(courtyard);
 
     // Concrete footings + 4 galvanized steel shelter corner posts
     const steelMat = this.toonMat(0x88969c);
     const roofSupportY = 2.48;
     const postPositions = [
-      [-2.45, -1.38],
-      [2.45, -1.38],
-      [-2.45, 1.38],
-      [2.45, 1.38]
+      [-2.65, -1.52],
+      [2.65, -1.52],
+      [-2.65, 1.52],
+      [2.65, 1.52]
     ];
     postPositions.forEach(([px, pz]) => {
       const footing = new THREE.Mesh(
         new THREE.CylinderGeometry(0.14, 0.17, 0.22, 10),
         this.toonMat(0x6d7477)
       );
-      footing.position.set(px, 0.11, pz);
+      footing.position.set(px, 0.15, pz);
       root.add(footing);
 
       const post = new THREE.Mesh(
         new THREE.CylinderGeometry(0.055, 0.06, roofSupportY, 10),
         steelMat
       );
-      post.position.set(px, roofSupportY * 0.5, pz);
+      post.position.set(px, roofSupportY * 0.5 + 0.06, pz);
       post.castShadow = true;
       addToonOutline(post, 1.06);
       root.add(post);
     });
 
-    // Overhead beams, steel rafters & pitched gable truss
-    [-1.38, 1.38].forEach((bz) => {
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(5.1, 0.08, 0.09), steelMat);
-      beam.position.set(0, roofSupportY, bz);
+    // Overhead beams & steel rafters
+    [-1.52, 1.52].forEach((bz) => {
+      const beam = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.08, 0.09), steelMat);
+      beam.position.set(0, roofSupportY + 0.06, bz);
       addToonOutline(beam, 1.03);
       root.add(beam);
     });
-    [-2.45, 0, 2.45].forEach((bx) => {
-      const sideRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 2.9), steelMat);
-      sideRail.position.set(bx, roofSupportY, 0);
+    [-2.65, 0, 2.65].forEach((bx) => {
+      const sideRail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 3.16), steelMat);
+      sideRail.position.set(bx, roofSupportY + 0.06, 0);
       root.add(sideRail);
     });
 
     // Overhead translucent polycarbonate rain canopy (半透明防雨浪板遮雨棚)
     const rainRoofMat = this.toonMat(0xb6d6e2, {
       transparent: true,
-      opacity: 0.38,
+      opacity: 0.36,
       side: THREE.DoubleSide
     });
-    const rainRoofLeft = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.65), rainRoofMat);
-    rainRoofLeft.position.set(0, roofSupportY + 0.18, -0.74);
+    const rainRoofLeft = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.8), rainRoofMat);
+    rainRoofLeft.position.set(0, roofSupportY + 0.24, -0.82);
     rainRoofLeft.rotation.x = -Math.PI / 2 + 0.16;
     root.add(rainRoofLeft);
 
-    const rainRoofRight = new THREE.Mesh(new THREE.PlaneGeometry(5.4, 1.65), rainRoofMat);
-    rainRoofRight.position.set(0, roofSupportY + 0.18, 0.74);
+    const rainRoofRight = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 1.8), rainRoofMat);
+    rainRoofRight.position.set(0, roofSupportY + 0.24, 0.82);
     rainRoofRight.rotation.x = -Math.PI / 2 - 0.16;
     root.add(rainRoofRight);
 
@@ -1530,37 +1553,45 @@ class TeaCraftExperience {
     const shadeNetMat = new THREE.MeshBasicMaterial({
       map: this.shadeNetTex,
       transparent: true,
-      opacity: 0.74,
+      opacity: 0.72,
       side: THREE.DoubleSide
     });
-    const shadeNet = new THREE.Mesh(new THREE.PlaneGeometry(4.88, 2.7), shadeNetMat);
+    const shadeNet = new THREE.Mesh(new THREE.PlaneGeometry(5.26, 2.96), shadeNetMat);
     shadeNet.rotation.x = -Math.PI / 2;
-    shadeNet.position.set(0, roofSupportY - 0.10, 0);
+    shadeNet.position.set(0, roofSupportY - 0.06, 0);
     root.add(shadeNet);
 
-    // Swinging Withering Tarp Cloth built directly in XZ space so vertex Y ripples natively
-    const tarpW = 3.7;
-    const tarpD = 1.98;
+    // Grounded white-and-blue border withering canvas tarp (台灣茶廠貼地萎凋帆布，非吊床)
+    const tarpW = 3.9;
+    const tarpD = 2.15;
     const tarpGeo = new THREE.PlaneGeometry(tarpW, tarpD, 24, 14);
     tarpGeo.rotateX(-Math.PI / 2);
     const tarpBasePos = new Float32Array(tarpGeo.attributes.position.array);
 
     const tarpMat = new THREE.MeshToonMaterial({
       map: this.tarpTex,
-      color: 0xe3eae6,
+      color: 0xf1f4f2,
       gradientMap: this.gradientMap,
       side: THREE.DoubleSide
     });
     const tarpMesh = new THREE.Mesh(tarpGeo, tarpMat);
-    tarpMesh.position.y = 0.86;
+    tarpMesh.position.y = 0.24;
     tarpMesh.castShadow = true;
     tarpMesh.receiveShadow = true;
     root.add(tarpMesh);
 
-    // Left & Right wooden/copper pull-bars clamped to tarp edges
+    // Blue woven border trim strips along front/back edges (白底藍邊帆布特徵)
+    const borderMat = this.toonMat(0x2d6da3);
+    [-tarpD * 0.49, tarpD * 0.49].forEach((tz) => {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(tarpW, 0.025, 0.09), borderMat);
+      strip.position.set(0, 0.015, tz);
+      tarpMesh.add(strip);
+    });
+
+    // Left & Right wooden pull-bars along tarp edges (兩人手持拉動抖翻用，無吊繩)
     const leftBarGroup = new THREE.Group();
     const rightBarGroup = new THREE.Group();
-    const barGeo = new THREE.CylinderGeometry(0.048, 0.048, tarpD + 0.3, 10);
+    const barGeo = new THREE.CylinderGeometry(0.048, 0.048, tarpD + 0.26, 10);
     barGeo.rotateX(Math.PI / 2);
     const barMat = this.toonMat(0x8e592b);
 
@@ -1569,8 +1600,7 @@ class TeaCraftExperience {
       addToonOutline(pole, 1.06);
       bg.add(pole);
 
-      // Red-copper hand grip sleeves on front/back ends
-      [-tarpD * 0.5 - 0.05, tarpD * 0.5 + 0.05].forEach((gz) => {
+      [-tarpD * 0.5 - 0.04, tarpD * 0.5 + 0.04].forEach((gz) => {
         const grip = new THREE.Mesh(
           new THREE.CylinderGeometry(0.065, 0.065, 0.18, 10).rotateX(Math.PI / 2),
           this.toonMat(0xc8834b)
@@ -1578,34 +1608,18 @@ class TeaCraftExperience {
         grip.position.z = gz;
         bg.add(grip);
       });
-      bg.position.set(idx === 0 ? -tarpW * 0.5 : tarpW * 0.5, 0.86, 0);
+      bg.position.set(idx === 0 ? -tarpW * 0.5 : tarpW * 0.5, 0.28, 0);
       root.add(bg);
     });
 
-    // 4 dynamic suspension ropes connecting shelter corners to pull-bar ends
-    const ropes = [];
-    const ropeMat = new THREE.MeshBasicMaterial({ color: 0x3b484e });
-    const ropeAnchors = [
-      { post: new THREE.Vector3(-2.45, roofSupportY - 0.12, -1.38), bar: leftBarGroup, endZ: -tarpD * 0.48 },
-      { post: new THREE.Vector3(-2.45, roofSupportY - 0.12, 1.38), bar: leftBarGroup, endZ: tarpD * 0.48 },
-      { post: new THREE.Vector3(2.45, roofSupportY - 0.12, -1.38), bar: rightBarGroup, endZ: -tarpD * 0.48 },
-      { post: new THREE.Vector3(2.45, roofSupportY - 0.12, 1.38), bar: rightBarGroup, endZ: tarpD * 0.48 }
-    ];
-    ropeAnchors.forEach((ra) => {
-      const lineGeo = new THREE.CylinderGeometry(0.018, 0.018, 1, 6);
-      const lineMesh = new THREE.Mesh(lineGeo, ropeMat);
-      root.add(lineMesh);
-      ropes.push({ mesh: lineMesh, post: ra.post, bar: ra.bar, endZ: ra.endZ });
-    });
-
-    // 64 Realistic Curved Tea Shoots tumbling on the swinging tarp
+    // 64 Realistic Curved Tea Shoots spread across the courtyard tarp (wilting only, no red edge yet)
     const canopyLeaves = [];
     for (let i = 0; i < 64; i++) {
-      const lx = (((i * 0.6180339887) % 1) - 0.5) * 3.0;
-      const lz = (((i * 0.381966) % 1) - 0.5) * 1.5;
+      const lx = (((i * 0.6180339887) % 1) - 0.5) * 3.2;
+      const lz = (((i * 0.381966) % 1) - 0.5) * 1.65;
       const mat = this.toonMat(0x7fd452, { map: this.leafVeinTex, side: THREE.DoubleSide });
       const lMesh = new THREE.Mesh(this.smallTeaLeafGeo, mat);
-      lMesh.position.set(lx, 0.9, lz);
+      lMesh.position.set(lx, 0.29, lz);
       const yaw = (i * 1.7) % (Math.PI * 2);
       lMesh.rotation.set(0.08, yaw, ((i % 3) - 1) * 0.12);
       lMesh.castShadow = true;
@@ -1614,7 +1628,6 @@ class TeaCraftExperience {
         baseZ: lz,
         baseYaw: yaw,
         phase: i * 0.53,
-        isRedEdge: i % 3 === 0,
         mat
       };
       addToonOutline(lMesh, 1.05);
@@ -1622,15 +1635,14 @@ class TeaCraftExperience {
       root.add(lMesh);
     }
 
-    // Floating Floral Orchid Aroma Particles released as tarp swings
+    // Soft white water-vapor mist evaporating during solar withering (散失水氣，非香氣粒子)
     const aromaParticles = [];
-    const aromaColors = [0xf7b9c4, 0xf2d479, 0xfbf6ed];
-    const pGeo = new THREE.OctahedronGeometry(0.075, 0);
-    for (let k = 0; k < 28; k++) {
-      const pMat = new THREE.MeshBasicMaterial({ color: aromaColors[k % 3], transparent: true, opacity: 0.12 });
+    const pGeo = new THREE.SphereGeometry(0.085, 8, 6);
+    for (let k = 0; k < 24; k++) {
+      const pMat = new THREE.MeshBasicMaterial({ color: 0xeef6f4, transparent: true, opacity: 0.16 });
       const pMesh = new THREE.Mesh(pGeo, pMat);
-      pMesh.position.set((Math.random() - 0.5) * 3.0, 0.9 + Math.random() * 1.3, (Math.random() - 0.5) * 1.5);
-      pMesh.userData = { speed: 0.45 + Math.random() * 0.45, phase: Math.random() * Math.PI * 2, mat: pMat };
+      pMesh.position.set((Math.random() - 0.5) * 3.2, 0.35 + Math.random() * 1.35, (Math.random() - 0.5) * 1.65);
+      pMesh.userData = { speed: 0.38 + Math.random() * 0.32, phase: Math.random() * Math.PI * 2, mat: pMat };
       aromaParticles.push(pMesh);
       root.add(pMesh);
     }
@@ -1644,35 +1656,35 @@ class TeaCraftExperience {
       tarpD,
       leftBarGroup,
       rightBarGroup,
-      ropes,
+      ropes: [],
       canopyLeaves,
       aromaParticles
     };
   }
 
   /**
-   * 輔助計算遮雨棚布在 (worldX, worldZ) 處因擺盪與波浪產生的實際曲面高度
+   * 輔助計算貼地萎凋帆布在 (worldX) 處因抖翻波浪產生的曲面高度
    */
   sampleTarpSurfaceY(x, swingOffset, waveAmp, wavePhase) {
-    const halfW = 1.85;
+    const halfW = 1.95;
     const localX = x - swingOffset;
     const u = THREE.MathUtils.clamp(localX / halfW, -1, 1);
-    const catenarySag = -0.18 * (1 - u * u);
+    const groundPillow = 0.04 * (1 - u * u);
     const clothWave = Math.sin(u * 3.1 - wavePhase) * waveAmp * (1 - Math.abs(u) * 0.45);
-    return 0.86 + catenarySag + clothWave;
+    return 0.24 + groundPillow + clothWave;
   }
 
   /* -----------------------------------------------------------------------
-     STEP 3 SCENE: 03 浪菁 — 室內萎凋架背景、大圓竹篩（笳藶）與葉緣漸紅拋翻茶菁
+     STEP 3 SCENE: 03 浪菁 — 台灣茶廠竹編浪菁筒（滾籠）+ 室內笳藶架背景
      ----------------------------------------------------------------------- */
   buildStep3Shake() {
     const root = new THREE.Group();
 
-    // Background stacked indoor bamboo withering racks (笳藶萎凋架)
-    const rackMetalMat = this.toonMat(0x52646d);
+    // Background stacked indoor stainless-steel carts with round bamboo 笳藶 trays (matching factory photos)
+    const rackMetalMat = this.toonMat(0x63757e);
     const rackRimMat = this.toonMat(0xd5b07a);
     const rackLeafMat = this.toonMat(0x4b7c3c);
-    [-2.55, 2.55].forEach((rx) => {
+    [-2.75, 2.75].forEach((rx) => {
       const rack = new THREE.Group();
       rack.position.set(rx, 0, -2.55);
       [-0.65, 0.65].forEach((px) => {
@@ -1695,135 +1707,187 @@ class TeaCraftExperience {
       root.add(rack);
     });
 
-    // Wooden workbench / trestle supporting the hero winnowing tray
-    const woodMat = this.toonMat(0x7c5737);
-    const tableTop = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.14, 2.5), woodMat);
-    tableTop.position.set(0, 0.72, 0);
-    tableTop.receiveShadow = true;
-    tableTop.castShadow = true;
-    addToonOutline(tableTop, 1.02);
-    root.add(tableTop);
-
-    [[-1.45, -1.0], [1.45, -1.0], [-1.45, 1.0], [1.45, 1.0]].forEach(([lx, lz]) => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.14), this.toonMat(0x5b3f28));
-      leg.position.set(lx, 0.36, lz);
-      leg.castShadow = true;
-      root.add(leg);
+    // White/blue-border ground tarp spread beneath the bamboo tumbling cage
+    const floorTarp = new THREE.Mesh(
+      new THREE.BoxGeometry(4.2, 0.04, 2.45),
+      this.toonMat(0xf0f3f1)
+    );
+    floorTarp.position.set(0, 0.02, 0.05);
+    floorTarp.receiveShadow = true;
+    root.add(floorTarp);
+    [-1.18, 1.18].forEach((bz) => {
+      const edge = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.045, 0.1), this.toonMat(0x2d6da3));
+      edge.position.set(0, 0.022, 0.05 + bz);
+      root.add(edge);
     });
 
-    // Hero Large Round Bamboo Winnowing Tray (大圓竹篩 / 笳藶)
-    const trayGroup = new THREE.Group();
-    trayGroup.position.set(0, 0.90, 0.12);
+    // Twin dark-steel A-frame stands supporting horizontal bamboo cage axle
+    const standMat = this.toonMat(0x3a4c55);
+    [-1.48, 1.48].forEach((sx) => {
+      const base = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 1.55), standMat);
+      base.position.set(sx, 0.09, 0.05);
+      addToonOutline(base, 1.03);
+      root.add(base);
 
-    const bambooDiscMat = new THREE.MeshToonMaterial({
+      [-0.45, 0.45].forEach((lz) => {
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.25, 0.11), standMat);
+        leg.position.set(sx, 0.68, 0.05 + lz * 0.55);
+        leg.rotation.x = lz > 0 ? -0.32 : 0.32;
+        leg.castShadow = true;
+        addToonOutline(leg, 1.04);
+        root.add(leg);
+      });
+
+      const bearing = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.12, 0.18, 14).rotateZ(Math.PI / 2),
+        this.toonMat(0xc8834b)
+      );
+      bearing.position.set(sx, 1.28, 0.05);
+      root.add(bearing);
+    });
+
+    // Side factory-green electric motor driving the cage slowly
+    const motorBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.46), this.toonMat(0x2f7d58));
+    motorBox.position.set(1.78, 0.52, 0.05);
+    motorBox.castShadow = true;
+    addToonOutline(motorBox, 1.04);
+    root.add(motorBox);
+
+    const driveBelt = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.78, 0.08), this.toonMat(0x2a3136));
+    driveBelt.position.set(1.62, 0.90, 0.05);
+    driveBelt.rotation.z = 0.18;
+    root.add(driveBelt);
+
+    // Horizontal Bamboo Tumbling Cage (台灣茶廠竹編浪菁筒)
+    const cagePivot = new THREE.Group();
+    cagePivot.position.set(0, 1.28, 0.05);
+
+    const bambooDrumGroup = new THREE.Group();
+    const cageRadius = 0.96;
+    const cageLength = 2.62;
+
+    // Axle bar passing cleanly through the drum
+    const axle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.05, 0.05, 3.25, 10).rotateZ(Math.PI / 2),
+      this.toonMat(0x88969c)
+    );
+    bambooDrumGroup.add(axle);
+
+    // Translucent woven bamboo mesh shell so inner tumbling leaves are unmistakably visible
+    const meshShellMat = new THREE.MeshToonMaterial({
       map: this.bambooTex,
       color: 0xd9b37c,
+      gradientMap: this.gradientMap,
+      transparent: true,
+      opacity: 0.24,
+      side: THREE.DoubleSide
+    });
+    const meshShell = new THREE.Mesh(
+      new THREE.CylinderGeometry(cageRadius - 0.02, cageRadius - 0.02, cageLength, 24, 1, true).rotateZ(Math.PI / 2),
+      meshShellMat
+    );
+    bambooDrumGroup.add(meshShell);
+
+    // 16 spaced bamboo longitudinal ribs/slats forming the iconic open woven cage
+    const slatMat = new THREE.MeshToonMaterial({
+      map: this.bambooTex,
+      color: 0xd8ae73,
       gradientMap: this.gradientMap
     });
-    const trayFloor = new THREE.Mesh(new THREE.CylinderGeometry(1.58, 1.50, 0.06, 36), bambooDiscMat);
-    trayFloor.receiveShadow = true;
-    trayFloor.castShadow = true;
-    addToonOutline(trayFloor, 1.025);
-    trayGroup.add(trayFloor);
+    for (let s = 0; s < 16; s++) {
+      const a = (s / 16) * Math.PI * 2;
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(cageLength, 0.045, 0.105), slatMat);
+      slat.position.set(0, Math.cos(a) * cageRadius, Math.sin(a) * cageRadius);
+      slat.rotation.x = a;
+      slat.castShadow = true;
+      addToonOutline(slat, 1.03);
+      bambooDrumGroup.add(slat);
+    }
 
-    // Woven bamboo torus rim with subtle cloth binding accents
-    const trayRim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.56, 0.095, 12, 42),
-      this.toonMat(0xc49254)
-    );
-    trayRim.rotation.x = Math.PI / 2;
-    trayRim.position.y = 0.08;
-    trayRim.castShadow = true;
-    addToonOutline(trayRim, 1.04);
-    trayGroup.add(trayRim);
-
-    const rimBand = new THREE.Mesh(
-      new THREE.TorusGeometry(1.56, 0.032, 8, 42),
-      this.toonMat(0xede6d6)
-    );
-    rimBand.rotation.x = Math.PI / 2;
-    rimBand.position.y = 0.135;
-    trayGroup.add(rimBand);
-
-    // Two subtle cross-braces underneath
-    [0, Math.PI / 2].forEach((rot) => {
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.04, 0.11), this.toonMat(0x8e6032));
-      slat.position.y = -0.05;
-      slat.rotation.y = rot;
-      trayGroup.add(slat);
+    // 4 solid bamboo hoop rings + twin woven end-caps with spokes
+    const hoopMat = this.toonMat(0x9e6a35);
+    [-1.28, -0.44, 0.44, 1.28].forEach((hx) => {
+      const hoop = new THREE.Mesh(
+        new THREE.TorusGeometry(cageRadius + 0.025, 0.048, 8, 32).rotateY(Math.PI / 2),
+        hoopMat
+      );
+      hoop.position.x = hx;
+      addToonOutline(hoop, 1.03);
+      bambooDrumGroup.add(hoop);
+    });
+    [-1.28, 1.28].forEach((ex) => {
+      const endDisc = new THREE.Mesh(
+        new THREE.CylinderGeometry(cageRadius, cageRadius, 0.05, 24).rotateZ(Math.PI / 2),
+        new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xc89a60, gradientMap: this.gradientMap })
+      );
+      endDisc.position.x = ex;
+      addToonOutline(endDisc, 1.02);
+      bambooDrumGroup.add(endDisc);
     });
 
-    // 48 individual curved tea leaves inside the bamboo tray (green -> red-edged)
-    const shakeLeaves = [];
-    for (let i = 0; i < 48; i++) {
-      const angle = i * 2.39996;
-      const radius = 0.14 + Math.sqrt((i + 0.5) / 48) * 1.18;
-      const bx = Math.cos(angle) * radius;
-      const bz = Math.sin(angle) * radius;
-      const by = 0.06 + (i % 4) * 0.014;
+    // Hinged loading hatch trim frame visible on front slope of the bamboo cage
+    const hatchFrame = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.06, 0.42), hoopMat);
+    hatchFrame.position.set(0, cageRadius + 0.04, 0);
+    bambooDrumGroup.add(hatchFrame);
 
-      const mat = new THREE.MeshToonMaterial({
-        map: this.leafVeinTex,
-        color: 0x6fc44a,
-        gradientMap: this.gradientMap,
-        side: THREE.DoubleSide
-      });
+    cagePivot.add(bambooDrumGroup);
+
+    // 52 curved tea leaves tumbling gently INSIDE the open-slat bamboo cage
+    const shakeLeaves = [];
+    for (let i = 0; i < 52; i++) {
+      const startAng = -Math.PI * 0.85 + ((i * 0.31) % 1) * Math.PI * 1.15;
+      const xSlot = -1.06 + ((i * 0.6180339887) % 1) * 2.12;
+      const rad = 0.72 + (i % 3) * 0.06;
+      const mat = this.toonMat(0x6fc44a, { map: this.leafVeinTex, side: THREE.DoubleSide });
       const leaf = new THREE.Mesh(this.smallTeaLeafGeo, mat);
-      const scale = 0.85 + (i % 5) * 0.1;
+      const scale = 0.88 + (i % 4) * 0.08;
       leaf.scale.setScalar(scale);
+
+      const bx = xSlot;
+      const by = Math.sin(startAng) * rad;
+      const bz = Math.cos(startAng) * rad;
       leaf.position.set(bx, by, bz);
-      const baseYaw = (i * 1.17) % (Math.PI * 2);
-      leaf.rotation.set(0.14 + (i % 3) * 0.06, baseYaw, (i % 2 === 0 ? 1 : -1) * 0.12);
+      leaf.rotation.set(startAng * 0.6, (i * 1.3) % (Math.PI * 2), 0.14);
       leaf.castShadow = true;
 
-      // Subtle russet red-edge margin rim that reveals itself as fermentation advances
-      const edgeRimMat = new THREE.MeshBasicMaterial({
-        color: 0x6fc44a,
-        transparent: true,
-        opacity: 0.0,
-        side: THREE.DoubleSide
-      });
-      const edgeRim = new THREE.Mesh(this.smallTeaLeafGeo, edgeRimMat);
-      edgeRim.scale.set(1.08, 0.96, 1.06);
-      edgeRim.position.y = -0.008;
-      leaf.add(edgeRim);
-
       leaf.userData = {
+        baseAngle: startAng,
+        angle: startAng,
+        xSlot,
+        radius: rad,
         baseX: bx,
         baseY: by,
         baseZ: bz,
-        baseYaw,
-        stagger: (i % 10) * 0.032,
-        peakHeight: 0.95 + (i % 7) * 0.16,
-        spinX: (i % 2 === 0 ? 1 : -1) * (4.2 + (i % 5) * 0.9),
-        spinZ: (i % 3 === 0 ? 1 : -1) * (2.6 + (i % 4) * 0.7),
-        driftX: Math.cos(angle) * 0.14,
-        driftZ: Math.sin(angle) * 0.14,
-        isOuterRedEdge: i % 2 === 0,
-        mat,
-        edgeRimMat
+        mode: 'ride',
+        fallY: by,
+        fallZ: bz,
+        fallVy: 0,
+        fallVz: 0,
+        stagger: (i % 8) * 0.04,
+        isSubtleWarm: i % 4 === 0,
+        mat
       };
-      trayGroup.add(leaf);
+      cagePivot.add(leaf);
       shakeLeaves.push(leaf);
     }
 
-    root.add(trayGroup);
+    root.add(cagePivot);
 
-    // 18 floral aroma particles rising gently during rest (靜置走水)
+    // 18 delicate orchid-gold floral aroma particles rising during rest (靜置走水)
     const aromaParticles = [];
     const pGeo = new THREE.SphereGeometry(0.055, 8, 6);
     for (let i = 0; i < 18; i++) {
       const pMat = new THREE.MeshBasicMaterial({
-        color: i % 2 === 0 ? 0xf2b5c4 : 0xf3d883,
+        color: i % 2 === 0 ? 0xf6e6b4 : 0xf2ccd4,
         transparent: true,
         opacity: 0.0
       });
       const pMesh = new THREE.Mesh(pGeo, pMat);
       const a = (i / 18) * Math.PI * 2;
-      const r = 0.25 + (i % 4) * 0.32;
-      pMesh.position.set(Math.cos(a) * r, 1.05 + (i % 5) * 0.22, Math.sin(a) * r + 0.12);
+      const r = 0.35 + (i % 4) * 0.28;
+      pMesh.position.set(Math.cos(a) * r, 1.55 + (i % 5) * 0.2, Math.sin(a) * r * 0.6 + 0.05);
       pMesh.userData = {
-        speed: 0.42 + (i % 4) * 0.14,
+        speed: 0.38 + (i % 4) * 0.14,
         phase: i * 0.9,
         baseX: Math.cos(a) * r,
         mat: pMat
@@ -1834,11 +1898,18 @@ class TeaCraftExperience {
 
     root.visible = false;
     this.scene.add(root);
-    this.stepObjects.shake = { root, trayGroup, shakeLeaves, aromaParticles };
+    this.stepObjects.shake = {
+      root,
+      trayGroup: cagePivot,
+      cagePivot,
+      bambooDrumGroup,
+      shakeLeaves,
+      aromaParticles
+    };
   }
 
   /* -----------------------------------------------------------------------
-     STEP 4 SCENE: 04 殺菁 — 台灣茶廠橫置旋轉不鏽鋼滾筒式殺菁機 + 內壁瀑布翻落茶菁
+     STEP 4 SCENE: 04 殺菁 — 台灣茶廠斜傾式不鏽鋼滾筒殺菁機 + 溫控電箱 + 接茶大笳藶
      ----------------------------------------------------------------------- */
   buildStep3RotaryDrum() {
     const root = new THREE.Group();
@@ -1853,10 +1924,50 @@ class TeaCraftExperience {
     addToonOutline(floorSkid, 1.02);
     root.add(floorSkid);
 
-    // Angled machine pivot so open drum mouth cleanly faces front-left viewer
+    // Classic Taiwanese blue digital temperature control cabinet on right side (matching 513388.jpg)
+    const ctrlBox = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.92, 0.44), this.toonMat(0x266294));
+    ctrlBox.position.set(1.56, 1.38, -0.18);
+    ctrlBox.castShadow = true;
+    addToonOutline(ctrlBox, 1.04);
+    root.add(ctrlBox);
+
+    const ctrlPost = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.96, 0.1), steelFrameMat);
+    ctrlPost.position.set(1.56, 0.56, -0.18);
+    root.add(ctrlPost);
+
+    const ctrlScreen = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.18, 0.03), this.toonMat(0x16242b));
+    ctrlScreen.position.set(1.56, 1.62, 0.05);
+    root.add(ctrlScreen);
+
+    const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.06, 0.035), new THREE.MeshBasicMaterial({ color: 0x67d170 }));
+    ledStrip.position.set(1.56, 1.62, 0.055);
+    root.add(ledStrip);
+
+    // Large round woven bamboo catching tray (大笳藶) on floor in front of tilted drum mouth
+    const catchTray = new THREE.Group();
+    catchTray.position.set(-0.55, 0.08, 2.20);
+    const catchBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.95, 0.90, 0.06, 28),
+      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xd9b37c, gradientMap: this.gradientMap })
+    );
+    catchBase.receiveShadow = true;
+    addToonOutline(catchBase, 1.03);
+    catchTray.add(catchBase);
+    const catchRim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.94, 0.055, 8, 28).rotateX(Math.PI / 2),
+      this.toonMat(0xede6d6)
+    );
+    catchRim.position.y = 0.05;
+    catchTray.add(catchRim);
+    const catchLeaves = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.80, 0.08, 22), this.toonMat(0x417d42));
+    catchLeaves.position.y = 0.05;
+    catchTray.add(catchLeaves);
+    root.add(catchTray);
+
+    // Upward-tilted (~26 deg) Taiwanese stainless pan-firer pivot!
     const machinePivot = new THREE.Group();
-    machinePivot.position.set(0.18, 1.62, 0.05);
-    machinePivot.rotation.set(0.14, -0.52, 0);
+    machinePivot.position.set(0.14, 1.72, -0.05);
+    machinePivot.rotation.set(-0.46, -0.42, 0);
 
     // 4 rubber/steel drive rollers supporting bottom of cylinder
     [[-0.82, -0.78], [0.82, -0.78], [-0.82, 0.78], [0.82, 0.78]].forEach(([rx, rz]) => {
@@ -2039,16 +2150,48 @@ class TeaCraftExperience {
       machineGroup.add(rib);
     }
 
-    // Rear overhead C-frame gantry supporting crank shaft
-    const gantryPost = new THREE.Mesh(new THREE.BoxGeometry(0.24, 1.95, 0.28), this.toonMat(0x3a525e));
-    gantryPost.position.set(0, 1.55, -1.45);
-    addToonOutline(gantryPost, 1.03);
-    machineGroup.add(gantryPost);
+    // Four-post classic Taiwanese factory-green steel gantry frame (matching 513390.jpg)
+    const greenSteelMat = this.toonMat(0x2f7d58);
+    [[-1.26, -1.26], [1.26, -1.26], [-1.26, 1.26], [1.26, 1.26]].forEach(([px, pz]) => {
+      const col = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.38, 0.14), greenSteelMat);
+      col.position.set(px, 1.24, pz);
+      col.castShadow = true;
+      addToonOutline(col, 1.03);
+      machineGroup.add(col);
+    });
+    [-1.26, 1.26].forEach((bz) => {
+      const railX = new THREE.Mesh(new THREE.BoxGeometry(2.68, 0.16, 0.14), greenSteelMat);
+      railX.position.set(0, 2.42, bz);
+      addToonOutline(railX, 1.025);
+      machineGroup.add(railX);
+    });
+    [-1.26, 1.26].forEach((bx) => {
+      const railZ = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 2.68), greenSteelMat);
+      railZ.position.set(bx, 2.42, 0);
+      addToonOutline(railZ, 1.025);
+      machineGroup.add(railZ);
+    });
+    const centerBridge = new THREE.Mesh(new THREE.BoxGeometry(2.62, 0.18, 0.28), greenSteelMat);
+    centerBridge.position.set(0, 2.42, 0);
+    addToonOutline(centerBridge, 1.025);
+    machineGroup.add(centerBridge);
 
-    const gantryArm = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 1.65), this.toonMat(0x3a525e));
-    gantryArm.position.set(0, 2.42, -0.72);
-    addToonOutline(gantryArm, 1.03);
-    machineGroup.add(gantryArm);
+    // Top motor gearbox housing + front-right button control box
+    const motorCap = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.36, 14), this.toonMat(0x475a64));
+    motorCap.position.set(0, 2.68, 0);
+    addToonOutline(motorCap, 1.04);
+    machineGroup.add(motorCap);
+
+    const switchBox = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.38, 0.16), this.toonMat(0xd5dbde));
+    switchBox.position.set(1.26, 1.56, 1.38);
+    addToonOutline(switchBox, 1.05);
+    machineGroup.add(switchBox);
+    const btnGreen = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2ea043 }));
+    btnGreen.position.set(1.26, 1.62, 1.47);
+    machineGroup.add(btnGreen);
+    const btnRed = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xd03b31 }));
+    btnRed.position.set(1.26, 1.50, 1.47);
+    machineGroup.add(btnRed);
 
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.65, 12), this.toonMat(0xb6c2c8));
     shaft.position.set(0, 2.18, 0);
@@ -2143,101 +2286,168 @@ class TeaCraftExperience {
   }
 
   /* -----------------------------------------------------------------------
-     STEP 5 SCENE: 05 焙籠乾燥 — 細編竹篾焙籠 + 焙窟炭火護網 + 半球茶乾
+     STEP 6 SCENE: 06 乾燥 — 台灣茶廠甲種不鏽鋼履帶式熱風乾燥機（matching 513382.jpg）
      ----------------------------------------------------------------------- */
   buildStep5Roast() {
     const root = new THREE.Group();
+    const dryerBody = new THREE.Group();
 
-    // Recessed brick/iron charcoal hearth on workshop floor
-    const hearthCollar = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.25, 1.38, 0.32, 24),
-      this.toonMat(0x3a4347)
-    );
-    hearthCollar.position.y = 0.16;
-    hearthCollar.castShadow = true;
-    addToonOutline(hearthCollar, 1.03);
-    root.add(hearthCollar);
+    const factoryGreen = this.toonMat(0x2f7d58);
+    const steelMat = new THREE.MeshToonMaterial({
+      color: 0xc8d2d6,
+      map: this.steelTex,
+      gradientMap: this.gradientMap
+    });
+    const darkSteel = this.toonMat(0x41535c);
 
-    const emberDiscMat = new THREE.MeshBasicMaterial({ color: 0xe35c1e });
-    const emberDisc = new THREE.Mesh(new THREE.CircleGeometry(0.95, 22), emberDiscMat);
-    emberDisc.rotation.x = -Math.PI / 2;
-    emberDisc.position.y = 0.33;
-    root.add(emberDisc);
+    // Main insulated hot-air drying chamber housing
+    const chamber = new THREE.Mesh(new THREE.BoxGeometry(2.75, 1.65, 1.85), factoryGreen);
+    chamber.position.set(0, 0.96, -0.72);
+    chamber.castShadow = true;
+    chamber.receiveShadow = true;
+    addToonOutline(chamber, 1.02);
+    dryerBody.add(chamber);
 
-    // Fine hourglass woven bamboo roasting basket (細編竹篾焙籠)
-    const roasterPoints = [
-      new THREE.Vector2(1.22, 0.0),
-      new THREE.Vector2(0.84, 0.82),
-      new THREE.Vector2(0.84, 1.12),
-      new THREE.Vector2(1.38, 1.96),
-      new THREE.Vector2(1.31, 2.00),
-      new THREE.Vector2(0.79, 1.12),
-      new THREE.Vector2(0.79, 0.82),
-      new THREE.Vector2(1.15, 0.0)
-    ];
-    const basketMesh = new THREE.Mesh(
-      new THREE.LatheGeometry(roasterPoints, 32),
-      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xe2be88, gradientMap: this.gradientMap })
-    );
-    basketMesh.position.y = 0.30;
-    basketMesh.castShadow = true;
-    addToonOutline(basketMesh, 1.028);
-    root.add(basketMesh);
+    const baseSkid = new THREE.Mesh(new THREE.BoxGeometry(2.92, 0.16, 2.02), darkSteel);
+    baseSkid.position.set(0, 0.08, -0.72);
+    dryerBody.add(baseSkid);
 
-    // Woven bamboo hoop bindings & side lift ears
-    [0.32, 1.22, 2.26].forEach((hy, idx) => {
-      const hr = idx === 1 ? 0.84 : idx === 0 ? 1.22 : 1.36;
-      const hoop = new THREE.Mesh(new THREE.TorusGeometry(hr, 0.045, 8, 28), this.toonMat(0x8a5629));
-      hoop.rotation.x = Math.PI / 2;
-      hoop.position.y = hy;
-      root.add(hoop);
+    [-1.40, 1.40].forEach((sx) => {
+      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.38, 1.56), steelMat);
+      panel.position.set(sx, 0.98, -0.72);
+      addToonOutline(panel, 1.03);
+      dryerBody.add(panel);
+    });
+    const throat = new THREE.Mesh(new THREE.BoxGeometry(2.08, 0.42, 0.16), this.toonMat(0x202b30));
+    throat.position.set(0, 1.18, 0.22);
+    dryerBody.add(throat);
+
+    // Top blower fan drum & stainless exhaust chimney duct
+    const blower = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.34, 20), this.toonMat(0x3a6e54));
+    blower.position.set(-0.55, 1.96, -0.72);
+    addToonOutline(blower, 1.04);
+    dryerBody.add(blower);
+
+    const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 1.05, 18), steelMat);
+    chimney.position.set(0.68, 2.30, -0.82);
+    addToonOutline(chimney, 1.04);
+    dryerBody.add(chimney);
+
+    const chimneyCap = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.22, 16), steelMat);
+    chimneyCap.position.set(0.68, 2.92, -0.82);
+    dryerBody.add(chimneyCap);
+
+    // Right-side temperature control cabinet with glowing heater status lamp
+    const ctrlPanel = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.72, 0.36), this.toonMat(0x266294));
+    ctrlPanel.position.set(1.62, 1.24, -0.20);
+    addToonOutline(ctrlPanel, 1.04);
+    dryerBody.add(ctrlPanel);
+
+    const heaterLampMat = new THREE.MeshBasicMaterial({ color: 0x7c8c84 });
+    const heaterLamp = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), heaterLampMat);
+    heaterLamp.position.set(1.62, 1.44, 0.0);
+    dryerBody.add(heaterLamp);
+
+    const tempGauge = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.14, 0.03), this.toonMat(0x16242b));
+    tempGauge.position.set(1.62, 1.24, 0.0);
+    dryerBody.add(tempGauge);
+
+    // Protruding front stainless-steel slatted conveyor feed deck (履帶網帶進料口)
+    const conveyorGroup = new THREE.Group();
+    conveyorGroup.position.set(0, 0.96, 1.0);
+    conveyorGroup.rotation.x = -0.10;
+
+    const deckPlate = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.10, 1.62), steelMat);
+    deckPlate.receiveShadow = true;
+    deckPlate.castShadow = true;
+    addToonOutline(deckPlate, 1.025);
+    conveyorGroup.add(deckPlate);
+
+    [-1.04, 1.04].forEach((rx) => {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.24, 1.68), steelMat);
+      rail.position.set(rx, 0.10, 0);
+      addToonOutline(rail, 1.03);
+      conveyorGroup.add(rail);
     });
 
-    // Breathable roasting paper liner + 90 packed hemispherical pellets on top sieve
-    const teaPaper = new THREE.Mesh(
-      new THREE.CircleGeometry(1.22, 28),
-      this.toonMat(0xf2ead7)
-    );
-    teaPaper.rotation.x = -Math.PI / 2;
-    teaPaper.position.y = 1.94;
-    root.add(teaPaper);
+    [-0.96, 0.96].forEach((lx) => {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.92, 0.11), darkSteel);
+      leg.position.set(lx, -0.48, 0.65);
+      leg.castShadow = true;
+      conveyorGroup.add(leg);
+    });
 
-    const teaBed = new THREE.Group();
-    teaBed.position.y = 2.01;
+    const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.06, 14).rotateZ(Math.PI / 2), darkSteel);
+    roller.position.set(0, 0.0, 0.80);
+    conveyorGroup.add(roller);
+
+    // 10 animated metallic conveyor mesh slats scrolling into the dryer throat
+    const beltSlats = [];
+    const slatMat = this.toonMat(0x6e7f88);
+    for (let s = 0; s < 10; s++) {
+      const zLocal = -0.72 + (s / 10) * 1.48;
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.025, 0.055), slatMat);
+      slat.position.set(0, 0.062, zLocal);
+      slat.userData = { zLocal };
+      conveyorGroup.add(slat);
+      beltSlats.push(slat);
+    }
+
+    // 72 rolled Oolong tea pellets traveling smoothly along the conveyor mesh belt
     const roastPellets = [];
-    const pelletGeo = new THREE.SphereGeometry(0.105, 8, 6);
-    for (let i = 0; i < 90; i++) {
-      const a = i * 2.39996;
-      const r = Math.sqrt(i / 90) * 1.08;
+    const pelletGeo = new THREE.SphereGeometry(0.082, 8, 6);
+    for (let i = 0; i < 72; i++) {
+      const px = -0.82 + ((i * 0.6180339887) % 1) * 1.64;
+      const pz = -0.68 + ((i / 72)) * 1.42;
       const pMat = this.toonMat(0x4b7740);
       const pMesh = new THREE.Mesh(pelletGeo, pMat);
       pMesh.scale.set(1.12, 0.72, 0.96);
-      pMesh.position.set(Math.cos(a) * r, (i % 4) * 0.025, Math.sin(a) * r);
-      pMesh.rotation.y = a;
-      pMesh.userData.mat = pMat;
-      addToonOutline(pMesh, 1.06);
+      pMesh.position.set(px, 0.115 + (i % 2) * 0.02, pz);
+      pMesh.rotation.y = i * 1.7;
+      pMesh.userData = { mat: pMat, baseX: px, zLocal: pz };
+      addToonOutline(pMesh, 1.05);
       roastPellets.push(pMesh);
-      teaBed.add(pMesh);
+      conveyorGroup.add(pMesh);
     }
-    root.add(teaBed);
 
+    dryerBody.add(conveyorGroup);
+    root.add(dryerBody);
+
+    // Gentle moisture steam rising from chimney & mesh deck (thins as moisture < 4%)
     const vaporParticles = [];
     const vGeo = new THREE.SphereGeometry(0.11, 8, 6);
     for (let i = 0; i < 22; i++) {
-      const vMat = new THREE.MeshBasicMaterial({ color: 0xfbf6ed, transparent: true, opacity: 0.55 });
+      const vMat = new THREE.MeshBasicMaterial({ color: 0xfbf6ed, transparent: true, opacity: 0.50 });
       const vMesh = new THREE.Mesh(vGeo, vMat);
-      vMesh.position.set((Math.random() - 0.5) * 1.5, 2.15 + Math.random() * 1.6, (Math.random() - 0.5) * 1.5);
-      vMesh.userData = { speed: 0.7 + Math.random() * 0.55, mat: vMat };
+      const isChimney = i < 8;
+      vMesh.position.set(
+        isChimney ? 0.68 + (Math.random() - 0.5) * 0.35 : (Math.random() - 0.5) * 1.5,
+        isChimney ? 3.05 + Math.random() * 1.1 : 1.18 + Math.random() * 1.25,
+        isChimney ? -0.82 + (Math.random() - 0.5) * 0.35 : 0.45 + Math.random() * 1.05
+      );
+      vMesh.userData = {
+        speed: 0.6 + Math.random() * 0.45,
+        baseY: isChimney ? 3.0 : 1.15,
+        maxY: isChimney ? 4.3 : 2.95,
+        mat: vMat
+      };
       vaporParticles.push(vMesh);
       root.add(vMesh);
     }
 
     this.scene.add(root);
-    this.stepObjects.roast = { root, basketMesh, emberDiscMat, roastPellets, vaporParticles };
+    this.stepObjects.roast = {
+      root,
+      basketMesh: dryerBody,
+      emberDiscMat: heaterLampMat,
+      beltSlats,
+      roastPellets,
+      vaporParticles
+    };
   }
 
   /* -----------------------------------------------------------------------
-     STEP 6 SCENE: 06 品茗完成 — 台灣工夫茶席（木茶盤 + 紫砂壺 + 白瓷品茗杯 + 賞茶則）
+     STEP 7 SCENE: 07 品茗完成 — 台灣茶席（茶盤 + 茶壺 + 茶海公道杯 + 白瓷品茗杯 + 賞茶則）
      ----------------------------------------------------------------------- */
   buildStep6Finale() {
     const root = new THREE.Group();
@@ -2257,9 +2467,9 @@ class TeaCraftExperience {
       trayAssembly.add(slat);
     }
 
-    // Classic Yixing Terracotta Teapot (紫砂壺) on Left
+    // Classic Clay Teapot (茶壺) on Left
     const potGroup = new THREE.Group();
-    potGroup.position.set(-0.88, 0.26, -0.05);
+    potGroup.position.set(-1.12, 0.26, -0.10);
     potGroup.rotation.y = 0.35;
     const clayMat = this.toonMat(0x7c4530);
 
@@ -2296,9 +2506,52 @@ class TeaCraftExperience {
     potGroup.add(handle);
     trayAssembly.add(potGroup);
 
-    // White Porcelain Tasting Cup (白瓷品茗杯) at front-center-right
+    // Taiwanese Tea Pitcher / Gongdao Cup (茶海 / 公道杯) at Center
+    const pitcherGroup = new THREE.Group();
+    pitcherGroup.position.set(-0.06, 0.26, 0.22);
+    const pitcherPoints = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.32, 0.0),
+      new THREE.Vector2(0.48, 0.28),
+      new THREE.Vector2(0.45, 0.72),
+      new THREE.Vector2(0.52, 0.94),
+      new THREE.Vector2(0.46, 0.96),
+      new THREE.Vector2(0.39, 0.70),
+      new THREE.Vector2(0.42, 0.28),
+      new THREE.Vector2(0.0, 0.10)
+    ];
+    const pitcherGlassMat = new THREE.MeshToonMaterial({
+      color: 0xf0f4f5,
+      gradientMap: this.gradientMap,
+      transparent: true,
+      opacity: 0.56
+    });
+    const pitcherMesh = new THREE.Mesh(new THREE.LatheGeometry(pitcherPoints, 28), pitcherGlassMat);
+    pitcherMesh.castShadow = true;
+    addToonOutline(pitcherMesh, 1.03);
+    pitcherGroup.add(pitcherMesh);
+
+    const pitcherLiquorMat = new THREE.MeshBasicMaterial({
+      color: FINALE_OUTCOMES.light.liquorHex,
+      transparent: true,
+      opacity: 0.88
+    });
+    const pitcherLiquorBody = new THREE.Mesh(new THREE.CylinderGeometry(0.40, 0.34, 0.54, 24), pitcherLiquorMat);
+    pitcherLiquorBody.position.y = 0.36;
+    pitcherGroup.add(pitcherLiquorBody);
+
+    const pitcherHandle = new THREE.Mesh(
+      new THREE.TorusGeometry(0.24, 0.04, 8, 16, Math.PI * 1.05),
+      this.toonMat(0xd6dee0)
+    );
+    pitcherHandle.position.set(-0.46, 0.52, 0);
+    pitcherHandle.rotation.z = Math.PI * 0.45;
+    pitcherGroup.add(pitcherHandle);
+    trayAssembly.add(pitcherGroup);
+
+    // White Porcelain Tasting Cup (白瓷品茗杯) at front-right
     const cupGroup = new THREE.Group();
-    cupGroup.position.set(0.55, 0.26, 0.28);
+    cupGroup.position.set(0.92, 0.26, 0.28);
     const cupPoints = [
       new THREE.Vector2(0.0, 0.0),
       new THREE.Vector2(0.34, 0.0),
@@ -2362,7 +2615,7 @@ class TeaCraftExperience {
     trayAssembly.add(cupGroup);
     root.add(trayAssembly);
     this.scene.add(root);
-    this.stepObjects.finale = { root, cupAssembly: trayAssembly, liquorMat, cupSteam };
+    this.stepObjects.finale = { root, cupAssembly: trayAssembly, liquorMat, pitcherLiquorMat, cupSteam };
   }
 
   maybeLoadExternalGltfOverrides() {
@@ -2405,12 +2658,12 @@ class TeaCraftExperience {
 
     const camPresets = {
       pluck: { pos: [0.1, 2.75, 5.85], look: [0.05, 0.85, 0.15] },
-      wither: { pos: [0.0, 2.25, 6.75], look: [0.0, 1.15, 0] },
-      shake: { pos: [0.0, 3.25, 4.95], look: [0.0, 0.88, 0.1] },
-      panfire: { pos: [-0.95, 2.45, 5.45], look: [0.15, 1.44, 0.05] },
-      roll: { pos: [0.25, 2.95, 5.85], look: [0.25, 0.72, 0.15] },
-      roast: { pos: [0, 3.05, 5.45], look: [0, 1.28, 0] },
-      finale: { pos: [-0.72, 2.45, 5.55], look: [0.45, 0.65, 0.05] }
+      wither: { pos: [0.0, 2.35, 6.95], look: [0.0, 0.88, 0] },
+      shake: { pos: [-0.3, 2.35, 5.25], look: [0.0, 1.18, 0.0] },
+      panfire: { pos: [-0.85, 3.10, 7.25], look: [0.05, 0.98, 0.55] },
+      roll: { pos: [0.25, 3.05, 6.95], look: [0.18, 0.98, 0.1] },
+      roast: { pos: [0.85, 2.55, 5.25], look: [0.0, 1.15, 0.25] },
+      finale: { pos: [-0.72, 2.55, 6.15], look: [0.55, 0.65, 0.08] }
     };
     const preset = camPresets[targetId] || camPresets.pluck;
     this.camera.position.set(...preset.pos);
@@ -2419,6 +2672,9 @@ class TeaCraftExperience {
     if (targetId === 'finale' && this.stepObjects.finale) {
       const outcome = FINALE_OUTCOMES[this.roastOutcome];
       this.stepObjects.finale.liquorMat.color.setHex(outcome.liquorHex);
+      if (this.stepObjects.finale.pitcherLiquorMat) {
+        this.stepObjects.finale.pitcherLiquorMat.color.setHex(outcome.liquorHex);
+      }
     }
 
     this.emberLight.intensity = (targetId === 'panfire' || targetId === 'roast') ? 2.4 : 0;
@@ -2481,8 +2737,9 @@ class TeaCraftExperience {
       } else if (stepId === 'wither') {
         this.handleWitherSwingDelta(dx);
       } else if (stepId === 'shake') {
-        if (dy < 0 && !this.shakeTossUsedInDrag) {
-          this.shakeSwipeAccumY += -dy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && !this.shakeTossUsedInDrag) {
+          this.shakeSwipeAccumY += dist;
           if (this.shakeSwipeAccumY >= 28) {
             this.shakeTossUsedInDrag = true;
             this.shakeSwipeAccumY = 0;
@@ -2608,7 +2865,7 @@ class TeaCraftExperience {
       if (this.witherProgress >= 100) {
         this.markStepComplete(1);
         this.sound.playSweetspotChime(false);
-        this.showToast('遮雨棚走水完成！茶菁微顯紅邊、蘭花清香已甦醒', 'success');
+        this.showToast('遮雨棚日光萎凋完成！茶菁柔軟失水，可進入浪菁筒走水', 'success');
       }
       this.updateUI();
     }
@@ -2617,7 +2874,7 @@ class TeaCraftExperience {
   triggerShakeToss(isAssist = false) {
     if (!isAssist && this.shakeRestTimer > 0) {
       this.sound.playOldLeafBrush();
-      this.showToast('浪菁後要靜置走水喔！等葉片落回竹篩再拋翻', 'warn');
+      this.showToast('浪菁要「動靜交替」喔！先靜置走水片刻，再輕轉下一輪', 'warn');
       return false;
     }
 
@@ -2629,8 +2886,8 @@ class TeaCraftExperience {
 
     if (this.stepObjects.shake && this.stepObjects.shake.trayGroup) {
       this.spawnBurstParticles(
-        this.stepObjects.shake.trayGroup.position.clone().add(new THREE.Vector3(0, 0.45, 0)),
-        0xf2b5c4
+        this.stepObjects.shake.trayGroup.position.clone().add(new THREE.Vector3(0, 0.55, 0)),
+        0xf6e6b4
       );
     }
 
@@ -2640,9 +2897,9 @@ class TeaCraftExperience {
       if (this.shakeProgress >= 100) {
         this.markStepComplete(2);
         this.sound.playSweetspotChime(false);
-        this.showToast('浪菁完成！茶菁已養出綠葉鑲紅邊與清雅花果香', 'success');
+        this.showToast('浪菁走水完成！茶菁柔軟、高山花香已喚醒', 'success');
       } else {
-        this.showToast(`拋翻成功（${this.shakeTossCount} / 4）！靜置片刻讓葉緣走水發酵`, 'normal');
+        this.showToast(`輕浪翻滾（${this.shakeTossCount} / 4）！靜置片刻讓葉片均勻走水`, 'normal');
       }
     }
     this.updateUI();
@@ -2720,7 +2977,7 @@ class TeaCraftExperience {
 
   finalizeRoastAndEnterFinale(allowDirectBrowse = false) {
     if (!allowDirectBrowse && this.roastProgress < 60) {
-      this.showToast('請長按烘乾至至少 60%（輕焙清香區）以上再出焙', 'warn');
+      this.showToast('請長按乾燥至至少 60%（毛茶封乾區）以上再出茶', 'warn');
       return;
     }
     this.roastOutcome = this.roastProgress >= 79 ? 'roasted' : 'light';
@@ -2869,7 +3126,7 @@ class TeaCraftExperience {
     if (this.continueRoastBtn) {
       this.continueRoastBtn.addEventListener('click', () => {
         this.sound.unlock();
-        this.showToast('請持續長按「長按文火焙茶」將火力烘至 79%~92% 熟香區', 'normal');
+        this.showToast('請持續長按「長按熱風乾燥」推進至 79%~92% 進階焙火區', 'normal');
       });
     }
 
@@ -2894,7 +3151,7 @@ class TeaCraftExperience {
       if (this.witherProgress >= 100) {
         this.markStepComplete(1);
         this.sound.playSweetspotChime(false);
-        this.showToast('遮雨棚走水完成！茶菁微顯紅邊、蘭花清香已甦醒', 'success');
+        this.showToast('遮雨棚日光萎凋完成！茶菁柔軟失水，可進入浪菁筒走水', 'success');
       }
       this.updateUI();
     } else if (id === 'shake') {
@@ -2919,15 +3176,19 @@ class TeaCraftExperience {
       this.sound.playSweetspotChime(this.roastProgress >= 79);
       this.showToast(
         this.roastProgress >= 79
-          ? '已烘至 85% 凍頂／重焙熟香區，可點選確認出焙或再重置體驗'
-          : '已乾燥至 70% 高山茶／金萱輕焙區（含水量 <4%），可立即出焙或再長按轉熟香',
+          ? '已進入 85% 進階焙火熟香區（模擬凍頂／重焙烏龍），可出茶或重置'
+          : '已完成 70% 甲種熱風乾燥毛茶（含水量 <4%），可立即出茶或續行焙火',
         'success'
       );
       this.updateUI();
     } else if (id === 'finale') {
       this.roastOutcome = this.roastOutcome === 'light' ? 'roasted' : 'light';
       if (this.stepObjects.finale) {
-        this.stepObjects.finale.liquorMat.color.setHex(FINALE_OUTCOMES[this.roastOutcome].liquorHex);
+        const hex = FINALE_OUTCOMES[this.roastOutcome].liquorHex;
+        this.stepObjects.finale.liquorMat.color.setHex(hex);
+        if (this.stepObjects.finale.pitcherLiquorMat) {
+          this.stepObjects.finale.pitcherLiquorMat.color.setHex(hex);
+        }
       }
       this.sound.playTeaPour();
       this.updateUI();
@@ -2986,11 +3247,13 @@ class TeaCraftExperience {
       this.shakeSwipeAccumY = 0;
       this.shakeTossUsedInDrag = false;
       this.shakeLastStatusBucket = -1;
-      this.stepObjects.shake.trayGroup.position.set(0, 0.90, 0.12);
-      this.stepObjects.shake.trayGroup.rotation.set(0, 0, 0);
+      if (this.stepObjects.shake.bambooDrumGroup) {
+        this.stepObjects.shake.bambooDrumGroup.rotation.x = 0;
+      }
       this.stepObjects.shake.shakeLeaves.forEach((l) => {
         l.userData.mat.color.setHex(0x6fc44a);
-        l.userData.edgeRimMat.opacity = 0.0;
+        l.userData.angle = l.userData.baseAngle;
+        l.userData.mode = 'ride';
         l.position.set(l.userData.baseX, l.userData.baseY, l.userData.baseZ);
       });
     } else if (id === 'panfire') {
@@ -3087,18 +3350,18 @@ class TeaCraftExperience {
       this.witherWrapEl.classList.add('is-visible');
       pct = this.witherProgress;
       const moisture = Math.round(78 - (pct / 100) * 16);
-      countDisplay = isDone ? '走水與輕發酵完成' : `擺盪走水 ${Math.round(pct)}%`;
+      countDisplay = isDone ? '日光消水完成' : `抖翻消水 ${Math.round(pct)}%`;
       meterDisplay = `${Math.round(pct)}%（含水率 ${moisture}%）`;
       if (this.witherStatusEl) {
         this.witherStatusEl.textContent = isDone
-          ? `遮雨黑網防護中 ｜ 含水率降至 ${moisture}% · 茶菁微顯紅邊與蘭花清香`
-          : `遮雨黑網防護中 ｜ 茶菁含水率：${moisture}%（左右拉動棚布擺盪讓葉片均勻消水）`;
+          ? `遮雨黑網防護中 ｜ 含水率降至 ${moisture}% · 茶菁轉軟失水完成`
+          : `遮雨黑網防護中 ｜ 茶菁含水率：${moisture}%（左右拉動貼地帆布抖翻消水）`;
       }
     } else if (step.id === 'shake') {
       if (this.shakeWrapEl) this.shakeWrapEl.classList.add('is-visible');
       pct = this.shakeProgress;
-      countDisplay = isDone ? '綠葉鑲紅邊完成' : `已拋翻 ${this.shakeTossCount} / 4`;
-      meterDisplay = `${Math.round(pct)}%（${this.shakeTossCount} / 4 次）`;
+      countDisplay = isDone ? '浪菁走水完成' : `已輕浪 ${this.shakeTossCount} / 4`;
+      meterDisplay = `${Math.round(pct)}%（${this.shakeTossCount} / 4 輪）`;
       this.updateShakeStatusUI();
     } else if (step.id === 'panfire') {
       this.panfireWrapEl.classList.add('is-visible');
@@ -3127,7 +3390,7 @@ class TeaCraftExperience {
         ? '< 4%（安全久存標準）'
         : `${Math.max(4, Math.round(58 - this.roastProgress * 0.9))}%`;
       if (this.roastMoistureEl) {
-        this.roastMoistureEl.textContent = `茶葉含水量：${moisture} ｜ 輕焙清香區 60–78% · 熟香慢焙區 79–92%`;
+        this.roastMoistureEl.textContent = `茶葉含水量：${moisture} ｜ 毛茶封乾 60–78% · 進階焙火 79–92%`;
       }
 
       if (this.roastProgress >= 60) {
@@ -3135,24 +3398,24 @@ class TeaCraftExperience {
         const isDeep = this.roastProgress >= 79;
         if (this.roastChoiceHintEl) {
           this.roastChoiceHintEl.textContent = isDeep
-            ? '目前火候：中重火慢焙「凍頂烏龍／精緻重焙烏龍」風味（琥珀橙金茶湯）'
-            : '目前火候：輕焙清香「杉林溪高山茶／清香金萱」風味（蜜綠金黃茶湯）';
+            ? '目前焙度：挑梗後進階慢焙「凍頂烏龍／精緻重焙烏龍」風味（琥珀橙金茶湯）'
+            : '目前狀態：甲種熱風毛茶封乾「杉林溪高山茶／清香金萱」風味（蜜綠金黃茶湯）';
         }
         if (this.confirmRoastBtn) {
           this.confirmRoastBtn.textContent = isDeep
-            ? '以凍頂／重焙熟香出焙品茗 →'
-            : '以輕焙清香出焙品茗 →';
+            ? '以凍頂／重焙熟香出茶品茗 →'
+            : '以高山清香封乾出茶品茗 →';
         }
         if (this.continueRoastBtn) {
           this.continueRoastBtn.hidden = isDeep;
         }
       }
 
-      countDisplay = `乾燥焙火 ${Math.round(this.roastProgress)}%`;
+      countDisplay = `乾燥焙度 ${Math.round(this.roastProgress)}%`;
       meterDisplay = `${Math.round(this.roastProgress)}%`;
     } else if (step.id === 'finale') {
       pct = 100;
-      countDisplay = '工夫茶席展示';
+      countDisplay = '台灣茶席展示';
       meterDisplay = '已完成體驗';
       this.finalePanelEl.classList.add('is-visible');
       const outcome = FINALE_OUTCOMES[this.roastOutcome];
@@ -3199,11 +3462,11 @@ class TeaCraftExperience {
   updateShakeStatusUI() {
     if (!this.shakeStatusEl) return;
     if (this.completedSteps[2]) {
-      this.shakeStatusEl.textContent = '浪菁完成 ｜ 葉緣已轉紅褐鑲邊、花果香甦醒（可續玩拋翻或前往殺菁）';
+      this.shakeStatusEl.textContent = '浪菁走水完成 ｜ 葉片柔軟、高山蘭花清香已甦醒（可續轉或前往殺菁）';
     } else if (this.shakeRestTimer > 0.05) {
-      this.shakeStatusEl.textContent = `靜置走水中（請稍候 ${this.shakeRestTimer.toFixed(1)} 秒）｜ 葉緣摩擦微氧化、香氣轉化中⋯`;
+      this.shakeStatusEl.textContent = `靜置走水中（請稍候 ${this.shakeRestTimer.toFixed(1)} 秒）｜ 動靜交替，讓香氣溫柔轉化⋯`;
     } else {
-      this.shakeStatusEl.textContent = '竹篩靜置完成 ｜ 向上快速滑動（或按 Space）再次拋翻茶菁';
+      this.shakeStatusEl.textContent = '靜置完成 ｜ 輕柔滑動畫面（或按 Space）轉動竹編浪菁筒';
     }
   }
 
@@ -3298,9 +3561,9 @@ class TeaCraftExperience {
       });
     }
 
-    // Step 2: Rain-Canopy Swinging Tarp + Dynamic Wave Mesh + Tumbling Leaves
+    // Step 2: Rain-Canopy Grounded Courtyard Tarp (Solar Water Loss Only — NO red edge!)
     if (stepId === 'wither' && this.stepObjects.wither) {
-      const { tarpMesh, tarpBasePos, tarpW, leftBarGroup, rightBarGroup, ropes, canopyLeaves, aromaParticles } = this.stepObjects.wither;
+      const { tarpMesh, tarpBasePos, tarpW, leftBarGroup, rightBarGroup, canopyLeaves, aromaParticles } = this.stepObjects.wither;
 
       this.witherSwingTarget = THREE.MathUtils.lerp(this.witherSwingTarget, 0, dt * 2.2);
       this.witherSwingCurrent = THREE.MathUtils.lerp(this.witherSwingCurrent, this.witherSwingTarget, dt * 8.5);
@@ -3308,81 +3571,60 @@ class TeaCraftExperience {
       this.witherWavePhase += dt * (4.0 + this.witherWaveEnergy * 7.5);
 
       const swingX = this.witherSwingCurrent;
-      const swingLift = Math.abs(swingX) * 0.24;
-      const waveAmp = 0.025 + this.witherWaveEnergy * 0.16;
+      const swingLift = Math.abs(swingX) * 0.22 + this.witherWaveEnergy * 0.14;
+      const waveAmp = 0.015 + this.witherWaveEnergy * 0.16;
 
       tarpMesh.position.x = swingX;
-      tarpMesh.position.y = 0.86 + swingLift;
+      tarpMesh.position.y = 0.24 + swingLift;
 
-      // Update tarp vertices for realistic sag + wave ripple
       const posAttr = tarpMesh.geometry.attributes.position;
       for (let i = 0; i < posAttr.count; i++) {
         const bx = tarpBasePos[i * 3];
         const u = bx / (tarpW * 0.5);
-        const sag = -0.18 * (1 - u * u);
+        const pillow = 0.04 * (1 - u * u);
         const ripple = Math.sin(u * 3.1 - this.witherWavePhase) * waveAmp * (1 - Math.abs(u) * 0.45);
-        posAttr.setY(i, sag + ripple);
+        posAttr.setY(i, pillow + ripple);
       }
       posAttr.needsUpdate = true;
       tarpMesh.geometry.computeVertexNormals();
 
-      // Update left/right pull bars & keep suspension ropes attached to posts
-      leftBarGroup.position.set(swingX - tarpW * 0.5, 0.86 + swingLift, 0);
-      rightBarGroup.position.set(swingX + tarpW * 0.5, 0.86 + swingLift, 0);
-      leftBarGroup.rotation.z = -swingX * 0.25;
-      rightBarGroup.rotation.z = -swingX * 0.25;
+      leftBarGroup.position.set(swingX - tarpW * 0.5, 0.28 + swingLift, 0);
+      rightBarGroup.position.set(swingX + tarpW * 0.5, 0.28 + swingLift, 0);
+      leftBarGroup.rotation.z = -swingX * 0.20;
+      rightBarGroup.rotation.z = -swingX * 0.20;
 
-      const tmpEnd = new THREE.Vector3();
-      const tmpMid = new THREE.Vector3();
-      ropes.forEach((rp) => {
-        tmpEnd.set(rp.bar.position.x, rp.bar.position.y, rp.endZ);
-        const len = rp.post.distanceTo(tmpEnd);
-        tmpMid.addVectors(rp.post, tmpEnd).multiplyScalar(0.5);
-        rp.mesh.position.copy(tmpMid);
-        rp.mesh.scale.set(1, len, 1);
-        rp.mesh.quaternion.setFromUnitVectors(
-          new THREE.Vector3(0, 1, 0),
-          tmpEnd.clone().sub(rp.post).normalize()
-        );
-      });
-
-      // Animate 64 tea shoots tossing & shifting color toward soft red-edged withering
+      // Leaves lose water & soften from bright green to wilted jade (no red margin yet)
       const progressRatio = this.witherProgress / 100;
       const freshGreen = new THREE.Color(0x7fd452);
-      const oliveJade = new THREE.Color(0x528f45);
-      const redMargin = new THREE.Color(0x9a6443);
+      const wiltedJade = new THREE.Color(0x4b8740);
 
       canopyLeaves.forEach((leaf) => {
         const lx = leaf.userData.baseX + swingX;
         const clothY = this.sampleTarpSurfaceY(lx, swingX, waveAmp, this.witherWavePhase) + swingLift;
-        const hop = Math.max(0, Math.sin(this.witherWavePhase * 1.15 + leaf.userData.phase)) * this.witherWaveEnergy * 0.34;
+        const hop = Math.max(0, Math.sin(this.witherWavePhase * 1.15 + leaf.userData.phase)) * this.witherWaveEnergy * 0.28;
         leaf.position.set(lx, clothY + 0.03 + hop, leaf.userData.baseZ);
-        leaf.rotation.x = 0.08 + hop * 2.8;
-        leaf.rotation.y = leaf.userData.baseYaw + Math.sin(this.witherWavePhase + leaf.userData.phase) * this.witherWaveEnergy * 0.7;
-
-        const targetCol = leaf.userData.isRedEdge ? redMargin : oliveJade;
-        leaf.userData.mat.color.copy(freshGreen).lerp(targetCol, progressRatio * 0.88);
+        leaf.rotation.x = 0.08 + hop * 2.4;
+        leaf.rotation.y = leaf.userData.baseYaw + Math.sin(this.witherWavePhase + leaf.userData.phase) * this.witherWaveEnergy * 0.6;
+        leaf.userData.mat.color.copy(freshGreen).lerp(wiltedJade, progressRatio * 0.9);
       });
 
-      // Floral aroma particles brighten as withering progresses
-      const aromaOpacity = 0.14 + progressRatio * 0.65;
+      const mistOpacity = 0.12 + this.witherWaveEnergy * 0.34;
       aromaParticles.forEach((ap) => {
         ap.position.y += ap.userData.speed * dt;
-        ap.position.x += Math.sin(elapsed * 2 + ap.userData.phase) * 0.25 * dt;
-        if (ap.position.y > 2.65) ap.position.y = 0.95;
-        ap.userData.mat.opacity = aromaOpacity;
+        ap.position.x += Math.sin(elapsed * 1.6 + ap.userData.phase) * 0.22 * dt;
+        if (ap.position.y > 2.2) ap.position.y = 0.35;
+        ap.userData.mat.opacity = mistOpacity;
       });
 
-      // Real-time continuous tarp wind & tumbling leaf rustle sound
       this.sound.updateContinuous('wither', {
         waveEnergy: this.witherWaveEnergy,
         cascadeBeat: 0.4 + 0.6 * Math.abs(Math.sin(this.witherWavePhase))
       });
     }
 
-    // Step 3: Bamboo Winnowing Tray Toss & Rest (綠葉鑲紅邊)
+    // Step 3: Taiwanese Bamboo Tumbling Cage (竹編浪菁筒) — Gentle Slow Roll + Rest!
     if (stepId === 'shake' && this.stepObjects.shake) {
-      const { trayGroup, shakeLeaves, aromaParticles } = this.stepObjects.shake;
+      const { bambooDrumGroup, shakeLeaves, aromaParticles } = this.stepObjects.shake;
 
       if (this.shakeRestTimer > 0) {
         this.shakeRestTimer = Math.max(0, this.shakeRestTimer - dt);
@@ -3393,65 +3635,73 @@ class TeaCraftExperience {
         }
       }
 
+      let drumSpin = 0;
       if (this.shakeTossAnim > 0) {
-        this.shakeTossAnim = Math.max(0, this.shakeTossAnim - dt * 1.45);
-        const u = 1 - this.shakeTossAnim; // 0 -> 1
-        // Tray lifts & tilts upward quickly, then settles cleanly
-        const trayLift = u < 0.35 ? Math.sin((u / 0.35) * Math.PI) * 0.34 : 0;
-        const trayTilt = u < 0.4 ? Math.sin((u / 0.4) * Math.PI) * -0.22 : 0;
-        trayGroup.position.y = 0.90 + trayLift;
-        trayGroup.rotation.x = trayTilt;
+        this.shakeTossAnim = Math.max(0, this.shakeTossAnim - dt * 1.15);
+        const u = 1 - this.shakeTossAnim;
+        drumSpin = Math.sin(u * Math.PI) * 3.6;
+        bambooDrumGroup.rotation.x += drumSpin * dt;
 
-        if (!this.shakeSettlePlayed && u > 0.68) {
+        if (!this.shakeSettlePlayed && u > 0.65) {
           this.shakeSettlePlayed = true;
           this.sound.playLeafSettle();
         }
-      } else {
-        trayGroup.position.y = THREE.MathUtils.lerp(trayGroup.position.y, 0.90, dt * 8);
-        trayGroup.rotation.x = THREE.MathUtils.lerp(trayGroup.rotation.x, 0, dt * 8);
       }
 
       const progressRatio = this.shakeProgress / 100;
       const freshGreen = new THREE.Color(0x6fc44a);
-      const oliveGreen = new THREE.Color(0x4d8a3f);
-      const russetEdge = new THREE.Color(0x9c4c2f);
-      const tossU = this.shakeTossAnim > 0 ? 1 - this.shakeTossAnim : 0;
+      const oliveEmerald = new THREE.Color(0x467e3d);
+      const subtleWarm = new THREE.Color(0x82653b);
 
       shakeLeaves.forEach((leaf) => {
         const d = leaf.userData;
-        const localT = this.shakeTossAnim > 0
-          ? THREE.MathUtils.clamp((tossU - d.stagger * 0.4) / 0.78, 0, 1)
-          : 0;
-        const arc = localT > 0 && localT < 1 ? Math.sin(localT * Math.PI) : 0;
-
-        leaf.position.set(
-          d.baseX + d.driftX * arc,
-          d.baseY + arc * d.peakHeight,
-          d.baseZ + d.driftZ * arc
-        );
-        if (arc > 0.01) {
-          leaf.rotation.x = 0.14 + localT * Math.PI * 2 * (d.spinX > 0 ? 1 : -1);
-          leaf.rotation.z = localT * Math.PI * (d.spinZ > 0 ? 0.5 : -0.5);
+        if (drumSpin > 0.08) {
+          if (d.mode === 'ride') {
+            d.angle += drumSpin * dt;
+            leaf.position.set(d.xSlot, Math.sin(d.angle) * d.radius, Math.cos(d.angle) * d.radius);
+            leaf.rotation.x = d.angle + Math.PI * 0.5;
+            if (Math.sin(d.angle) > 0.68) {
+              d.mode = 'fall';
+              d.fallY = leaf.position.y;
+              d.fallZ = leaf.position.z;
+              d.fallVy = 0.05;
+              d.fallVz = -Math.sign(d.fallZ || 1) * (0.28 + Math.random() * 0.25);
+            }
+          } else {
+            d.fallVy -= 2.4 * dt;
+            d.fallY += d.fallVy * dt;
+            d.fallZ += d.fallVz * dt;
+            leaf.position.set(d.xSlot, d.fallY, d.fallZ);
+            leaf.rotation.x += dt * 3.6;
+            if (d.fallY <= -0.56) {
+              d.mode = 'ride';
+              d.angle = Math.atan2(d.fallY, d.fallZ);
+            }
+          }
         } else {
-          leaf.rotation.x = THREE.MathUtils.lerp(leaf.rotation.x, 0.14, dt * 10);
-          leaf.rotation.z = THREE.MathUtils.lerp(leaf.rotation.z, 0.08, dt * 10);
+          d.mode = 'ride';
+          d.angle = THREE.MathUtils.lerp(d.angle, d.baseAngle, dt * 3.5);
+          leaf.position.set(
+            d.xSlot,
+            THREE.MathUtils.lerp(leaf.position.y, Math.sin(d.baseAngle) * d.radius, dt * 4),
+            THREE.MathUtils.lerp(leaf.position.z, Math.cos(d.baseAngle) * d.radius, dt * 4)
+          );
         }
 
-        d.mat.color.copy(freshGreen).lerp(d.isOuterRedEdge ? oliveGreen : freshGreen, progressRatio * 0.85);
-        d.edgeRimMat.color.copy(russetEdge);
-        d.edgeRimMat.opacity = d.isOuterRedEdge ? progressRatio * 0.92 : progressRatio * 0.52;
+        const targetCol = d.isSubtleWarm ? subtleWarm : oliveEmerald;
+        d.mat.color.copy(freshGreen).lerp(targetCol, progressRatio * 0.85);
       });
 
-      const restGlow = this.shakeRestTimer > 0 && this.shakeTossAnim < 0.45 ? 0.75 : 0.25;
+      const restGlow = this.shakeRestTimer > 0 && this.shakeTossAnim < 0.45 ? 0.72 : 0.22;
       const aromaOpacity = progressRatio * restGlow;
       aromaParticles.forEach((ap) => {
         ap.position.y += ap.userData.speed * dt;
-        ap.position.x = ap.userData.baseX + Math.sin(elapsed * 2.2 + ap.userData.phase) * 0.18;
-        if (ap.position.y > 2.55) ap.position.y = 1.05;
+        ap.position.x = ap.userData.baseX + Math.sin(elapsed * 2.0 + ap.userData.phase) * 0.16;
+        if (ap.position.y > 2.8) ap.position.y = 1.4;
         ap.userData.mat.opacity = aromaOpacity;
       });
 
-      this.sound.updateContinuous('shake', { airEnergy: this.shakeTossAnim > 0.2 ? this.shakeTossAnim * 0.8 : 0 });
+      this.sound.updateContinuous('shake', { airEnergy: Math.min(1, drumSpin / 3.2) });
     }
 
     // Step 4: Horizontal Rotary Fixation Drum with Waterfall Tumbling Leaves Inside!
@@ -3557,7 +3807,7 @@ class TeaCraftExperience {
       this.sound.updateContinuous('roll', { kneadEnergy: this.rollSpinEnergy });
     }
 
-    // Step 5: Fine-Weave Bamboo Roaster Hold Heat & Moisture Evaporation
+    // Step 6: Type-A Stainless Conveyor Hot-Air Dryer (甲種熱風乾燥機)
     if (stepId === 'roast' && this.stepObjects.roast) {
       if (this.overheatCooldown > 0) {
         this.overheatCooldown = Math.max(0, this.overheatCooldown - dt);
@@ -3567,18 +3817,12 @@ class TeaCraftExperience {
         const prev = this.roastProgress;
         this.roastProgress = Math.min(100, this.roastProgress + dt * 21);
 
-        this.charcoalCrackleTimer -= dt;
-        if (this.charcoalCrackleTimer <= 0) {
-          this.sound.playEmberCrackle();
-          this.charcoalCrackleTimer = 0.16 + Math.random() * 0.28;
-        }
-
         if (prev < 60 && this.roastProgress >= 60) {
           this.sound.playSweetspotChime(false);
-          this.showToast('進入輕焙清香區（60%～78%）！放手即可出焙或續烘至熟香', 'success');
+          this.showToast('已達毛茶封乾標準（60%～78%，含水量 <4%）！可出茶或續行進階焙火', 'success');
         } else if (prev < 79 && this.roastProgress >= 79) {
           this.sound.playSweetspotChime(true);
-          this.showToast('進入中度熟香區（79%～92%）！堅果蜜香正在釋放', 'success');
+          this.showToast('進入進階焙火熟香區（79%～92%）！堅果熟果香正在釋放', 'success');
         }
 
         if (this.roastProgress >= 95) {
@@ -3587,24 +3831,42 @@ class TeaCraftExperience {
           this.roastProgress = 72;
           if (this.holdBtnEl) this.holdBtnEl.classList.remove('is-holding');
           this.sound.playScorchWarn();
-          this.showToast('哎呀！焙太久有點微焦，已退回 72% 請溫柔控火', 'warn');
+          this.showToast('溫度過高可能微焦！已退回 72% 請溫柔控溫', 'warn');
         }
         this.updateUI();
       }
 
       this.sound.updateContinuous('roast', { isHoldingHeat: this.isHoldingHeat });
 
-      const { basketMesh, emberDiscMat, roastPellets, vaporParticles } = this.stepObjects.roast;
+      const { basketMesh, emberDiscMat, beltSlats, roastPellets, vaporParticles } = this.stepObjects.roast;
       const p = this.roastProgress / 100;
-      this.emberLight.intensity = (this.isHoldingHeat ? 3.4 : 1.4) + p * 1.5;
-      emberDiscMat.color.setHex(this.isHoldingHeat ? 0xff9742 : 0xd6581e);
+      this.emberLight.intensity = (this.isHoldingHeat ? 2.0 : 0.7) + p * 0.8;
+      if (this.overheatCooldown > 0) {
+        emberDiscMat.color.setHex(0xff4422);
+      } else if (this.isHoldingHeat) {
+        emberDiscMat.color.setHex(0xff9a3c);
+      } else {
+        emberDiscMat.color.setHex(p >= 0.6 ? 0x67d170 : 0x7c8c84);
+      }
 
-      basketMesh.position.x = this.overheatCooldown > 0 ? Math.sin(elapsed * 45) * 0.06 : 0;
+      basketMesh.position.x = this.overheatCooldown > 0 ? Math.sin(elapsed * 45) * 0.05 : 0;
+
+      const beltSpeed = this.isHoldingHeat ? 0.55 : 0.04;
+      if (beltSlats) {
+        beltSlats.forEach((slat) => {
+          slat.userData.zLocal -= beltSpeed * dt;
+          if (slat.userData.zLocal < -0.74) slat.userData.zLocal += 1.48;
+          slat.position.z = slat.userData.zLocal;
+        });
+      }
 
       const wetGreen = new THREE.Color(0x4b7740);
       const lightGloss = new THREE.Color(0x1f3d28);
       const roastedAmber = new THREE.Color(0x4a311e);
       roastPellets.forEach((pel) => {
+        pel.userData.zLocal -= beltSpeed * dt;
+        if (pel.userData.zLocal < -0.72) pel.userData.zLocal += 1.46;
+        pel.position.z = pel.userData.zLocal;
         if (p < 0.78) {
           pel.userData.mat.color.copy(wetGreen).lerp(lightGloss, p / 0.78);
         } else {
@@ -3612,10 +3874,10 @@ class TeaCraftExperience {
         }
       });
 
-      const vaporDensity = this.overheatCooldown > 0 ? 0.85 : Math.max(0.06, 0.72 * (1 - p * 0.95));
+      const vaporDensity = this.overheatCooldown > 0 ? 0.82 : Math.max(0.05, 0.64 * (1 - p * 0.94));
       vaporParticles.forEach((vp) => {
-        vp.position.y += vp.userData.speed * (this.isHoldingHeat ? 1.6 : 0.8) * dt;
-        if (vp.position.y > 4.0) vp.position.y = 2.05;
+        vp.position.y += vp.userData.speed * (this.isHoldingHeat ? 1.5 : 0.7) * dt;
+        if (vp.position.y > vp.userData.maxY) vp.position.y = vp.userData.baseY;
         vp.userData.mat.color.setHex(this.overheatCooldown > 0 ? 0x616668 : 0xfbf6ed);
         vp.userData.mat.opacity = vaporDensity;
       });

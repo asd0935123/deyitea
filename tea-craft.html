@@ -164,7 +164,7 @@
       <div class="tea3d-wrap">
         <div class="tea3d-intro">
           <h1 class="tea3d-title">六道製茶手藝：3D 插畫互動體驗</h1>
-          <p class="tea3d-subtitle">從海拔 1,600 公尺杉林溪茶樹壟出發，自由點選任一工序體驗手工採摘一心二葉、遮雨棚萎凋、竹篩拋翻浪菁、滾筒旋轉殺菁、平揉機包布團揉到焙籠文火慢烘。</p>
+          <p class="tea3d-subtitle">從海拔 1,600 公尺杉林溪高山茶行出發，自由點選任一工序體驗手工採摘一心二葉、遮雨棚日光萎凋、竹編浪菁筒浪菁、斜傾滾筒殺菁、四柱平揉機包布團揉到甲種熱風乾燥機。</p>
         </div>
 
         <!-- 步驟導覽列（全部開放自由點擊切換） -->
@@ -205,10 +205,10 @@
           <div class="tea3d-hud-top">
             <div class="tea3d-prompt-bubble">
               <div class="tea3d-prompt-head">
-                <span class="tea3d-prompt-badge" id="tea3d-prompt-badge">工序 壹 · 手工採菁</span>
+                <span class="tea3d-prompt-badge" id="tea3d-prompt-badge">工序 壹 · 茶園手工採菁</span>
                 <span class="tea3d-prompt-count" id="tea3d-prompt-count">已採收 0 / 5</span>
               </div>
-              <p class="tea3d-prompt-text" id="tea3d-prompt-text">點擊茶樹壟頂端鮮綠亮眼的「一心二葉」嫩芽（共 5 株）採進竹簍，老葉留在枝頭繼續養護喔！</p>
+              <p class="tea3d-prompt-text" id="tea3d-prompt-text">點擊杉林溪高山茶行頂端鮮綠亮眼的「一心二葉」嫩芽（共 5 株）採進竹簍，老葉留在枝頭繼續養護喔！</p>
             </div>
             <div class="tea3d-hud-actions">
               <button type="button" class="tea3d-sound-btn" id="tea3d-sound-btn" aria-pressed="true" aria-label="切換製茶音效">
@@ -224,7 +224,7 @@
             </div>
           </div>
 
-          <div class="tea3d-canvas-shell" tabindex="0" aria-label="互動式 3D 製茶場景畫布，浪菁步驟可按空白鍵拋翻">
+          <div class="tea3d-canvas-shell" tabindex="0" aria-label="互動式 3D 製茶場景畫布，浪菁步驟可滑動或按空白鍵輕轉竹編浪菁筒">
             <canvas id="tea3d-canvas" aria-label="互動式 3D 製茶場景畫布"></canvas>
 
             <!-- 即時回饋提示 -->
@@ -258,12 +258,12 @@
             <h3 id="tea3d-fallback-title">您的瀏覽器目前未啟用 3D WebGL 圖形加速</h3>
             <p id="tea3d-fallback-desc">以下為德億茶莊六道完整製茶工藝流程：</p>
             <ol>
-              <li>採菁：在杉林溪茶樹壟手工採摘一心二葉鮮嫩茶梢，保留葉脈完整。</li>
-              <li>萎凋：在遮雨黑網棚場拉動萎凋棚布左右擺盪，讓茶菁均勻走水並喚起香氣。</li>
-              <li>浪菁：在大圓竹篩（笳藶）上拋翻摩擦葉緣再靜置走水，逐步養出綠葉鑲紅邊。</li>
-              <li>殺菁：放入橫置高溫滾筒式殺菁機旋轉翻落止酵，去除生青味並鎖住鮮甜果膠。</li>
-              <li>揉捻：將茶葉包裹棉布放入平揉機壓揉成緊結半球顆粒，再移至竹箕散熱解塊。</li>
-              <li>乾燥：覆於竹篾焙籠上文火慢烘至含水量 4% 以下，造就輕焙清香或熟香焙火風味。</li>
+              <li>採菁：在杉林溪高山茶行手工採摘一心二葉鮮嫩茶梢，保留葉脈完整並裝入腰掛式採茶竹簍。</li>
+              <li>萎凋：在遮雨黑網棚場拉動貼地白底藍邊帆布左右抖翻，讓茶菁溫和消水、葉質轉軟。</li>
+              <li>浪菁：透過旋轉竹編浪菁筒輕轉翻滾再靜置走水，動靜交替促進輕發酵並喚醒清雅高山花香。</li>
+              <li>殺菁：送入斜傾式不鏽鋼滾筒殺菁機高溫止酵（附溫控電箱），出鍋直接落入前方大笳藶。</li>
+              <li>揉捻：將茶葉包裹白棉布放入四柱綠色鐵架平揉機壓揉成緊結半球顆粒，再移至竹箕解塊散熱。</li>
+              <li>乾燥：經甲種不鏽鋼履帶式熱風乾燥機收乾至含水量 4% 以下封香，凍頂／重焙烏龍則於挑梗後再行焙火。</li>
             </ol>
             <button type="button" class="tea3d-fallback-retry" id="tea3d-fallback-retry" hidden>重新嘗試載入 3D 場景</button>
           </div>
@@ -282,12 +282,12 @@
 
             <!-- Step 2：遮雨棚拉網擺盪即時水率提示 -->
             <div class="tea3d-wither-wrap" id="tea3d-wither-wrap">
-              <span class="tea3d-subhint tabular-nums" id="tea3d-wither-status">遮雨黑網防護中 ｜ 茶菁含水率：78%（左右拉動棚布擺盪讓葉片均勻消水）</span>
+              <span class="tea3d-subhint tabular-nums" id="tea3d-wither-status">遮雨黑網防護中 ｜ 茶菁含水率：78%（左右拉動貼地帆布抖翻消水）</span>
             </div>
 
-            <!-- Step 3：竹篩浪菁拋翻與靜置節奏提示 -->
+            <!-- Step 3：竹編浪菁筒輕轉與靜置節奏提示 -->
             <div class="tea3d-shake-wrap" id="tea3d-shake-wrap">
-              <span class="tea3d-subhint tabular-nums" id="tea3d-shake-status">竹篩靜置中 ｜ 向上快速滑動拋翻茶菁（每拋一次請靜置走水片刻）</span>
+              <span class="tea3d-subhint tabular-nums" id="tea3d-shake-status">靜置完成 ｜ 輕柔滑動畫面（或按 Space）轉動竹編浪菁筒</span>
             </div>
 
             <!-- Step 4：滾筒殺菁鍋溫即時提示 -->
@@ -295,18 +295,18 @@
               <span class="tea3d-subhint tabular-nums" id="tea3d-panfire-temp">滾筒轉速與鍋溫指標：32%（黃金殺菁區 55%～85% · 約 280°C）</span>
             </div>
 
-            <!-- Step 6：長按加熱與含水量指示 -->
+            <!-- Step 6：長按熱風乾燥與含水量指示 -->
             <div class="tea3d-hold-wrap" id="tea3d-hold-wrap">
-              <button type="button" class="tea3d-hold-btn" id="tea3d-hold-btn">長按文火焙茶</button>
-              <span class="tea3d-subhint tabular-nums" id="tea3d-roast-moisture">茶葉含水量：58% ｜ 輕焙清香區 60–78% · 熟香慢焙區 79–92%</span>
+              <button type="button" class="tea3d-hold-btn" id="tea3d-hold-btn">長按熱風乾燥</button>
+              <span class="tea3d-subhint tabular-nums" id="tea3d-roast-moisture">茶葉含水量：58% ｜ 毛茶封乾 60–78% · 進階焙火 79–92%</span>
             </div>
 
-            <!-- Step 6：達標後雙焙度出焙確認列 -->
+            <!-- Step 6：達標後雙風味確認列 -->
             <div class="tea3d-roast-choice" id="tea3d-roast-choice">
               <span class="tea3d-subhint" id="tea3d-roast-choice-hint">已達安全乾燥標準！</span>
               <div class="tea3d-choice-btns">
-                <button type="button" class="tea3d-btn-confirm-roast" id="tea3d-confirm-roast-btn">以輕焙清香出焙品茗 →</button>
-                <button type="button" class="tea3d-btn-secondary" id="tea3d-continue-roast-btn">繼續慢焙至凍頂／重焙熟香（79%+）</button>
+                <button type="button" class="tea3d-btn-confirm-roast" id="tea3d-confirm-roast-btn">以高山清香封乾出茶品茗 →</button>
+                <button type="button" class="tea3d-btn-secondary" id="tea3d-continue-roast-btn">續行進階焙火至凍頂／重焙（79%+）</button>
               </div>
             </div>
           </div>
@@ -316,8 +316,8 @@
         <aside class="tea3d-knowledge-card" aria-label="製茶工藝知識小卡">
           <div>
             <h2 class="tea3d-k-title" id="tea3d-k-title">01 · 採菁 — 離枝留嫩，只取一心二葉</h2>
-            <p class="tea3d-k-body" id="tea3d-k-body">海拔 1,600 公尺杉林溪茶區，堅持清晨露水退去後手工採摘「一心二葉」嫩芽，維持葉片完整無損，保留最純淨的山頭氣。</p>
-            <p class="tea3d-k-effect"><strong>喝得到的差別：</strong><span id="tea3d-k-effect">葉片完整未壓傷，茶湯就能保持清澈透亮、喝起來不雜不澀。</span></p>
+            <p class="tea3d-k-body" id="tea3d-k-body">海拔 1,600 公尺杉林溪茶區清晨露水退去後，沿著修剪整齊的高山茶坡茶行，手工採下頂端「一心二葉」至「一心三葉」鮮嫩茶梢，裝入腰掛式採茶竹簍，保留完整葉脈與果膠質。</p>
+            <p class="tea3d-k-effect"><strong>喝得到的差別：</strong><span id="tea3d-k-effect">只取鮮嫩芽葉不混老梗老葉，茶湯才能維持清澈透亮、喝起來甘醇不苦澀。</span></p>
           </div>
           <div class="tea3d-k-actions">
             <div class="tea3d-step-jump-group">
