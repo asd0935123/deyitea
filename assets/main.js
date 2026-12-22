@@ -919,7 +919,6 @@ document.addEventListener('DOMContentLoaded', () => {
     '小葉紅茶 (四兩 150g)',
     '清香金萱 (四兩 150g)',
     '季節限定茶品（詢問當季現貨）',
-    '客製化商務/年節茶葉禮盒',
     '預約前往實體門市試茶'
   ]);
   const DUPLICATE_COOLDOWN_MS = 30000;
