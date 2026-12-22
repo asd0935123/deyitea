@@ -926,6 +926,8 @@ class TeaCraftExperience {
     this.panfireTemp = 32; // sweet spot 55..85
     this.panfireProgress = 0;
     this.drumSpinSpeed = 0.55; // rad/s baseline rotation
+    this.panfireDischarging = false;
+    this.panfireDischargeProgress = 0;
 
     this.rollProgress = 0; // 0..100
     this.rollCrankAngle = 0;
@@ -2103,7 +2105,7 @@ class TeaCraftExperience {
     ledStrip.position.set(1.56, 1.62, 0.055);
     root.add(ledStrip);
 
-    // Large round woven bamboo catching tray (大笳藶) on floor in front of tilted drum mouth
+    // Large round woven bamboo catching tray (大笳藶) on floor in front of tilted drum mouth (EMPTY at start!)
     const catchTray = new THREE.Group();
     catchTray.position.set(-0.55, 0.08, 2.20);
     const catchBase = new THREE.Mesh(
@@ -2119,9 +2121,46 @@ class TeaCraftExperience {
     );
     catchRim.position.y = 0.05;
     catchTray.add(catchRim);
-    const catchLeaves = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.80, 0.08, 22), this.toonMat(0x417d42));
-    catchLeaves.position.y = 0.05;
-    catchTray.add(catchLeaves);
+
+    // Heaped 3D mound of fixed jade-green tea leaves (hidden initially, grows as drum pours out!)
+    const catchPileGroup = new THREE.Group();
+    catchPileGroup.visible = false;
+    catchPileGroup.scale.set(0.01, 0.01, 0.01);
+    const moundGeo = new THREE.SphereGeometry(0.76, 18, 12);
+    moundGeo.scale(1, 0.24, 1);
+    const moundMesh = new THREE.Mesh(moundGeo, this.toonMat(0x367d40));
+    moundMesh.position.y = 0.06;
+    moundMesh.receiveShadow = true;
+    catchPileGroup.add(moundMesh);
+
+    const pileShades = [0x367d40, 0x428c4b, 0x2f6e38];
+    for (let i = 0; i < 24; i++) {
+      const pLeaf = new THREE.Mesh(
+        this.smallTeaLeafGeo,
+        this.toonMat(pileShades[i % pileShades.length], { map: this.leafVeinTex, side: THREE.DoubleSide })
+      );
+      const a = i * 2.39996;
+      const r = Math.sqrt((i + 0.5) / 24) * 0.66;
+      const py = 0.14 + Math.max(0, 1 - (r / 0.72) ** 2) * 0.11;
+      pLeaf.position.set(Math.cos(a) * r, py, Math.sin(a) * r);
+      pLeaf.rotation.set(0.3 + (i % 3) * 0.18, a, ((i % 2) ? 0.25 : -0.25));
+      pLeaf.scale.setScalar(1.05 + (i % 3) * 0.12);
+      catchPileGroup.add(pLeaf);
+    }
+    catchTray.add(catchPileGroup);
+
+    // Soft hot-leaf steam puffs rising from the freshly discharged 大笳藶
+    const catchSteam = [];
+    const catchSteamGeo = new THREE.SphereGeometry(0.11, 8, 6);
+    for (let i = 0; i < 8; i++) {
+      const csMat = new THREE.MeshBasicMaterial({ color: 0xfbf6ed, transparent: true, opacity: 0.42 });
+      const csMesh = new THREE.Mesh(catchSteamGeo, csMat);
+      csMesh.visible = false;
+      csMesh.position.set((Math.random() - 0.5) * 0.85, 0.28 + Math.random() * 0.65, (Math.random() - 0.5) * 0.85);
+      csMesh.userData = { speed: 0.45 + Math.random() * 0.35, phase: i * 0.8, baseY: 0.25, mat: csMat };
+      catchSteam.push(csMesh);
+      catchTray.add(csMesh);
+    }
     root.add(catchTray);
 
     // Upward-tilted (~26 deg) Taiwanese stainless pan-firer pivot!
@@ -2266,9 +2305,50 @@ class TeaCraftExperience {
       machinePivot.add(sp);
     }
 
+    const mouthAnchor = new THREE.Object3D();
+    mouthAnchor.position.set(0, -0.52, drumLength * 0.5);
+    machinePivot.add(mouthAnchor);
+
+    // 36 staggered pouring leaves cascading from tilted drum mouth into floor 大笳藶 on completion
+    const dischargeLeaves = [];
+    const pourLeafMat = this.toonMat(0x3b8444, { map: this.leafVeinTex, side: THREE.DoubleSide });
+    for (let i = 0; i < 36; i++) {
+      const dl = new THREE.Mesh(this.smallTeaLeafGeo, pourLeafMat);
+      dl.visible = false;
+      dl.scale.setScalar(1.08 + (i % 3) * 0.14);
+      const a = i * 2.39996;
+      const r = Math.sqrt(((i + 0.5) / 36)) * 0.64;
+      dl.userData = {
+        delay: (i / 36) * 0.70,
+        duration: 0.38 + (i % 4) * 0.033,
+        sx: ((i % 7) - 3) * 0.11,
+        sy: ((i % 3) - 1) * 0.08,
+        sz: (i % 5) * 0.035,
+        tx: Math.cos(a) * r,
+        tz: Math.sin(a) * r,
+        spinX: 5.5 + (i % 4) * 1.4,
+        spinY: 4.2 + (i % 3) * 1.5
+      };
+      addToonOutline(dl, 1.05);
+      dischargeLeaves.push(dl);
+      root.add(dl);
+    }
+
     root.add(machinePivot);
     this.scene.add(root);
-    this.stepObjects.panfire = { root, machinePivot, drumGroup, drumLeaves, steamParticles, flameMats };
+    this.stepObjects.panfire = {
+      root,
+      machinePivot,
+      drumGroup,
+      drumLeaves,
+      steamParticles,
+      flameMats,
+      mouthAnchor,
+      catchTray,
+      catchPileGroup,
+      dischargeLeaves,
+      catchSteam
+    };
   }
 
   /* -----------------------------------------------------------------------
@@ -2571,7 +2651,97 @@ class TeaCraftExperience {
     }
 
     dryerBody.add(conveyorGroup);
+
+    // Left-side stainless discharge chute (出茶滑槽) guiding dried pellets into floor 大笳藶
+    const outfeedMouth = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.34, 0.62), this.toonMat(0x202b30));
+    outfeedMouth.position.set(-1.41, 0.90, -0.42);
+    dryerBody.add(outfeedMouth);
+
+    const chuteGroup = new THREE.Group();
+    chuteGroup.position.set(-1.82, 0.66, -0.40);
+    chuteGroup.rotation.z = 0.38;
+    const chuteBottom = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.05, 0.54), steelMat);
+    chuteBottom.castShadow = true;
+    chuteBottom.receiveShadow = true;
+    addToonOutline(chuteBottom, 1.03);
+    chuteGroup.add(chuteBottom);
+
+    [-0.26, 0.26].forEach((cz) => {
+      const sideRail = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.14, 0.05), steelMat);
+      sideRail.position.set(0, 0.07, cz);
+      addToonOutline(sideRail, 1.03);
+      chuteGroup.add(sideRail);
+    });
+    dryerBody.add(chuteGroup);
+
+    const chuteSupport = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.62, 0.09), darkSteel);
+    chuteSupport.position.set(-1.72, 0.34, -0.40);
+    dryerBody.add(chuteSupport);
+
     root.add(dryerBody);
+
+    // Floor woven bamboo catching tray (大笳藶) on left side of dryer (clearly outside baseSkid)
+    const dryerCatchTray = new THREE.Group();
+    dryerCatchTray.position.set(-2.52, 0.08, -0.34);
+    const dTrayBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.86, 0.81, 0.06, 28),
+      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xd9b37c, gradientMap: this.gradientMap })
+    );
+    dTrayBase.receiveShadow = true;
+    addToonOutline(dTrayBase, 1.03);
+    dryerCatchTray.add(dTrayBase);
+
+    const dTrayRim = new THREE.Mesh(
+      new THREE.TorusGeometry(0.85, 0.05, 8, 28).rotateX(Math.PI / 2),
+      this.toonMat(0xede6d6)
+    );
+    dTrayRim.position.y = 0.05;
+    dryerCatchTray.add(dTrayRim);
+
+    // Dried Oolong mound accumulating inside 大笳藶 as drying progresses
+    const driedPileMat = this.toonMat(0x4b7740);
+    const driedPileGroup = new THREE.Group();
+    driedPileGroup.visible = false;
+    driedPileGroup.scale.set(0.01, 0.01, 0.01);
+
+    const dMoundGeo = new THREE.SphereGeometry(0.70, 16, 10);
+    dMoundGeo.scale(1, 0.24, 1);
+    const dMound = new THREE.Mesh(dMoundGeo, driedPileMat);
+    dMound.position.y = 0.05;
+    driedPileGroup.add(dMound);
+
+    for (let i = 0; i < 34; i++) {
+      const dp = new THREE.Mesh(pelletGeo, driedPileMat);
+      dp.scale.set(1.12, 0.72, 0.96);
+      const a = i * 2.39996;
+      const r = Math.sqrt((i + 0.5) / 34) * 0.58;
+      const py = 0.11 + Math.max(0, 1 - (r / 0.66) ** 2) * 0.11;
+      dp.position.set(Math.cos(a) * r, py, Math.sin(a) * r);
+      dp.rotation.y = a;
+      driedPileGroup.add(dp);
+    }
+    dryerCatchTray.add(driedPileGroup);
+    root.add(dryerCatchTray);
+
+    // 26 continuous pellets sliding down the stainless chute and free-falling into floor 大笳藶
+    const fallingDriedPellets = [];
+    for (let i = 0; i < 26; i++) {
+      const fp = new THREE.Mesh(pelletGeo, driedPileMat);
+      fp.scale.set(1.12, 0.72, 0.96);
+      fp.visible = false;
+      const a = i * 2.39996;
+      const r = Math.sqrt(((i % 13) + 0.5) / 13) * 0.56;
+      fp.userData = {
+        t: i / 26,
+        zJitter: (((i * 0.6180339887) % 1) - 0.5) * 0.36,
+        lx: Math.cos(a) * r,
+        lz: Math.sin(a) * r,
+        spin: 3.5 + (i % 4) * 1.1
+      };
+      addToonOutline(fp, 1.05);
+      fallingDriedPellets.push(fp);
+      root.add(fp);
+    }
 
     // Gentle moisture steam rising from chimney & mesh deck (thins as moisture < 4%)
     const vaporParticles = [];
@@ -2602,7 +2772,11 @@ class TeaCraftExperience {
       emberDiscMat: heaterLampMat,
       beltSlats,
       roastPellets,
-      vaporParticles
+      vaporParticles,
+      dryerCatchTray,
+      driedPileGroup,
+      driedPileMat,
+      fallingDriedPellets
     };
   }
 
@@ -2781,7 +2955,9 @@ class TeaCraftExperience {
       shake: { pos: [-0.3, 2.35, 5.25], look: [0.0, 1.18, 0.0] },
       panfire: { pos: [-0.85, 3.10, 7.25], look: [0.05, 0.98, 0.55] },
       roll: { pos: [0.25, 3.05, 6.95], look: [0.18, 0.98, 0.1] },
-      roast: { pos: [0.85, 2.55, 5.25], look: [0.0, 1.15, 0.25] },
+      roast: window.innerWidth <= 992
+        ? { pos: [-0.45, 3.25, 7.95], look: [-0.55, 0.95, 0.05] }
+        : { pos: [-0.35, 3.05, 6.85], look: [-0.55, 0.92, 0.05] },
       finale: window.innerWidth <= 992
         ? { pos: [-0.72, 2.85, 7.65], look: [-0.72, 0.58, 0.05] }
         : { pos: [-0.72, 2.75, 6.55], look: [0.46, 0.65, 0.05] }
@@ -3034,8 +3210,12 @@ class TeaCraftExperience {
       this.panfireProgress = Math.min(100, this.panfireProgress + 11 * strength);
       if (this.panfireProgress >= 100) {
         this.markStepComplete(3);
+        this.panfireDischarging = true;
+        this.panfireDischargeProgress = 0;
+        this.drumSpinSpeed = 2.6;
         this.sound.playSweetspotChime(true);
-        this.showToast('滾筒殺菁完成！生青氣散盡、高山果膠已鎖住', 'success');
+        this.sound.playLeafSettle();
+        this.showToast('殺菁完成！斜傾滾筒正在出鍋，將鎖鮮茶菁倒入前方大笳藶！', 'success');
       }
     } else if (this.panfireTemp > 88) {
       this.showToast('火力稍猛，停半秒鐘讓滾筒均勻帶動避免焦邊！', 'warn');
@@ -3375,12 +3555,35 @@ class TeaCraftExperience {
       this.panfireTemp = 32;
       this.panfireProgress = 0;
       this.drumSpinSpeed = 0.55;
+      this.panfireDischarging = false;
+      this.panfireDischargeProgress = 0;
+      if (this.stepObjects.panfire) {
+        const pf = this.stepObjects.panfire;
+        pf.machinePivot.rotation.x = -0.46;
+        pf.catchPileGroup.visible = false;
+        pf.catchPileGroup.scale.set(0.01, 0.01, 0.01);
+        pf.dischargeLeaves.forEach((dl) => { dl.visible = false; });
+        pf.catchSteam.forEach((cs) => { cs.visible = false; });
+        pf.drumLeaves.forEach((dl) => { dl.visible = true; });
+      }
     } else if (id === 'roll') {
       this.rollProgress = 0;
       this.rollCrankAngle = 0;
     } else if (id === 'roast') {
       this.roastProgress = 0;
       this.isHoldingHeat = false;
+      if (this.stepObjects.roast) {
+        const rt = this.stepObjects.roast;
+        if (rt.driedPileGroup) {
+          rt.driedPileGroup.visible = false;
+          rt.driedPileGroup.scale.set(0.01, 0.01, 0.01);
+        }
+        if (rt.fallingDriedPellets) {
+          rt.fallingDriedPellets.forEach((fp) => {
+            fp.visible = false;
+          });
+        }
+      }
     }
     this.updateUI();
     this.showToast(`已重置「${STEPS[this.currentStepIdx].shortTitle}」關卡`, 'normal');
@@ -3819,11 +4022,25 @@ class TeaCraftExperience {
       this.sound.updateContinuous('shake', { airEnergy: Math.min(1, drumSpin / 3.2) });
     }
 
-    // Step 4: Horizontal Rotary Fixation Drum with Waterfall Tumbling Leaves Inside!
+    // Step 4: Horizontal Rotary Fixation Drum with Waterfall Tumbling Leaves Inside + Pour-Out Discharge!
     if (stepId === 'panfire' && this.stepObjects.panfire) {
-      const { drumGroup, drumLeaves, steamParticles, flameMats } = this.stepObjects.panfire;
+      const {
+        machinePivot,
+        drumGroup,
+        drumLeaves,
+        steamParticles,
+        flameMats,
+        mouthAnchor,
+        catchTray,
+        catchPileGroup,
+        dischargeLeaves,
+        catchSteam
+      } = this.stepObjects.panfire;
 
-      this.drumSpinSpeed = THREE.MathUtils.lerp(this.drumSpinSpeed, 0.72, dt * 1.4);
+      const targetSpin = this.panfireDischarging
+        ? 1.8
+        : (this.panfireDischargeProgress >= 1 ? 0.25 : 0.72);
+      this.drumSpinSpeed = THREE.MathUtils.lerp(this.drumSpinSpeed, targetSpin, dt * 1.6);
       drumGroup.rotation.z -= this.drumSpinSpeed * dt;
 
       if (!this.completedSteps[3]) {
@@ -3831,6 +4048,82 @@ class TeaCraftExperience {
         if (this.panfireTempEl) {
           this.panfireTempEl.textContent = `滾筒轉速與鍋溫指標：${Math.round(this.panfireTemp)}%（黃金殺菁區 55%～85% · 約 280°C）`;
         }
+      }
+
+      if (this.panfireDischarging || this.panfireDischargeProgress > 0) {
+        if (this.panfireDischarging) {
+          this.panfireDischargeProgress = Math.min(1, this.panfireDischargeProgress + dt * 0.42);
+        }
+        const dp = this.panfireDischargeProgress;
+        const tTilt = Math.min(1, dp * 2.2);
+        const easedTilt = 1 - (1 - tTilt) * (1 - tTilt);
+        machinePivot.rotation.x = THREE.MathUtils.lerp(-0.46, 0.10, easedTilt);
+
+        const hideCount = Math.floor(drumLeaves.length * dp);
+        drumLeaves.forEach((leaf, idx) => {
+          leaf.visible = idx >= hideCount;
+        });
+
+        const mouthPos = new THREE.Vector3();
+        mouthAnchor.getWorldPosition(mouthPos);
+        if (this.panfireDischarging) {
+          dischargeLeaves.forEach((dl) => {
+            const d = dl.userData;
+            const localT = (dp - d.delay) / d.duration;
+            if (localT >= 0 && localT <= 1) {
+              dl.visible = true;
+              const startX = mouthPos.x + d.sx;
+              const startY = mouthPos.y + d.sy;
+              const startZ = mouthPos.z + d.sz;
+              const endX = catchTray.position.x + d.tx;
+              const endY = catchTray.position.y + 0.16;
+              const endZ = catchTray.position.z + d.tz;
+              dl.position.set(
+                THREE.MathUtils.lerp(startX, endX, localT),
+                THREE.MathUtils.lerp(startY, endY, localT) + Math.sin(localT * Math.PI) * 0.38,
+                THREE.MathUtils.lerp(startZ, endZ, localT)
+              );
+              dl.rotation.x += d.spinX * dt;
+              dl.rotation.y += d.spinY * dt;
+            } else {
+              dl.visible = false;
+            }
+          });
+        } else {
+          dischargeLeaves.forEach((dl) => { dl.visible = false; });
+        }
+
+        const landedRatio = THREE.MathUtils.clamp((dp - 0.14) / 0.80, 0, 1);
+        catchPileGroup.visible = landedRatio > 0.01;
+        if (catchPileGroup.visible) {
+          catchPileGroup.scale.set(
+            0.35 + 0.65 * landedRatio,
+            0.05 + 0.95 * landedRatio,
+            0.35 + 0.65 * landedRatio
+          );
+        }
+
+        catchSteam.forEach((cs) => {
+          cs.visible = landedRatio > 0.25;
+          if (cs.visible) {
+            cs.position.y += cs.userData.speed * dt;
+            cs.position.x += Math.sin(elapsed * 2.0 + cs.userData.phase) * 0.12 * dt;
+            if (cs.position.y > 1.35) cs.position.y = cs.userData.baseY;
+            const hr = (cs.position.y - cs.userData.baseY) / 1.1;
+            cs.userData.mat.opacity = Math.max(0, 0.42 * (1 - hr) * landedRatio);
+          }
+        });
+
+        if (dp >= 1) {
+          this.panfireDischarging = false;
+          dischargeLeaves.forEach((dl) => { dl.visible = false; });
+        }
+      } else {
+        machinePivot.rotation.x = THREE.MathUtils.lerp(machinePivot.rotation.x, -0.46, dt * 4.5);
+        catchPileGroup.visible = false;
+        dischargeLeaves.forEach((dl) => { dl.visible = false; });
+        catchSteam.forEach((cs) => { cs.visible = false; });
+        drumLeaves.forEach((leaf) => { leaf.visible = true; });
       }
 
       this.emberLight.intensity = 1.6 + (this.panfireTemp / 100) * 2.4;
@@ -3953,7 +4246,17 @@ class TeaCraftExperience {
 
       this.sound.updateContinuous('roast', { isHoldingHeat: this.isHoldingHeat });
 
-      const { basketMesh, emberDiscMat, beltSlats, roastPellets, vaporParticles } = this.stepObjects.roast;
+      const {
+        basketMesh,
+        emberDiscMat,
+        beltSlats,
+        roastPellets,
+        vaporParticles,
+        dryerCatchTray,
+        driedPileGroup,
+        driedPileMat,
+        fallingDriedPellets
+      } = this.stepObjects.roast;
       const p = this.roastProgress / 100;
       this.emberLight.intensity = (this.isHoldingHeat ? 2.0 : 0.7) + p * 0.8;
       if (this.overheatCooldown > 0) {
@@ -3978,16 +4281,63 @@ class TeaCraftExperience {
       const wetGreen = new THREE.Color(0x4b7740);
       const lightGloss = new THREE.Color(0x1f3d28);
       const roastedAmber = new THREE.Color(0x4a311e);
+      const activeDryCol = p < 0.78
+        ? wetGreen.clone().lerp(lightGloss, p / 0.78)
+        : lightGloss.clone().lerp(roastedAmber, (p - 0.78) / 0.22);
+
       roastPellets.forEach((pel) => {
         pel.userData.zLocal -= beltSpeed * dt;
         if (pel.userData.zLocal < -0.72) pel.userData.zLocal += 1.46;
         pel.position.z = pel.userData.zLocal;
-        if (p < 0.78) {
-          pel.userData.mat.color.copy(wetGreen).lerp(lightGloss, p / 0.78);
-        } else {
-          pel.userData.mat.color.copy(lightGloss).lerp(roastedAmber, (p - 0.78) / 0.22);
-        }
+        pel.userData.mat.color.copy(activeDryCol);
       });
+
+      if (driedPileMat) {
+        driedPileMat.color.copy(activeDryCol);
+      }
+
+      if (driedPileGroup) {
+        const fillRatio = THREE.MathUtils.clamp((this.roastProgress - 4) / 72, 0, 1);
+        driedPileGroup.visible = fillRatio > 0.01;
+        if (driedPileGroup.visible) {
+          driedPileGroup.scale.set(
+            0.35 + 0.65 * fillRatio,
+            Math.max(0.08, fillRatio),
+            0.35 + 0.65 * fillRatio
+          );
+        }
+      }
+
+      if (fallingDriedPellets && dryerCatchTray) {
+        const isFlowing = this.isHoldingHeat || this.roastProgress >= 3;
+        const flowSpeed = this.isHoldingHeat ? 1.15 : 0.30;
+        fallingDriedPellets.forEach((fp) => {
+          fp.visible = isFlowing;
+          if (!isFlowing) return;
+          const d = fp.userData;
+          d.t = (d.t + dt * flowSpeed) % 1;
+          if (d.t < 0.48) {
+            const s = d.t / 0.48;
+            fp.position.set(
+              THREE.MathUtils.lerp(-1.46, -2.22, s),
+              THREE.MathUtils.lerp(0.84, 0.52, s),
+              -0.40 + d.zJitter
+            );
+            fp.rotation.z += d.spin * dt * 0.6;
+          } else {
+            const u = (d.t - 0.48) / 0.52;
+            const endX = dryerCatchTray.position.x + d.lx;
+            const endZ = dryerCatchTray.position.z + d.lz;
+            fp.position.set(
+              THREE.MathUtils.lerp(-2.22, endX, u),
+              THREE.MathUtils.lerp(0.52, 0.16, u * u),
+              THREE.MathUtils.lerp(-0.38 + d.zJitter, endZ, u)
+            );
+            fp.rotation.x += d.spin * dt;
+            fp.rotation.y += d.spin * dt * 0.7;
+          }
+        });
+      }
 
       const vaporDensity = this.overheatCooldown > 0 ? 0.82 : Math.max(0.05, 0.64 * (1 - p * 0.94));
       vaporParticles.forEach((vp) => {
@@ -4056,7 +4406,12 @@ if (rootSection) {
       if (idx === 0) app.pluckPicked = 5;
       if (idx === 1) app.witherProgress = 100;
       if (idx === 2) { app.shakeTossCount = 4; app.shakeProgress = 100; }
-      if (idx === 3) { app.panfireTemp = 72; app.panfireProgress = 100; }
+      if (idx === 3) {
+        app.panfireTemp = 72;
+        app.panfireProgress = 100;
+        app.panfireDischarging = true;
+        app.panfireDischargeProgress = 0.0;
+      }
       if (idx === 4) app.rollProgress = 100;
       if (idx === 5) {
         app.roastProgress = roastMode === 'roasted' ? 86 : 70;
