@@ -1,6 +1,47 @@
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Shared DOM helpers
+  const pulseTimers = new WeakMap();
+  const pulseClass = (el, className, durationMs = 0) => {
+    if (!el) return;
+    el.classList.remove(className);
+    void el.offsetWidth;
+    el.classList.add(className);
+    const prev = pulseTimers.get(el);
+    if (prev) window.clearTimeout(prev);
+    if (durationMs > 0) {
+      pulseTimers.set(el, window.setTimeout(() => {
+        el.classList.remove(className);
+        pulseTimers.delete(el);
+      }, durationMs));
+    }
+  };
+
+  const activateTabs = (tabs, activeTab) => {
+    tabs.forEach((btn) => {
+      const isMatch = btn === activeTab;
+      btn.classList.toggle('is-active', isMatch);
+      btn.setAttribute('aria-selected', String(isMatch));
+      btn.setAttribute('tabindex', isMatch ? '0' : '-1');
+    });
+  };
+
+  const copyPlainText = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement('textarea');
+    helper.value = text;
+    helper.setAttribute('readonly', '');
+    helper.className = 'form-hp-field';
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand('copy');
+    document.body.removeChild(helper);
+  };
+
   // 1. Real-time Store Hours Detection (Taipei UTC+8: Mon-Sat 09:00-18:00)
   const updateStoreStatus = () => {
     const statusText = document.getElementById('store-status-text');
@@ -27,7 +68,12 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   updateStoreStatus();
 
-  // 2. Hero Interactive Spec Sheet Switcher (5 Classic Teas + 1 Seasonal Limited)
+  // 2. Hero Interactive Spec Sheet Switcher (3 Representative Hero Tabs)
+  const SIX_STEP_PROCESS = ['1 採菁', '2 萎凋', '3 浪菁', '4 殺菁', '5 揉捻', '6 乾燥'].map((label) => ({
+    label,
+    highlight: false
+  }));
+
   const HERO_TEA_DATA = {
     alpine: {
       name: '杉林溪高山茶',
@@ -37,14 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
       altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
       roastLevel: '輕發酵',
       roastFlavor: '蘭花冷香清揚、茶湯滑順回甘生津',
-      steps: [
-        { label: '1 採菁', highlight: false },
-        { label: '2 萎凋', highlight: false },
-        { label: '3 浪菁', highlight: false },
-        { label: '4 殺菁', highlight: false },
-        { label: '5 揉捻', highlight: false },
-        { label: '6 乾燥', highlight: false }
-      ],
+      steps: SIX_STEP_PROCESS,
       processAriaLabel: '查看六道製茶工序詳細說明：採菁、萎凋、浪菁、殺菁、揉捻、乾燥',
       ctaLabel: '預約訂購「杉林溪高山茶」',
       formValue: '杉林溪高山茶 (四兩 150g)'
@@ -57,39 +96,10 @@ document.addEventListener('DOMContentLoaded', () => {
       altitude: '凍頂茶區 · 四兩 150g · NT$ 2,000',
       roastLevel: '中發酵・中焙火',
       roastFlavor: '熟果韻與焙火暖香平衡、甘醇紮實',
-      steps: [
-        { label: '1 採菁', highlight: false },
-        { label: '2 萎凋', highlight: false },
-        { label: '3 浪菁', highlight: false },
-        { label: '4 殺菁', highlight: false },
-        { label: '5 揉捻', highlight: false },
-        { label: '6 乾燥', highlight: false }
-      ],
+      steps: SIX_STEP_PROCESS,
       processAriaLabel: '製程同高山茶六道工序：採菁、萎凋、浪菁、殺菁、揉捻、乾燥',
       ctaLabel: '預約訂購「凍頂烏龍」',
       formValue: '凍頂烏龍 (四兩 150g)'
-    },
-    heavyroast: {
-      name: '精緻重焙烏龍',
-      swatchClass: 'swatch--heavyroast',
-      liquorLabel: '湯色：深琥珀紅',
-      originPlace: '南投・杉林溪',
-      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
-      roastLevel: '中發酵・重焙火',
-      roastFlavor: '濃郁堅果焦糖熟香、溫潤醇厚不刮胃',
-      steps: [
-        { label: '1 採菁', highlight: false },
-        { label: '2 萎凋', highlight: false },
-        { label: '3 浪菁', highlight: false },
-        { label: '4 殺菁', highlight: false },
-        { label: '5 揉捻', highlight: false },
-        { label: '6 乾燥', highlight: false },
-        { label: '7 挑梗', highlight: true },
-        { label: '8 焙火', highlight: true }
-      ],
-      processAriaLabel: '六道製程後另加挑梗與焙火：採菁、萎凋、浪菁、殺菁、揉捻、乾燥、挑梗、焙火',
-      ctaLabel: '預約訂購「精緻重焙烏龍」',
-      formValue: '精緻重焙烏龍 (四兩 150g)'
     },
     black: {
       name: '小葉紅茶',
@@ -109,42 +119,16 @@ document.addEventListener('DOMContentLoaded', () => {
       processAriaLabel: '查看小葉紅茶五道製程：採菁、萎凋、發酵、揉捻、乾燥（無殺菁）',
       ctaLabel: '預約訂購「小葉紅茶」',
       formValue: '小葉紅茶 (四兩 150g)'
-    },
-    jinxuan: {
-      name: '清香金萱',
-      swatchClass: 'swatch--jinxuan',
-      liquorLabel: '湯色：淡雅金黃',
-      originPlace: '南投・杉林溪',
-      altitude: '海拔 1,600m 高山茶區 · 四兩 150g · NT$ 2,000',
-      roastLevel: '輕發酵・無焙火',
-      roastFlavor: '淡雅奶香與清新花甜尾韻、柔滑好入口',
-      steps: [
-        { label: '1 採菁', highlight: false },
-        { label: '2 萎凋', highlight: false },
-        { label: '3 浪菁', highlight: false },
-        { label: '4 殺菁', highlight: false },
-        { label: '5 揉捻', highlight: false },
-        { label: '6 乾燥', highlight: false }
-      ],
-      processAriaLabel: '製程同高山茶六道工序：採菁、萎凋、浪菁、殺菁、揉捻、乾燥',
-      ctaLabel: '預約訂購「清香金萱」',
-      formValue: '清香金萱 (四兩 150g)'
-    },
-    seasonal: {
-      name: '季節限定',
-      swatchClass: 'swatch--seasonal',
-      liquorLabel: '依當季批次',
-      originPlace: '依當季批次',
-      altitude: '南投精選茶區 · 限量釋出 · 請洽詢售價',
-      roastLevel: '隨節氣調整',
-      roastFlavor: '每季限量精製，歡迎洽詢當季風味與現貨',
-      steps: [
-        { label: '依當季限量批次精製 · 歡迎洽詢茶莊確認', highlight: true, isNote: true }
-      ],
-      processAriaLabel: '季節限定批次製程依當季調整，前往查看六道基礎製茶工序',
-      ctaLabel: '詢問「季節限定」現貨',
-      formValue: '季節限定茶品（詢問當季現貨）'
     }
+  };
+
+  const QUERY_TEA_FORM_VALUE = {
+    alpine: '杉林溪高山茶 (四兩 150g)',
+    dongding: '凍頂烏龍 (四兩 150g)',
+    heavyroast: '精緻重焙烏龍 (四兩 150g)',
+    black: '小葉紅茶 (四兩 150g)',
+    jinxuan: '清香金萱 (四兩 150g)',
+    seasonal: '季節限定茶品（詢問當季現貨）'
   };
 
   const heroTabs = document.querySelectorAll('.hero-tea-tab[data-hero-tea]');
@@ -162,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const heroSpecSheet = document.getElementById('hero-spec-sheet');
   const teaSelect = document.getElementById('utea');
   const preselectNote = document.getElementById('form-preselect-note');
-  let preselectPulseTimer = null;
 
   const selectTeaInForm = (teaValue, shouldHighlight = true) => {
     if (!teaSelect || !teaValue) return;
@@ -177,13 +160,7 @@ document.addEventListener('DOMContentLoaded', () => {
       preselectNote.textContent = `已為您帶入品項：${matchedOpt.textContent}`;
     }
     if (shouldHighlight) {
-      teaSelect.classList.remove('is-preselected');
-      void teaSelect.offsetWidth;
-      teaSelect.classList.add('is-preselected');
-      if (preselectPulseTimer) window.clearTimeout(preselectPulseTimer);
-      preselectPulseTimer = window.setTimeout(() => {
-        teaSelect.classList.remove('is-preselected');
-      }, 1800);
+      pulseClass(teaSelect, 'is-preselected', 1800);
     }
   };
 
@@ -206,12 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = HERO_TEA_DATA[key];
     if (!data) return;
 
-    heroTabs.forEach((btn) => {
-      const isMatch = btn === tab;
-      btn.classList.toggle('is-active', isMatch);
-      btn.setAttribute('aria-selected', String(isMatch));
-      btn.setAttribute('tabindex', isMatch ? '0' : '-1');
-    });
+    activateTabs(heroTabs, tab);
 
     if (heroSpecSheet && tab.id) {
       heroSpecSheet.setAttribute('aria-labelledby', tab.id);
@@ -231,9 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const frag = document.createDocumentFragment();
       data.steps.forEach((step) => {
         const span = document.createElement('span');
-        span.className = 'spec-step-box'
-          + (step.highlight ? ' is-highlighted' : '')
-          + (step.isNote ? ' is-note' : '');
+        span.className = 'spec-step-box' + (step.highlight ? ' is-highlighted' : '');
         span.textContent = step.label;
         frag.appendChild(span);
       });
@@ -243,11 +213,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroCtaLink.setAttribute('data-selected-tea', data.formValue);
       heroCtaLink.textContent = data.ctaLabel;
     }
-    if (heroSpecSheet) {
-      heroSpecSheet.classList.remove('is-refreshed');
-      void heroSpecSheet.offsetWidth;
-      heroSpecSheet.classList.add('is-refreshed');
-    }
+    pulseClass(heroSpecSheet, 'is-refreshed');
     syncMobileTeaPanel(key);
 
     if (allowScroll && window.innerWidth <= 992 && heroSpecSheet) {
@@ -364,20 +330,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  const URL_TEA_ALLOWLIST = new Set(['alpine', 'dongding', 'heavyroast', 'black', 'jinxuan', 'seasonal']);
   const LEGACY_TEA_ALIAS = { spring: 'alpine', winter: 'alpine', roasted: 'heavyroast' };
   const rawQueryTea = new URLSearchParams(window.location.search).get('tea');
   const queryTea = rawQueryTea && LEGACY_TEA_ALIAS[rawQueryTea] ? LEGACY_TEA_ALIAS[rawQueryTea] : rawQueryTea;
-  if (queryTea && URL_TEA_ALLOWLIST.has(queryTea)) {
+  if (queryTea && Object.prototype.hasOwnProperty.call(QUERY_TEA_FORM_VALUE, queryTea)) {
     const matchedTab = document.querySelector(`.hero-tea-tab[data-hero-tea="${queryTea}"]`);
     if (matchedTab) {
       applyHeroTea(matchedTab, false);
     } else if (queryTea !== 'seasonal') {
       syncMobileTeaPanel(queryTea);
     }
-    if (HERO_TEA_DATA[queryTea]) {
-      selectTeaInForm(HERO_TEA_DATA[queryTea].formValue, false);
-    }
+    selectTeaInForm(QUERY_TEA_FORM_VALUE[queryTea], false);
   }
 
   // 4. Interactive 6-Step Process Board
@@ -475,19 +438,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const procImg = document.getElementById('proc-stage-img');
   const procCaption = document.getElementById('proc-stage-caption');
 
-  let procEnterTimer = null;
   procTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       const idx = Number(tab.getAttribute('data-step'));
       const step = PROCESS_STEPS[idx];
       if (!step) return;
 
-      procTabs.forEach((btn) => {
-        const isMatch = btn === tab;
-        btn.classList.toggle('is-active', isMatch);
-        btn.setAttribute('aria-selected', String(isMatch));
-        btn.setAttribute('tabindex', isMatch ? '0' : '-1');
-      });
+      activateTabs(procTabs, tab);
       if (procPanel && tab.id) {
         procPanel.setAttribute('aria-labelledby', tab.id);
       }
@@ -506,15 +463,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       if (procCaption && step.caption) procCaption.textContent = step.caption;
 
-      if (procPanel) {
-        procPanel.classList.remove('is-stage-entering');
-        void procPanel.offsetWidth;
-        procPanel.classList.add('is-stage-entering');
-        if (procEnterTimer) window.clearTimeout(procEnterTimer);
-        procEnterTimer = window.setTimeout(() => {
-          procPanel.classList.remove('is-stage-entering');
-        }, 360);
-      }
+      pulseClass(procPanel, 'is-stage-entering', 360);
     });
   });
   setupTablistKeyboard(procTabs);
@@ -554,19 +503,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const bpRefillNum = document.getElementById('bp-refill-num');
   const bpRefillDesc = document.getElementById('bp-refill-desc');
 
-  let paramsEnterTimer = null;
   vesselBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const key = btn.getAttribute('data-vessel');
       const cfg = VESSEL_CONFIG[key];
       if (!cfg) return;
 
-      vesselBtns.forEach((b) => {
-        const isMatch = b === btn;
-        b.classList.toggle('is-active', isMatch);
-        b.setAttribute('aria-selected', String(isMatch));
-        b.setAttribute('tabindex', isMatch ? '0' : '-1');
-      });
+      activateTabs(vesselBtns, btn);
       if (brewingParamsGrid && btn.id) {
         brewingParamsGrid.setAttribute('aria-labelledby', btn.id);
       }
@@ -580,15 +523,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (bpRefillNum) bpRefillNum.textContent = cfg.refillNum;
       if (bpRefillDesc) bpRefillDesc.textContent = cfg.refillDesc;
 
-      if (brewingParamsGrid) {
-        brewingParamsGrid.classList.remove('is-params-entering');
-        void brewingParamsGrid.offsetWidth;
-        brewingParamsGrid.classList.add('is-params-entering');
-        if (paramsEnterTimer) window.clearTimeout(paramsEnterTimer);
-        paramsEnterTimer = window.setTimeout(() => {
-          brewingParamsGrid.classList.remove('is-params-entering');
-        }, 420);
-      }
+      pulseClass(brewingParamsGrid, 'is-params-entering', 420);
     });
   });
   setupTablistKeyboard(vesselBtns);
@@ -827,16 +762,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const lineId = copyLineBtn.getAttribute('data-line-id') || '@680xyqql';
       if (copyResetTimer) window.clearTimeout(copyResetTimer);
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(lineId);
-        } else {
-          const tempInput = document.createElement('input');
-          tempInput.value = lineId;
-          document.body.appendChild(tempInput);
-          tempInput.select();
-          document.execCommand('copy');
-          document.body.removeChild(tempInput);
-        }
+        await copyPlainText(lineId);
         copyLineBtn.classList.add('is-copied');
         copyLineBtn.textContent = '✓ 已複製';
         copyFeedback.textContent = `已複製 ${lineId}`;
@@ -1024,6 +950,14 @@ document.addEventListener('DOMContentLoaded', () => {
     statusMsg.className = 'form-status-msg';
   };
 
+  const formFields = [
+    [nameInput, errName],
+    [contactInput, errContact],
+    [teaSelect, errTea],
+    [msgInput, errMsg]
+  ];
+  const clearAllFieldErrors = () => formFields.forEach(([el, err]) => clearFieldError(el, err));
+
   const qtyChips = document.querySelectorAll('.qty-chip[data-qty]');
   let selectedQty = '';
   const syncQtyChips = (val) => {
@@ -1040,21 +974,6 @@ document.addEventListener('DOMContentLoaded', () => {
       syncQtyChips(selectedQty === val ? '' : val);
     });
   });
-
-  const copyPlainText = async (text) => {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-      return;
-    }
-    const helper = document.createElement('textarea');
-    helper.value = text;
-    helper.setAttribute('readonly', '');
-    helper.className = 'form-hp-field';
-    document.body.appendChild(helper);
-    helper.select();
-    document.execCommand('copy');
-    document.body.removeChild(helper);
-  };
 
   const renderReceipt = (data) => {
     statusMsg.replaceChildren();
@@ -1148,10 +1067,7 @@ document.addEventListener('DOMContentLoaded', () => {
       teaSelect.value = lastSubmitted.teaValue;
       syncQtyChips(lastSubmitted.qty || '');
       msgInput.value = lastSubmitted.msg;
-      clearFieldError(nameInput, errName);
-      clearFieldError(contactInput, errContact);
-      clearFieldError(teaSelect, errTea);
-      clearFieldError(msgInput, errMsg);
+      clearAllFieldErrors();
       clearStatusMsg();
       contactInput.focus();
     });
@@ -1171,10 +1087,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     inquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      clearFieldError(nameInput, errName);
-      clearFieldError(contactInput, errContact);
-      clearFieldError(teaSelect, errTea);
-      clearFieldError(msgInput, errMsg);
+      clearAllFieldErrors();
 
       // Verify form target was not tampered in DOM
       if (inquiryForm.getAttribute('action') !== EXPECTED_FORM_ACTION) {

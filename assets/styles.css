@@ -47,7 +47,6 @@
   --c-error-text: #9e1b1b;
   --c-surface-card: #ffffff;
   --c-surface-subtle: #f5f4ef;
-  --c-teal-mid: #1f3946;
   --c-teal-highlight: #3d6070;
   --c-copper-tint: #fbeee2;
   --c-copper-tint-strong: #f6dfc7;
@@ -798,21 +797,8 @@ section[id] {
   transition: background 0.18s ease;
 }
 
-.spec-process-grid.steps-count-6 {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-
 .spec-process-grid.steps-count-5 {
   grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-
-.spec-process-grid.steps-count-8 {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 4px;
-}
-
-.spec-process-grid.steps-count-1 {
-  grid-template-columns: 1fr;
 }
 
 .spec-process-grid:hover {
@@ -829,12 +815,6 @@ section[id] {
   text-align: center;
   white-space: nowrap;
   transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.spec-step-box.is-note {
-  white-space: normal;
-  padding: 6px 8px;
-  font-size: 12px;
 }
 
 .spec-process-grid:hover .spec-step-box {
@@ -1110,14 +1090,9 @@ section[id] {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.tea-specimen-card:hover,
-.tea-specimen-card.is-highlighted-card {
+.tea-specimen-card:hover {
   border-color: var(--c-copper-deep);
   box-shadow: 0 12px 28px rgba(20, 38, 48, 0.08);
-}
-
-.tea-specimen-card.is-highlighted-card {
-  box-shadow: 0 0 0 2px rgba(143, 67, 24, 0.24), 0 12px 28px rgba(20, 38, 48, 0.1);
 }
 
 .tea-role-badge {
@@ -1296,13 +1271,6 @@ section[id] {
   line-height: 1.3;
 }
 
-.tea-card-weight {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--c-copper-deep);
-  white-space: nowrap;
-}
-
 .tea-card-price {
   font-family: var(--f-serif);
   font-size: 18px;
@@ -1336,43 +1304,6 @@ section[id] {
   color: var(--c-paper-ink);
   font-weight: 700;
   text-align: right;
-}
-
-/* Sensory Profile Scale Bars (Pure CSS 1px Architectural Ticks) */
-.sensory-meters {
-  display: grid;
-  gap: 9px;
-  padding: 14px 0;
-  margin-bottom: 16px;
-  border-top: 1px solid rgba(20, 38, 48, 0.14);
-  border-bottom: 1px solid rgba(20, 38, 48, 0.14);
-}
-
-.meter-row {
-  display: grid;
-  grid-template-columns: 72px 1fr;
-  align-items: center;
-  gap: 12px;
-  font-size: 13px;
-  color: var(--c-paper-muted);
-  font-weight: 600;
-}
-
-.meter-blocks {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
-}
-
-.meter-blocks span {
-  height: 7px;
-  border: 1px solid rgba(20, 38, 48, 0.25);
-  background: transparent;
-}
-
-.meter-blocks span.is-filled {
-  background: var(--c-copper-deep);
-  border-color: var(--c-copper-deep);
 }
 
 .tea-flavor-desc {
@@ -1418,68 +1349,6 @@ section[id] {
 
 .btn-product-inquire:active {
   transform: scale(0.985);
-}
-
-/* Quick Buyer Guide Bar */
-.tea-compare-strip {
-  margin-top: 32px;
-  background: var(--c-paper-warm);
-  border: 1px solid var(--c-paper-ink);
-  padding: 18px 24px;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px 16px;
-  align-items: stretch;
-}
-
-.compare-label {
-  grid-column: 1 / -1;
-  font-family: var(--f-serif);
-  font-size: 16px;
-  font-weight: 900;
-  color: var(--c-paper-ink);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--c-rule-light);
-  white-space: nowrap;
-}
-
-button.compare-item {
-  appearance: none;
-  width: 100%;
-  background: rgba(255, 255, 255, 0.62);
-  border: 1px solid rgba(20, 38, 48, 0.22);
-  border-radius: 4px;
-  padding: 10px 12px;
-  min-height: 44px;
-  text-align: left;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--c-paper-muted);
-  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
-}
-
-button.compare-item:hover,
-button.compare-item.is-active {
-  background: var(--c-surface-card);
-  border-color: var(--c-copper-deep);
-  color: var(--c-paper-ink);
-}
-
-.compare-item strong {
-  color: var(--c-copper-deep);
-  display: inline-block;
-  margin-right: 4px;
-}
-
-.compare-go {
-  color: var(--c-copper-deep);
-  font-weight: 800;
-  flex-shrink: 0;
 }
 
 /* =========================================
@@ -3153,24 +3022,6 @@ footer {
   background: rgba(255, 255, 255, 0.12);
 }
 
-.btn-drawer-3d {
-  display: block;
-  text-align: center;
-  background: var(--c-teal-deep);
-  color: var(--c-cream);
-  border: 1px solid var(--c-copper-bright);
-  font-weight: 800;
-  font-size: 14.5px;
-  padding: 10px;
-  border-radius: 4px;
-  text-decoration: none;
-  margin-bottom: 8px;
-}
-
-.btn-drawer-3d:hover {
-  background: var(--c-teal);
-}
-
 /* =========================================
    RESPONSIVE BREAKPOINTS
    ========================================= */
@@ -3204,19 +3055,6 @@ footer {
 
   .products-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .tea-compare-strip {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
-  }
-
-  .compare-label {
-    grid-column: 1 / -1;
-    border-right: none;
-    border-bottom: 1px solid var(--c-rule-light);
-    padding-right: 0;
-    padding-bottom: 10px;
   }
 }
 
@@ -3490,6 +3328,24 @@ footer {
     text-decoration: none;
   }
 
+  .btn-drawer-3d {
+    display: block;
+    text-align: center;
+    background: var(--c-teal-deep);
+    color: var(--c-cream);
+    border: 1px solid var(--c-copper-bright);
+    font-weight: 800;
+    font-size: 14.5px;
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-bottom: 8px;
+  }
+
+  .btn-drawer-3d:hover {
+    background: var(--c-teal);
+  }
+
   .btn-drawer-cta {
     display: flex;
     align-items: center;
@@ -3678,25 +3534,15 @@ footer {
     line-height: 1.35;
   }
 
-  .spec-process-grid,
-  .spec-process-grid.steps-count-6 {
+  .spec-process-grid {
     padding: 5px 5px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px;
   }
 
-  .spec-process-grid.steps-count-8 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 3px;
-  }
-
   .spec-process-grid.steps-count-5 {
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 2px;
-  }
-
-  .spec-process-grid.steps-count-1 {
-    grid-template-columns: 1fr;
   }
 
   .spec-step-box {
@@ -4106,20 +3952,6 @@ footer {
   }
 }
 
-@media (max-width: 370px) {
-  .spec-process-grid.steps-count-5 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 350px) {
-  .spec-name-td {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-}
-
 @media (max-width: 380px) {
   .explore-card {
     grid-template-columns: 24px minmax(0, 1fr) 36px;
@@ -4185,6 +4017,12 @@ footer {
   }
 }
 
+@media (max-width: 370px) {
+  .spec-process-grid.steps-count-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -4201,8 +4039,7 @@ footer {
   .process-stage-panel.is-stage-entering > *,
   .brewing-params-grid.is-params-entering .brew-param-cell,
   .timer-clock-face.is-done,
-  .form-group select.is-preselected,
-  .tea-specimen-card.is-highlighted-card {
+  .form-group select.is-preselected {
     animation: none;
   }
   .pack-spec-sheet.is-refreshed {
@@ -4250,7 +4087,6 @@ footer {
     transform: none !important;
   }
 }
-  
 
 /* Utility classes for strict CSP (zero inline styles) */
 .swatch--alpine { background-color: var(--c-swatch-alpine); }

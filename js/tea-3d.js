@@ -154,6 +154,26 @@ const FINALE_OUTCOMES = {
   }
 };
 
+const STEP_IDS = STEPS.map((s) => s.id);
+const ANIM_COLORS = {
+  witherFresh: new THREE.Color(0x7fd452),
+  witherWilted: new THREE.Color(0x4b8740),
+  shakeFresh: new THREE.Color(0x6fc44a),
+  shakeOlive: new THREE.Color(0x467e3d),
+  shakeWarm: new THREE.Color(0x82653b),
+  panfireFresh: new THREE.Color(0x63bd49),
+  panfireJade: new THREE.Color(0x367d40),
+  steamRaw: new THREE.Color(0xc5e4cc),
+  steamCooked: new THREE.Color(0xf4d47e),
+  rollStrip: new THREE.Color(0x52a349),
+  rollPellet: new THREE.Color(0x234c2f),
+  roastDryStart: new THREE.Color(0x3e5235),
+  roastLightFinish: new THREE.Color(0x2a3f29),
+  roastBrownFinish: new THREE.Color(0x5c3c22)
+};
+const _tmpColor = new THREE.Color();
+const _tmpVec = new THREE.Vector3();
+
 function createToonGradientMap() {
   const levels = new Uint8Array([92, 152, 212, 255]);
   const tex = new THREE.DataTexture(levels, levels.length, 1, THREE.RedFormat);
@@ -431,7 +451,6 @@ class TeaSoundEngine {
     this.whiteNoiseBuffer = null;
     this.pinkNoiseBuffer = null;
     this.leafGrainBuffer = null;
-    this.lastWitherGrainTime = 0;
     this.lastKneadStrokeTime = 0;
     this.customBuffers = {};
     this.loops = null;
@@ -544,8 +563,7 @@ class TeaSoundEngine {
       tarpWind: makeNoiseLoop(this.pinkNoiseBuffer, 'lowpass', 260, 0.9),
       leafRustle: makeNoiseLoop(this.whiteNoiseBuffer, 'bandpass', 2250, 1.4),
       drumHearth: makeNoiseLoop(this.pinkNoiseBuffer, 'lowpass', 180, 1.1),
-      sizzle: makeNoiseLoop(this.whiteNoiseBuffer, 'highpass', 4200, 0.8),
-      clothKnead: makeNoiseLoop(this.pinkNoiseBuffer, 'bandpass', 520, 1.6)
+      sizzle: makeNoiseLoop(this.whiteNoiseBuffer, 'highpass', 4200, 0.8)
     };
   }
 
@@ -673,7 +691,6 @@ class TeaSoundEngine {
     if (!this.enabled || !this.ctx || !this.leafGrainBuffer) return;
     try {
       const amp = Math.max(0.18, Math.min(1, intensity));
-      this.lastWitherGrainTime = this.ctx.currentTime;
 
       // Layer 1: Crisp fluttering leaf-on-leaf tumble grains
       const count = 4 + (Math.random() > 0.45 ? 1 : 0);
@@ -867,19 +884,6 @@ class TeaSoundEngine {
     }
   }
 
-  // 06 乾燥：甲種熱風乾燥機鼓風低頻柔和運轉（保留方法相容）
-  playEmberCrackle() {
-    if (!this.enabled || !this.ctx || !this.pinkNoiseBuffer) return;
-    this.playFilteredBurst(this.pinkNoiseBuffer, {
-      filterType: 'lowpass',
-      freq: 420,
-      q: 0.9,
-      duration: 0.08,
-      gain: 0.05,
-      attack: 0.02
-    });
-  }
-
   // 06 乾燥：進入毛茶封乾／進階焙火甜區溫潤提示泛音
   playSweetspotChime(isDeep = false) {
     const f1 = isDeep ? 660 : 528;
@@ -954,17 +958,8 @@ class TeaSoundEngine {
       let drumHearth = 0;
       let drumFreq = 180;
       let sizzle = 0;
-      let clothKnead = 0;
-      let clothFreq = 520;
 
-      if (stepId === 'wither') {
-        // Discrete granular leaf-tumble bursts replace continuous fire-like noise loops
-        tarpWind = 0;
-        leafRustle = 0;
-        drumHearth = 0;
-        sizzle = 0;
-        clothKnead = 0;
-      } else if (stepId === 'shake') {
+      if (stepId === 'shake') {
         const air = params.airEnergy || 0;
         leafRustle = air * 0.22;
         leafFreq = 2100 + air * 900;
@@ -977,13 +972,6 @@ class TeaSoundEngine {
         leafRustle = Math.min(0.32, (0.04 + spinNorm * 0.24) * (0.45 + 0.55 * beat));
         leafFreq = 1800 + spinNorm * 900;
         sizzle = params.sizzleLevel ? params.sizzleLevel * 0.11 : 0;
-      } else if (stepId === 'roll') {
-        // Discrete tactile cloth-ball kneading strokes replace continuous wind-like loop
-        clothKnead = 0;
-        drumHearth = 0;
-        tarpWind = 0;
-        leafRustle = 0;
-        sizzle = 0;
       } else if (stepId === 'roast') {
         if (params.isHoldingHeat) {
           drumHearth = 0.14;
@@ -1003,9 +991,6 @@ class TeaSoundEngine {
       this.loops.drumHearth.filter.frequency.setTargetAtTime(drumFreq, now, 0.06);
 
       this.loops.sizzle.gain.gain.setTargetAtTime(sizzle, now, 0.05);
-
-      this.loops.clothKnead.gain.gain.setTargetAtTime(clothKnead, now, 0.045);
-      this.loops.clothKnead.filter.frequency.setTargetAtTime(clothFreq, now, 0.05);
     } catch {
       // Safe fallback
     }
@@ -1016,61 +1001,62 @@ class TeaCraftExperience {
   constructor(sectionEl) {
     this.sectionEl = sectionEl;
     sectionEl.dataset.tea3dReady = 'true';
-    this.stageWrapEl = sectionEl.querySelector('#tea3d-stage-wrap');
-    this.canvasShell = sectionEl.querySelector('.tea3d-canvas-shell');
-    this.canvas = sectionEl.querySelector('#tea3d-canvas');
-    this.fallbackEl = sectionEl.querySelector('#tea3d-fallback');
+    const q = (sel) => sectionEl.querySelector(sel);
+    this.stageWrapEl = q('#tea3d-stage-wrap');
+    this.canvasShell = q('.tea3d-canvas-shell');
+    this.canvas = q('#tea3d-canvas');
+    this.fallbackEl = q('#tea3d-fallback');
 
     // UI Elements
     this.stepBtns = Array.from(sectionEl.querySelectorAll('.tea3d-step-btn'));
-    this.badgeEl = sectionEl.querySelector('#tea3d-prompt-badge');
-    this.countEl = sectionEl.querySelector('#tea3d-prompt-count');
-    this.promptTextEl = sectionEl.querySelector('#tea3d-prompt-text');
-    this.soundBtn = sectionEl.querySelector('#tea3d-sound-btn');
-    this.soundLabelEl = sectionEl.querySelector('#tea3d-sound-label');
-    this.assistBtn = sectionEl.querySelector('#tea3d-assist-btn');
-    this.resetStepBtn = sectionEl.querySelector('#tea3d-reset-step-btn');
-    this.toastEl = sectionEl.querySelector('#tea3d-toast');
-    this.circleGuideEl = sectionEl.querySelector('#tea3d-circle-guide');
+    this.badgeEl = q('#tea3d-prompt-badge');
+    this.countEl = q('#tea3d-prompt-count');
+    this.promptTextEl = q('#tea3d-prompt-text');
+    this.soundBtn = q('#tea3d-sound-btn');
+    this.soundLabelEl = q('#tea3d-sound-label');
+    this.assistBtn = q('#tea3d-assist-btn');
+    this.resetStepBtn = q('#tea3d-reset-step-btn');
+    this.toastEl = q('#tea3d-toast');
+    this.circleGuideEl = q('#tea3d-circle-guide');
 
-    this.meterLabelEl = sectionEl.querySelector('#tea3d-meter-label');
-    this.meterValueEl = sectionEl.querySelector('#tea3d-meter-value');
-    this.progressFillEl = sectionEl.querySelector('#tea3d-progress-fill');
-    this.bandLightEl = sectionEl.querySelector('#tea3d-band-primary');
-    this.bandDeepEl = sectionEl.querySelector('#tea3d-band-secondary');
+    this.meterLabelEl = q('#tea3d-meter-label');
+    this.meterValueEl = q('#tea3d-meter-value');
+    this.progressFillEl = q('#tea3d-progress-fill');
+    this.bandLightEl = q('#tea3d-band-primary');
+    this.bandDeepEl = q('#tea3d-band-secondary');
 
-    this.witherWrapEl = sectionEl.querySelector('#tea3d-wither-wrap');
-    this.witherStatusEl = sectionEl.querySelector('#tea3d-wither-status');
+    this.witherWrapEl = q('#tea3d-wither-wrap');
+    this.witherStatusEl = q('#tea3d-wither-status');
 
-    this.shakeWrapEl = sectionEl.querySelector('#tea3d-shake-wrap');
-    this.shakeStatusEl = sectionEl.querySelector('#tea3d-shake-status');
+    this.shakeWrapEl = q('#tea3d-shake-wrap');
+    this.shakeStatusEl = q('#tea3d-shake-status');
 
-    this.panfireWrapEl = sectionEl.querySelector('#tea3d-panfire-wrap');
-    this.panfireTempEl = sectionEl.querySelector('#tea3d-panfire-temp');
+    this.panfireWrapEl = q('#tea3d-panfire-wrap');
+    this.panfireTempEl = q('#tea3d-panfire-temp');
 
-    this.holdWrapEl = sectionEl.querySelector('#tea3d-hold-wrap');
-    this.holdBtnEl = sectionEl.querySelector('#tea3d-hold-btn');
-    this.roastMoistureEl = sectionEl.querySelector('#tea3d-roast-moisture');
+    this.holdWrapEl = q('#tea3d-hold-wrap');
+    this.holdBtnEl = q('#tea3d-hold-btn');
+    this.roastMoistureEl = q('#tea3d-roast-moisture');
 
-    this.roastChoiceEl = sectionEl.querySelector('#tea3d-roast-choice');
-    this.roastChoiceHintEl = sectionEl.querySelector('#tea3d-roast-choice-hint');
-    this.confirmRoastBtn = sectionEl.querySelector('#tea3d-confirm-roast-btn');
-    this.continueRoastBtn = sectionEl.querySelector('#tea3d-continue-roast-btn');
+    this.roastChoiceEl = q('#tea3d-roast-choice');
+    this.roastChoiceHintEl = q('#tea3d-roast-choice-hint');
+    this.confirmRoastBtn = q('#tea3d-confirm-roast-btn');
+    this.continueRoastBtn = q('#tea3d-continue-roast-btn');
 
-    this.finalePanelEl = sectionEl.querySelector('#tea3d-finale-panel');
-    this.finaleTitleEl = sectionEl.querySelector('#tea3d-finale-title');
-    this.finaleDotEl = sectionEl.querySelector('#tea3d-finale-dot');
-    this.finalePillEl = sectionEl.querySelector('#tea3d-finale-pill-text');
-    this.finaleDescEl = sectionEl.querySelector('#tea3d-finale-desc');
-    this.finaleRecommendEl = sectionEl.querySelector('#tea3d-finale-recommend');
-    this.finaleCtaEl = sectionEl.querySelector('#tea3d-finale-cta');
-    this.finaleReplayBtn = sectionEl.querySelector('#tea3d-finale-replay');
+    this.finalePanelEl = q('#tea3d-finale-panel');
+    this.finaleTitleEl = q('#tea3d-finale-title');
+    this.finaleDotEl = q('#tea3d-finale-dot');
+    this.finalePillEl = q('#tea3d-finale-pill-text');
+    this.finaleDescEl = q('#tea3d-finale-desc');
+    this.finaleRecommendEl = q('#tea3d-finale-recommend');
+    this.finaleCtaEl = q('#tea3d-finale-cta');
+    this.finaleReplayBtn = q('#tea3d-finale-replay');
 
-    this.knowledgeTitleEl = sectionEl.querySelector('#tea3d-k-title');
-    this.knowledgeBodyEl = sectionEl.querySelector('#tea3d-k-body');
-    this.knowledgeEffectEl = sectionEl.querySelector('#tea3d-k-effect');
-    this.prevStepBtn = sectionEl.querySelector('#tea3d-prev-btn');
-    this.nextStepBtn = sectionEl.querySelector('#tea3d-next-btn');
+    this.knowledgeTitleEl = q('#tea3d-k-title');
+    this.knowledgeBodyEl = q('#tea3d-k-body');
+    this.knowledgeEffectEl = q('#tea3d-k-effect');
+    this.prevStepBtn = q('#tea3d-prev-btn');
+    this.nextStepBtn = q('#tea3d-next-btn');
 
     // Sound Synthesizer Engine
     this.sound = new TeaSoundEngine();
@@ -1123,7 +1109,6 @@ class TeaCraftExperience {
     this.roastProgress = 0; // 0..100
     this.isHoldingHeat = false;
     this.overheatCooldown = 0;
-    this.charcoalCrackleTimer = 0;
 
     // Pointer Gesture State
     this.activePointerId = null;
@@ -1260,6 +1245,40 @@ class TeaCraftExperience {
     });
   }
 
+  addMesh(parent, geo, mat, { pos, rot, scale, cast = false, receive = false, outline = 0, userData } = {}) {
+    const mesh = new THREE.Mesh(geo, mat);
+    if (pos) mesh.position.set(...pos);
+    if (rot) mesh.rotation.set(...rot);
+    if (scale) {
+      if (typeof scale === 'number') mesh.scale.setScalar(scale);
+      else mesh.scale.set(...scale);
+    }
+    if (cast) mesh.castShadow = true;
+    if (receive) mesh.receiveShadow = true;
+    if (outline) addToonOutline(mesh, outline);
+    if (userData) mesh.userData = userData;
+    if (parent) parent.add(mesh);
+    return mesh;
+  }
+
+  buildCatchTray(radius, rimTube, pos) {
+    const tray = new THREE.Group();
+    tray.position.set(...pos);
+    this.addMesh(
+      tray,
+      new THREE.CylinderGeometry(radius, radius - 0.05, 0.06, 28),
+      this.toonMat(0xd9b37c, { map: this.bambooTex }),
+      { receive: true, outline: 1.03 }
+    );
+    this.addMesh(
+      tray,
+      new THREE.TorusGeometry(radius - 0.01, rimTube, 8, 28).rotateX(Math.PI / 2),
+      this.toonMat(0xede6d6),
+      { pos: [0, 0.05, 0] }
+    );
+    return tray;
+  }
+
   setupLightingAndBackdrops() {
     const hemi = new THREE.HemisphereLight(0xfbf6ed, 0x3b636b, 1.08);
     this.scene.add(hemi);
@@ -1312,13 +1331,14 @@ class TeaCraftExperience {
 
     this.cloudMeshes = [];
     const cloudMat = new THREE.MeshBasicMaterial({ color: 0xfbf6ed, transparent: true, opacity: 0.66 });
+    const cloudGeos = [0, 1, 2].map((j) => new THREE.SphereGeometry(0.65 - j * 0.12, 12, 10));
     for (let i = 0; i < 6; i++) {
       const puff = new THREE.Group();
       for (let j = 0; j < 3; j++) {
-        const s = new THREE.Mesh(new THREE.SphereGeometry(0.65 - j * 0.12, 12, 10), cloudMat);
-        s.scale.set(1.6, 0.55, 0.8);
-        s.position.set((j - 1) * 0.65, (j % 2) * 0.14, 0);
-        puff.add(s);
+        this.addMesh(puff, cloudGeos[j], cloudMat, {
+          pos: [(j - 1) * 0.65, (j % 2) * 0.14, 0],
+          scale: [1.6, 0.55, 0.8]
+        });
       }
       puff.position.set(-6 + i * 2.5, 2.8 + (i % 2) * 0.7, -7.2 - (i % 3) * 1.4);
       puff.userData.baseX = puff.position.x;
@@ -1453,12 +1473,12 @@ class TeaCraftExperience {
 
   buildAllStepScenes() {
     this.buildStep1Pluck();
-    this.buildStep2CanopyWither();
+    this.buildStep2Wither();
     this.buildStep3Shake();
-    this.buildStep3RotaryDrum();
-    this.buildStep4ClothRoll();
-    this.buildStep5Roast();
-    this.buildStep6Finale();
+    this.buildStep4Panfire();
+    this.buildStep5Roll();
+    this.buildStep6Roast();
+    this.buildStep7Finale();
   }
 
   /* -----------------------------------------------------------------------
@@ -1476,22 +1496,25 @@ class TeaCraftExperience {
     root.add(hillMesh);
 
     // Stepped background terraced tea-plantation rows receding up the misty hillside
+    const terraceGeos = [0, 1, 2].map((k) => {
+      const g = new THREE.IcosahedronGeometry(0.72 + k * 0.09, 1);
+      g.scale(1.55, 0.62, 0.95);
+      return g;
+    });
     const buildTerraceRow = (zPos, baseY, colorHex, width, count, seedOffset) => {
       const rowGroup = new THREE.Group();
       const rowMat = this.toonMat(colorHex);
       for (let i = 0; i < count; i++) {
         const u = count === 1 ? 0 : (i / (count - 1)) * 2 - 1;
-        const rGeo = new THREE.IcosahedronGeometry(0.72 + (i % 3) * 0.09, 1);
-        rGeo.scale(1.55, 0.62, 0.95);
-        const mound = new THREE.Mesh(rGeo, rowMat);
-        mound.position.set(
-          u * (width * 0.5),
-          baseY + Math.sin(u * 2.2 + seedOffset) * 0.14 + (i % 2) * 0.06,
-          zPos + Math.cos(u * 1.8 + seedOffset) * 0.22
-        );
-        mound.rotation.y = (i + seedOffset) * 0.7;
-        mound.receiveShadow = true;
-        rowGroup.add(mound);
+        this.addMesh(rowGroup, terraceGeos[i % 3], rowMat, {
+          pos: [
+            u * (width * 0.5),
+            baseY + Math.sin(u * 2.2 + seedOffset) * 0.14 + (i % 2) * 0.06,
+            zPos + Math.cos(u * 1.8 + seedOffset) * 0.22
+          ],
+          rot: [0, (i + seedOffset) * 0.7, 0],
+          receive: true
+        });
       }
       root.add(rowGroup);
     };
@@ -1541,6 +1564,7 @@ class TeaCraftExperience {
     const barkMat = this.toonMat(0x63452c);
     const branchMat = this.toonMat(0x6d4e33);
     const soilPatchMat = this.toonMat(0x5c4734);
+    const lobeUnitGeo = new THREE.IcosahedronGeometry(1, 1);
     const allLobeCenters = [];
 
     treeSpecs.forEach((tree, tIdx) => {
@@ -1629,15 +1653,14 @@ class TeaCraftExperience {
 
       // Multi-lobed rounded leafy crown per tree
       tree.lobes.forEach((lb, lIdx) => {
-        const lobeGeo = new THREE.IcosahedronGeometry(1, 1);
-        lobeGeo.scale(lb.rx * s, lb.ry * s, lb.rz * s);
-        const lobeMesh = new THREE.Mesh(lobeGeo, this.toonMat(lb.c));
-        lobeMesh.position.set(lb.dx * s, lb.dy * s, lb.dz * s);
-        lobeMesh.rotation.set(0.1 * lIdx, tIdx * 0.9 + lIdx * 1.1, 0.08 * (lIdx % 2 ? -1 : 1));
-        lobeMesh.castShadow = true;
-        lobeMesh.receiveShadow = true;
-        addToonOutline(lobeMesh, 1.03);
-        treeGroup.add(lobeMesh);
+        this.addMesh(treeGroup, lobeUnitGeo, this.toonMat(lb.c), {
+          pos: [lb.dx * s, lb.dy * s, lb.dz * s],
+          rot: [0.1 * lIdx, tIdx * 0.9 + lIdx * 1.1, 0.08 * (lIdx % 2 ? -1 : 1)],
+          scale: [lb.rx * s, lb.ry * s, lb.rz * s],
+          cast: true,
+          receive: true,
+          outline: 1.03
+        });
 
         allLobeCenters.push({
           cx: tree.x + lb.dx * s,
@@ -1713,11 +1736,7 @@ class TeaCraftExperience {
       new THREE.Vector2(0.50, 0.0),
       new THREE.Vector2(0.39, -0.42)
     ];
-    const basketMat = new THREE.MeshToonMaterial({
-      color: 0xdab27c,
-      map: this.bambooTex,
-      gradientMap: this.gradientMap
-    });
+    const basketMat = this.toonMat(0xdab27c, { map: this.bambooTex });
     const basketBody = new THREE.Mesh(new THREE.LatheGeometry(basketPoints, 22), basketMat);
     basketBody.castShadow = true;
     addToonOutline(basketBody, 1.04);
@@ -1792,7 +1811,6 @@ class TeaCraftExperience {
         originPos: pos.clone(),
         baseScale: 1.12,
         picked: false,
-        flying: false,
         flyT: 0
       };
       shoot.hitMesh.userData = { parentShoot: shoot.group, type: 'bud' };
@@ -1829,7 +1847,7 @@ class TeaCraftExperience {
   /* -----------------------------------------------------------------------
      STEP 2 SCENE: 02 遮雨棚日光萎凋 — 水泥萎凋場 + 防雨黑網棚 + 貼地白底藍邊帆布
      ----------------------------------------------------------------------- */
-  buildStep2CanopyWither() {
+  buildStep2Wither() {
     const root = new THREE.Group();
 
     // Concrete withering courtyard slab (水泥萎凋場地板)
@@ -1917,10 +1935,8 @@ class TeaCraftExperience {
     tarpGeo.rotateX(-Math.PI / 2);
     const tarpBasePos = new Float32Array(tarpGeo.attributes.position.array);
 
-    const tarpMat = new THREE.MeshToonMaterial({
+    const tarpMat = this.toonMat(0xf1f4f2, {
       map: this.tarpTex,
-      color: 0xf1f4f2,
-      gradientMap: this.gradientMap,
       side: THREE.DoubleSide
     });
     const tarpMesh = new THREE.Mesh(tarpGeo, tarpMat);
@@ -2005,7 +2021,6 @@ class TeaCraftExperience {
       tarpD,
       leftBarGroup,
       rightBarGroup,
-      ropes: [],
       canopyLeaves,
       aromaParticles
     };
@@ -2033,25 +2048,21 @@ class TeaCraftExperience {
     const rackMetalMat = this.toonMat(0x63757e);
     const rackRimMat = this.toonMat(0xd5b07a);
     const rackLeafMat = this.toonMat(0x4b7c3c);
+    const rackPostGeo = new THREE.CylinderGeometry(0.032, 0.032, 3.25, 8);
+    const shelfTrayGeo = new THREE.CylinderGeometry(0.72, 0.68, 0.09, 20);
+    const shelfBedGeo = new THREE.CylinderGeometry(0.66, 0.66, 0.04, 18);
     [-2.75, 2.75].forEach((rx) => {
       const rack = new THREE.Group();
       rack.position.set(rx, 0, -2.55);
       [-0.65, 0.65].forEach((px) => {
         [-0.5, 0.5].forEach((pz) => {
-          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 3.25, 8), rackMetalMat);
-          post.position.set(px, 1.62, pz);
-          rack.add(post);
+          this.addMesh(rack, rackPostGeo, rackMetalMat, { pos: [px, 1.62, pz] });
         });
       });
       for (let tier = 0; tier < 6; tier++) {
         const ty = 0.45 + tier * 0.48;
-        const shelfTray = new THREE.Mesh(new THREE.CylinderGeometry(0.72, 0.68, 0.09, 20), rackRimMat);
-        shelfTray.position.set(0, ty, 0);
-        addToonOutline(shelfTray, 1.03);
-        rack.add(shelfTray);
-        const shelfBed = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.04, 18), rackLeafMat);
-        shelfBed.position.set(0, ty + 0.04, 0);
-        rack.add(shelfBed);
+        this.addMesh(rack, shelfTrayGeo, rackRimMat, { pos: [0, ty, 0], outline: 1.03 });
+        this.addMesh(rack, shelfBedGeo, rackLeafMat, { pos: [0, ty + 0.04, 0] });
       }
       root.add(rack);
     });
@@ -2072,27 +2083,21 @@ class TeaCraftExperience {
 
     // Twin dark-steel A-frame stands supporting horizontal bamboo cage axle
     const standMat = this.toonMat(0x3a4c55);
+    const standBaseGeo = new THREE.BoxGeometry(0.22, 0.14, 1.55);
+    const standLegGeo = new THREE.BoxGeometry(0.11, 1.25, 0.11);
+    const bearingGeo = new THREE.CylinderGeometry(0.12, 0.12, 0.18, 14).rotateZ(Math.PI / 2);
+    const bearingMat = this.toonMat(0xc8834b);
     [-1.48, 1.48].forEach((sx) => {
-      const base = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.14, 1.55), standMat);
-      base.position.set(sx, 0.09, 0.05);
-      addToonOutline(base, 1.03);
-      root.add(base);
-
+      this.addMesh(root, standBaseGeo, standMat, { pos: [sx, 0.09, 0.05], outline: 1.03 });
       [-0.45, 0.45].forEach((lz) => {
-        const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.25, 0.11), standMat);
-        leg.position.set(sx, 0.68, 0.05 + lz * 0.55);
-        leg.rotation.x = lz > 0 ? -0.32 : 0.32;
-        leg.castShadow = true;
-        addToonOutline(leg, 1.04);
-        root.add(leg);
+        this.addMesh(root, standLegGeo, standMat, {
+          pos: [sx, 0.68, 0.05 + lz * 0.55],
+          rot: [lz > 0 ? -0.32 : 0.32, 0, 0],
+          cast: true,
+          outline: 1.04
+        });
       });
-
-      const bearing = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.12, 0.12, 0.18, 14).rotateZ(Math.PI / 2),
-        this.toonMat(0xc8834b)
-      );
-      bearing.position.set(sx, 1.28, 0.05);
-      root.add(bearing);
+      this.addMesh(root, bearingGeo, bearingMat, { pos: [sx, 1.28, 0.05] });
     });
 
     // Side factory-green electric motor driving the cage slowly
@@ -2123,10 +2128,8 @@ class TeaCraftExperience {
     bambooDrumGroup.add(axle);
 
     // Translucent woven bamboo mesh shell so inner tumbling leaves are unmistakably visible
-    const meshShellMat = new THREE.MeshToonMaterial({
+    const meshShellMat = this.toonMat(0xd9b37c, {
       map: this.bambooTex,
-      color: 0xd9b37c,
-      gradientMap: this.gradientMap,
       transparent: true,
       opacity: 0.24,
       side: THREE.DoubleSide
@@ -2138,40 +2141,28 @@ class TeaCraftExperience {
     bambooDrumGroup.add(meshShell);
 
     // 16 spaced bamboo longitudinal ribs/slats forming the iconic open woven cage
-    const slatMat = new THREE.MeshToonMaterial({
-      map: this.bambooTex,
-      color: 0xd8ae73,
-      gradientMap: this.gradientMap
-    });
+    const slatMat = this.toonMat(0xd8ae73, { map: this.bambooTex });
+    const slatGeo = new THREE.BoxGeometry(cageLength, 0.045, 0.105);
     for (let s = 0; s < 16; s++) {
       const a = (s / 16) * Math.PI * 2;
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(cageLength, 0.045, 0.105), slatMat);
-      slat.position.set(0, Math.cos(a) * cageRadius, Math.sin(a) * cageRadius);
-      slat.rotation.x = a;
-      slat.castShadow = true;
-      addToonOutline(slat, 1.03);
-      bambooDrumGroup.add(slat);
+      this.addMesh(bambooDrumGroup, slatGeo, slatMat, {
+        pos: [0, Math.cos(a) * cageRadius, Math.sin(a) * cageRadius],
+        rot: [a, 0, 0],
+        cast: true,
+        outline: 1.03
+      });
     }
 
     // 4 solid bamboo hoop rings + twin woven end-caps with spokes
     const hoopMat = this.toonMat(0x9e6a35);
+    const hoopGeo = new THREE.TorusGeometry(cageRadius + 0.025, 0.048, 8, 32).rotateY(Math.PI / 2);
     [-1.28, -0.44, 0.44, 1.28].forEach((hx) => {
-      const hoop = new THREE.Mesh(
-        new THREE.TorusGeometry(cageRadius + 0.025, 0.048, 8, 32).rotateY(Math.PI / 2),
-        hoopMat
-      );
-      hoop.position.x = hx;
-      addToonOutline(hoop, 1.03);
-      bambooDrumGroup.add(hoop);
+      this.addMesh(bambooDrumGroup, hoopGeo, hoopMat, { pos: [hx, 0, 0], outline: 1.03 });
     });
+    const endDiscGeo = new THREE.CylinderGeometry(cageRadius, cageRadius, 0.05, 24).rotateZ(Math.PI / 2);
+    const endDiscMat = this.toonMat(0xc89a60, { map: this.bambooTex });
     [-1.28, 1.28].forEach((ex) => {
-      const endDisc = new THREE.Mesh(
-        new THREE.CylinderGeometry(cageRadius, cageRadius, 0.05, 24).rotateZ(Math.PI / 2),
-        new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xc89a60, gradientMap: this.gradientMap })
-      );
-      endDisc.position.x = ex;
-      addToonOutline(endDisc, 1.02);
-      bambooDrumGroup.add(endDisc);
+      this.addMesh(bambooDrumGroup, endDiscGeo, endDiscMat, { pos: [ex, 0, 0], outline: 1.02 });
     });
 
     // Hinged loading hatch trim frame visible on front slope of the bamboo cage
@@ -2212,7 +2203,6 @@ class TeaCraftExperience {
         fallZ: bz,
         fallVy: 0,
         fallVz: 0,
-        stagger: (i % 8) * 0.04,
         isSubtleWarm: i % 4 === 0,
         mat
       };
@@ -2260,7 +2250,7 @@ class TeaCraftExperience {
   /* -----------------------------------------------------------------------
      STEP 4 SCENE: 04 殺菁 — 台灣茶廠斜傾式不鏽鋼滾筒殺菁機 + 溫控電箱 + 接茶大笳藶
      ----------------------------------------------------------------------- */
-  buildStep3RotaryDrum() {
+  buildStep4Panfire() {
     const root = new THREE.Group();
 
     // Heavy industrial cast-iron base & roller stand on workshop floor
@@ -2293,21 +2283,7 @@ class TeaCraftExperience {
     root.add(ledStrip);
 
     // Large round woven bamboo catching tray (大笳藶) on floor in front of tilted drum mouth (EMPTY at start!)
-    const catchTray = new THREE.Group();
-    catchTray.position.set(-0.55, 0.08, 2.20);
-    const catchBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.95, 0.90, 0.06, 28),
-      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xd9b37c, gradientMap: this.gradientMap })
-    );
-    catchBase.receiveShadow = true;
-    addToonOutline(catchBase, 1.03);
-    catchTray.add(catchBase);
-    const catchRim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.94, 0.055, 8, 28).rotateX(Math.PI / 2),
-      this.toonMat(0xede6d6)
-    );
-    catchRim.position.y = 0.05;
-    catchTray.add(catchRim);
+    const catchTray = this.buildCatchTray(0.95, 0.055, [-0.55, 0.08, 2.20]);
 
     // Heaped 3D mound of fixed jade-green tea leaves (hidden initially, grows as drum pours out!)
     const catchPileGroup = new THREE.Group();
@@ -2356,17 +2332,12 @@ class TeaCraftExperience {
     machinePivot.rotation.set(-0.46, -0.42, 0);
 
     // 4 rubber/steel drive rollers supporting bottom of cylinder
+    const wheelGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.34, 14).rotateX(Math.PI / 2);
+    const wheelMat = this.toonMat(0x1f282e);
+    const bracketGeo = new THREE.BoxGeometry(0.24, 0.44, 0.22);
     [[-0.82, -0.78], [0.82, -0.78], [-0.82, 0.78], [0.82, 0.78]].forEach(([rx, rz]) => {
-      const wheel = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.18, 0.18, 0.34, 14).rotateX(Math.PI / 2),
-        this.toonMat(0x1f282e)
-      );
-      wheel.position.set(rx, -1.16, rz);
-      machinePivot.add(wheel);
-
-      const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.44, 0.22), standMat);
-      bracket.position.set(rx, -1.34, rz);
-      machinePivot.add(bracket);
+      this.addMesh(machinePivot, wheelGeo, wheelMat, { pos: [rx, -1.16, rz] });
+      this.addMesh(machinePivot, bracketGeo, standMat, { pos: [rx, -1.34, rz] });
     });
 
     // Bottom gas burner manifold positioned cleanly BELOW outer cylinder wall (-1.12)
@@ -2399,10 +2370,8 @@ class TeaCraftExperience {
     const drumGeo = new THREE.LatheGeometry(drumPoints, 32);
     drumGeo.rotateX(Math.PI / 2); // Align lathe Y axis -> local Z axis (mouth opens at +Z!)
 
-    const drumOuterMat = new THREE.MeshToonMaterial({
-      color: 0xc5d0d4,
+    const drumOuterMat = this.toonMat(0xc5d0d4, {
       map: this.steelTex,
-      gradientMap: this.gradientMap,
       side: THREE.DoubleSide
     });
     const drumShell = new THREE.Mesh(drumGeo, drumOuterMat);
@@ -2471,8 +2440,6 @@ class TeaCraftExperience {
         fallY: 0.4 - Math.random() * 0.8,
         fallVx: (Math.random() - 0.5) * 0.35,
         fallVy: -0.25,
-        spinX: Math.random() * 6,
-        spinY: Math.random() * 6,
         mat: lMat
       };
       addToonOutline(leaf, 1.05);
@@ -2541,7 +2508,7 @@ class TeaCraftExperience {
   /* -----------------------------------------------------------------------
      STEP 4 SCENE: 04 布球團揉 — 平揉包布球機 + 右側竹箕解塊茶樣對照
      ----------------------------------------------------------------------- */
-  buildStep4ClothRoll() {
+  buildStep5Roll() {
     const root = new THREE.Group();
 
     // Left: Taiwanese Cloth-Ball Flat Kneading Machine (平揉機)
@@ -2569,56 +2536,35 @@ class TeaCraftExperience {
 
     // 14 raised radial kneading ribs on the tray surface
     const ribMat = this.toonMat(0x8e592b);
+    const ribGeo = new THREE.BoxGeometry(0.055, 0.05, 1.15);
     for (let r = 0; r < 14; r++) {
       const a = (r / 14) * Math.PI * 2;
-      const rib = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.05, 1.15), ribMat);
-      rib.position.set(Math.sin(a) * 0.72, 0.82, Math.cos(a) * 0.72);
-      rib.rotation.y = a;
-      machineGroup.add(rib);
+      this.addMesh(machineGroup, ribGeo, ribMat, {
+        pos: [Math.sin(a) * 0.72, 0.82, Math.cos(a) * 0.72],
+        rot: [0, a, 0]
+      });
     }
 
     // Four-post classic Taiwanese factory-green steel gantry frame (matching 513390.jpg)
     const greenSteelMat = this.toonMat(0x2f7d58);
+    const gantryPostGeo = new THREE.BoxGeometry(0.14, 2.38, 0.14);
+    const railXGeo = new THREE.BoxGeometry(2.68, 0.16, 0.14);
+    const railZGeo = new THREE.BoxGeometry(0.14, 0.16, 2.68);
     [[-1.26, -1.26], [1.26, -1.26], [-1.26, 1.26], [1.26, 1.26]].forEach(([px, pz]) => {
-      const col = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.38, 0.14), greenSteelMat);
-      col.position.set(px, 1.24, pz);
-      col.castShadow = true;
-      addToonOutline(col, 1.03);
-      machineGroup.add(col);
+      this.addMesh(machineGroup, gantryPostGeo, greenSteelMat, { pos: [px, 1.24, pz], cast: true, outline: 1.03 });
     });
-    [-1.26, 1.26].forEach((bz) => {
-      const railX = new THREE.Mesh(new THREE.BoxGeometry(2.68, 0.16, 0.14), greenSteelMat);
-      railX.position.set(0, 2.42, bz);
-      addToonOutline(railX, 1.025);
-      machineGroup.add(railX);
+    [-1.26, 1.26].forEach((b) => {
+      this.addMesh(machineGroup, railXGeo, greenSteelMat, { pos: [0, 2.42, b], outline: 1.025 });
+      this.addMesh(machineGroup, railZGeo, greenSteelMat, { pos: [b, 2.42, 0], outline: 1.025 });
     });
-    [-1.26, 1.26].forEach((bx) => {
-      const railZ = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 2.68), greenSteelMat);
-      railZ.position.set(bx, 2.42, 0);
-      addToonOutline(railZ, 1.025);
-      machineGroup.add(railZ);
-    });
-    const centerBridge = new THREE.Mesh(new THREE.BoxGeometry(2.62, 0.18, 0.28), greenSteelMat);
-    centerBridge.position.set(0, 2.42, 0);
-    addToonOutline(centerBridge, 1.025);
-    machineGroup.add(centerBridge);
+    this.addMesh(machineGroup, new THREE.BoxGeometry(2.62, 0.18, 0.28), greenSteelMat, { pos: [0, 2.42, 0], outline: 1.025 });
 
     // Top motor gearbox housing + front-right button control box
-    const motorCap = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.32, 0.36, 14), this.toonMat(0x475a64));
-    motorCap.position.set(0, 2.68, 0);
-    addToonOutline(motorCap, 1.04);
-    machineGroup.add(motorCap);
-
-    const switchBox = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.38, 0.16), this.toonMat(0xd5dbde));
-    switchBox.position.set(1.26, 1.56, 1.38);
-    addToonOutline(switchBox, 1.05);
-    machineGroup.add(switchBox);
-    const btnGreen = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x2ea043 }));
-    btnGreen.position.set(1.26, 1.62, 1.47);
-    machineGroup.add(btnGreen);
-    const btnRed = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xd03b31 }));
-    btnRed.position.set(1.26, 1.50, 1.47);
-    machineGroup.add(btnRed);
+    this.addMesh(machineGroup, new THREE.CylinderGeometry(0.28, 0.32, 0.36, 14), this.toonMat(0x475a64), { pos: [0, 2.68, 0], outline: 1.04 });
+    this.addMesh(machineGroup, new THREE.BoxGeometry(0.26, 0.38, 0.16), this.toonMat(0xd5dbde), { pos: [1.26, 1.56, 1.38], outline: 1.05 });
+    const btnGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.04, 10).rotateX(Math.PI / 2);
+    this.addMesh(machineGroup, btnGeo, new THREE.MeshBasicMaterial({ color: 0x2ea043 }), { pos: [1.26, 1.62, 1.47] });
+    this.addMesh(machineGroup, btnGeo, new THREE.MeshBasicMaterial({ color: 0xd03b31 }), { pos: [1.26, 1.50, 1.47] });
 
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.65, 12), this.toonMat(0xb6c2c8));
     shaft.position.set(0, 2.18, 0);
@@ -2676,7 +2622,7 @@ class TeaCraftExperience {
 
     const scoopDish = new THREE.Mesh(
       new THREE.CylinderGeometry(0.95, 0.85, 0.14, 24),
-      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xdfb984, gradientMap: this.gradientMap })
+      this.toonMat(0xdfb984, { map: this.bambooTex })
     );
     scoopDish.receiveShadow = true;
     addToonOutline(scoopDish, 1.03);
@@ -2715,16 +2661,12 @@ class TeaCraftExperience {
   /* -----------------------------------------------------------------------
      STEP 6 SCENE: 06 乾燥 — 台灣茶廠甲種不鏽鋼履帶式熱風乾燥機（matching 513382.jpg）
      ----------------------------------------------------------------------- */
-  buildStep5Roast() {
+  buildStep6Roast() {
     const root = new THREE.Group();
     const dryerBody = new THREE.Group();
 
     const factoryGreen = this.toonMat(0x2f7d58);
-    const steelMat = new THREE.MeshToonMaterial({
-      color: 0xc8d2d6,
-      map: this.steelTex,
-      gradientMap: this.gradientMap
-    });
+    const steelMat = this.toonMat(0xc8d2d6, { map: this.steelTex });
     const darkSteel = this.toonMat(0x41535c);
 
     // Main insulated hot-air drying chamber housing
@@ -2739,11 +2681,9 @@ class TeaCraftExperience {
     baseSkid.position.set(0, 0.08, -0.72);
     dryerBody.add(baseSkid);
 
+    const sidePanelGeo = new THREE.BoxGeometry(0.06, 1.38, 1.56);
     [-1.40, 1.40].forEach((sx) => {
-      const panel = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.38, 1.56), steelMat);
-      panel.position.set(sx, 0.98, -0.72);
-      addToonOutline(panel, 1.03);
-      dryerBody.add(panel);
+      this.addMesh(dryerBody, sidePanelGeo, steelMat, { pos: [sx, 0.98, -0.72], outline: 1.03 });
     });
     const throat = new THREE.Mesh(new THREE.BoxGeometry(2.08, 0.42, 0.16), this.toonMat(0x202b30));
     throat.position.set(0, 1.18, 0.22);
@@ -2790,18 +2730,11 @@ class TeaCraftExperience {
     addToonOutline(deckPlate, 1.025);
     conveyorGroup.add(deckPlate);
 
-    [-1.04, 1.04].forEach((rx) => {
-      const rail = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.24, 1.68), steelMat);
-      rail.position.set(rx, 0.10, 0);
-      addToonOutline(rail, 1.03);
-      conveyorGroup.add(rail);
-    });
-
-    [-0.96, 0.96].forEach((lx) => {
-      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.92, 0.11), darkSteel);
-      leg.position.set(lx, -0.48, 0.65);
-      leg.castShadow = true;
-      conveyorGroup.add(leg);
+    const railGeo = new THREE.BoxGeometry(0.09, 0.24, 1.68);
+    const legGeo = new THREE.BoxGeometry(0.11, 0.92, 0.11);
+    [-1, 1].forEach((dir) => {
+      this.addMesh(conveyorGroup, railGeo, steelMat, { pos: [dir * 1.04, 0.10, 0], outline: 1.03 });
+      this.addMesh(conveyorGroup, legGeo, darkSteel, { pos: [dir * 0.96, -0.48, 0.65], cast: true });
     });
 
     const roller = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 2.06, 14).rotateZ(Math.PI / 2), darkSteel);
@@ -2811,13 +2744,13 @@ class TeaCraftExperience {
     // 10 animated metallic conveyor mesh slats scrolling into the dryer throat
     const beltSlats = [];
     const slatMat = this.toonMat(0x6e7f88);
+    const slatGeo = new THREE.BoxGeometry(1.94, 0.025, 0.055);
     for (let s = 0; s < 10; s++) {
       const zLocal = -0.72 + (s / 10) * 1.48;
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.025, 0.055), slatMat);
-      slat.position.set(0, 0.062, zLocal);
-      slat.userData = { zLocal };
-      conveyorGroup.add(slat);
-      beltSlats.push(slat);
+      beltSlats.push(this.addMesh(conveyorGroup, slatGeo, slatMat, {
+        pos: [0, 0.062, zLocal],
+        userData: { zLocal }
+      }));
     }
 
     // 72 fresh damp rolled Oolong tea pellets traveling smoothly into the dryer throat
@@ -2827,15 +2760,13 @@ class TeaCraftExperience {
     for (let i = 0; i < 72; i++) {
       const px = -0.82 + ((i * 0.6180339887) % 1) * 1.64;
       const pz = -0.68 + ((i / 72)) * 1.42;
-      const pMat = this.toonMat(freshIncomingColors[i % freshIncomingColors.length]);
-      const pMesh = new THREE.Mesh(pelletGeo, pMat);
-      pMesh.scale.set(1.12, 0.72, 0.96);
-      pMesh.position.set(px, 0.115 + (i % 2) * 0.02, pz);
-      pMesh.rotation.y = i * 1.7;
-      pMesh.userData = { mat: pMat, baseX: px, zLocal: pz };
-      addToonOutline(pMesh, 1.05);
-      roastPellets.push(pMesh);
-      conveyorGroup.add(pMesh);
+      roastPellets.push(this.addMesh(conveyorGroup, pelletGeo, this.toonMat(freshIncomingColors[i % freshIncomingColors.length]), {
+        pos: [px, 0.115 + (i % 2) * 0.02, pz],
+        rot: [0, i * 1.7, 0],
+        scale: [1.12, 0.72, 0.96],
+        outline: 1.05,
+        userData: { zLocal: pz }
+      }));
     }
 
     dryerBody.add(conveyorGroup);
@@ -2854,11 +2785,9 @@ class TeaCraftExperience {
     addToonOutline(chuteBottom, 1.03);
     chuteGroup.add(chuteBottom);
 
+    const chuteRailGeo = new THREE.BoxGeometry(0.98, 0.14, 0.05);
     [-0.26, 0.26].forEach((cz) => {
-      const sideRail = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.14, 0.05), steelMat);
-      sideRail.position.set(0, 0.07, cz);
-      addToonOutline(sideRail, 1.03);
-      chuteGroup.add(sideRail);
+      this.addMesh(chuteGroup, chuteRailGeo, steelMat, { pos: [0, 0.07, cz], outline: 1.03 });
     });
     dryerBody.add(chuteGroup);
 
@@ -2869,22 +2798,7 @@ class TeaCraftExperience {
     root.add(dryerBody);
 
     // Floor woven bamboo catching tray (大笳藶) on left side of dryer (clearly outside baseSkid)
-    const dryerCatchTray = new THREE.Group();
-    dryerCatchTray.position.set(-2.52, 0.08, -0.34);
-    const dTrayBase = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.86, 0.81, 0.06, 28),
-      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xd9b37c, gradientMap: this.gradientMap })
-    );
-    dTrayBase.receiveShadow = true;
-    addToonOutline(dTrayBase, 1.03);
-    dryerCatchTray.add(dTrayBase);
-
-    const dTrayRim = new THREE.Mesh(
-      new THREE.TorusGeometry(0.85, 0.05, 8, 28).rotateX(Math.PI / 2),
-      this.toonMat(0xede6d6)
-    );
-    dTrayRim.position.y = 0.05;
-    dryerCatchTray.add(dTrayRim);
+    const dryerCatchTray = this.buildCatchTray(0.86, 0.05, [-2.52, 0.08, -0.34]);
 
     // Dried Oolong mound accumulating inside 大笳藶 as drying progresses
     const driedPileMat = this.toonMat(0x3e5235);
@@ -2956,8 +2870,8 @@ class TeaCraftExperience {
     this.scene.add(root);
     this.stepObjects.roast = {
       root,
-      basketMesh: dryerBody,
-      emberDiscMat: heaterLampMat,
+      dryerBody,
+      heaterLampMat,
       beltSlats,
       roastPellets,
       vaporParticles,
@@ -2971,7 +2885,7 @@ class TeaCraftExperience {
   /* -----------------------------------------------------------------------
      STEP 7 SCENE: 07 品茗完成 — 台灣茶席（茶盤 + 茶壺 + 白瓷品茗杯 + 賞茶則）
      ----------------------------------------------------------------------- */
-  buildStep6Finale() {
+  buildStep7Finale() {
     const root = new THREE.Group();
     const trayAssembly = new THREE.Group();
     trayAssembly.position.set(-0.72, 0, 0.05);
@@ -2983,10 +2897,10 @@ class TeaCraftExperience {
     addToonOutline(trayBase, 1.02);
     trayAssembly.add(trayBase);
 
+    const slatGeo = new THREE.BoxGeometry(3.62, 0.04, 0.16);
+    const slatMat = this.toonMat(0x5e412c);
     for (let s = -4; s <= 4; s++) {
-      const slat = new THREE.Mesh(new THREE.BoxGeometry(3.62, 0.04, 0.16), this.toonMat(0x5e412c));
-      slat.position.set(0, 0.24, s * 0.22);
-      trayAssembly.add(slat);
+      this.addMesh(trayAssembly, slatGeo, slatMat, { pos: [0, 0.24, s * 0.22] });
     }
 
     // Classic Clay Teapot (茶壺) at back-left
@@ -3064,7 +2978,7 @@ class TeaCraftExperience {
     teaPickTray.rotation.set(0.14, -0.32, 0);
     const scoopDish = new THREE.Mesh(
       new THREE.CylinderGeometry(0.42, 0.38, 0.10, 18),
-      new THREE.MeshToonMaterial({ map: this.bambooTex, color: 0xdab27c, gradientMap: this.gradientMap })
+      this.toonMat(0xdab27c, { map: this.bambooTex })
     );
     scoopDish.scale.set(1.20, 1, 0.78);
     addToonOutline(scoopDish, 1.04);
@@ -3121,8 +3035,7 @@ class TeaCraftExperience {
 
   switchSceneGroup(idx) {
     if (!this.initialized) return;
-    const ids = ['pluck', 'wither', 'shake', 'panfire', 'roll', 'roast', 'finale'];
-    const targetId = ids[idx];
+    const targetId = STEP_IDS[idx];
 
     Object.entries(this.stepObjects).forEach(([key, obj]) => {
       if (obj && obj.root) {
@@ -3313,7 +3226,6 @@ class TeaCraftExperience {
   collectSingleBud(shoot) {
     if (!shoot || shoot.userData.picked) return;
     shoot.userData.picked = true;
-    shoot.userData.flying = true;
     shoot.userData.flyT = 0;
     this.stepObjects.pluck.flyingBuds.push(shoot);
 
@@ -3732,7 +3644,6 @@ class TeaCraftExperience {
       this.stepObjects.pluck.harvestedInBasket.forEach((h) => { h.visible = false; });
       this.stepObjects.pluck.buds.forEach((b) => {
         b.userData.picked = false;
-        b.userData.flying = false;
         b.position.copy(b.userData.originPos);
         b.scale.setScalar(b.userData.baseScale || 1);
         b.rotation.set(0, b.userData.index * 0.85, 0);
@@ -4067,12 +3978,13 @@ class TeaCraftExperience {
         }
       });
 
-      const targetPos = basket.position.clone().add(new THREE.Vector3(0, 0.48, 0));
+      _tmpVec.copy(basket.position);
+      _tmpVec.y += 0.48;
       for (let i = flyingBuds.length - 1; i >= 0; i--) {
         const fb = flyingBuds[i];
         fb.userData.flyT = Math.min(1, fb.userData.flyT + dt * 2.2);
         const t = fb.userData.flyT;
-        fb.position.lerpVectors(fb.userData.originPos, targetPos, t);
+        fb.position.lerpVectors(fb.userData.originPos, _tmpVec, t);
         fb.position.y += Math.sin(t * Math.PI) * 1.35;
         fb.rotation.x += dt * 7;
         fb.scale.setScalar(1 - t * 0.6);
@@ -4129,8 +4041,6 @@ class TeaCraftExperience {
 
       // Leaves lose water & soften from bright green to wilted jade (no red margin yet)
       const progressRatio = this.witherProgress / 100;
-      const freshGreen = new THREE.Color(0x7fd452);
-      const wiltedJade = new THREE.Color(0x4b8740);
 
       canopyLeaves.forEach((leaf) => {
         const lx = leaf.userData.baseX + swingX;
@@ -4139,7 +4049,7 @@ class TeaCraftExperience {
         leaf.position.set(lx, clothY + 0.03 + hop, leaf.userData.baseZ);
         leaf.rotation.x = 0.08 + hop * 2.4;
         leaf.rotation.y = leaf.userData.baseYaw + Math.sin(this.witherWavePhase + leaf.userData.phase) * this.witherWaveEnergy * 0.6;
-        leaf.userData.mat.color.copy(freshGreen).lerp(wiltedJade, progressRatio * 0.9);
+        leaf.userData.mat.color.copy(ANIM_COLORS.witherFresh).lerp(ANIM_COLORS.witherWilted, progressRatio * 0.9);
       });
 
       const mistOpacity = 0.12 + this.witherWaveEnergy * 0.34;
@@ -4187,9 +4097,6 @@ class TeaCraftExperience {
       }
 
       const progressRatio = this.shakeProgress / 100;
-      const freshGreen = new THREE.Color(0x6fc44a);
-      const oliveEmerald = new THREE.Color(0x467e3d);
-      const subtleWarm = new THREE.Color(0x82653b);
 
       shakeLeaves.forEach((leaf) => {
         const d = leaf.userData;
@@ -4226,8 +4133,8 @@ class TeaCraftExperience {
           );
         }
 
-        const targetCol = d.isSubtleWarm ? subtleWarm : oliveEmerald;
-        d.mat.color.copy(freshGreen).lerp(targetCol, progressRatio * 0.85);
+        const targetCol = d.isSubtleWarm ? ANIM_COLORS.shakeWarm : ANIM_COLORS.shakeOlive;
+        d.mat.color.copy(ANIM_COLORS.shakeFresh).lerp(targetCol, progressRatio * 0.85);
       });
 
       const restGlow = this.shakeRestTimer > 0 && this.shakeTossAnim < 0.45 ? 0.72 : 0.22;
@@ -4284,17 +4191,16 @@ class TeaCraftExperience {
           leaf.visible = idx >= hideCount;
         });
 
-        const mouthPos = new THREE.Vector3();
-        mouthAnchor.getWorldPosition(mouthPos);
+        mouthAnchor.getWorldPosition(_tmpVec);
         if (this.panfireDischarging) {
           dischargeLeaves.forEach((dl) => {
             const d = dl.userData;
             const localT = (dp - d.delay) / d.duration;
             if (localT >= 0 && localT <= 1) {
               dl.visible = true;
-              const startX = mouthPos.x + d.sx;
-              const startY = mouthPos.y + d.sy;
-              const startZ = mouthPos.z + d.sz;
+              const startX = _tmpVec.x + d.sx;
+              const startY = _tmpVec.y + d.sy;
+              const startZ = _tmpVec.z + d.sz;
               const endX = catchTray.position.x + d.tx;
               const endY = catchTray.position.y + 0.16;
               const endZ = catchTray.position.z + d.tz;
@@ -4352,12 +4258,10 @@ class TeaCraftExperience {
         f.mesh.scale.y = 0.7 + (this.panfireTemp / 100) * 0.8 + Math.sin(elapsed * 18 + f.idx) * 0.14;
       });
 
-      const freshGreen = new THREE.Color(0x63bd49);
-      const jadeFixed = new THREE.Color(0x367d40);
       const fixRatio = this.panfireProgress / 100;
 
       drumLeaves.forEach((leaf) => {
-        leaf.userData.mat.color.copy(freshGreen).lerp(jadeFixed, fixRatio);
+        leaf.userData.mat.color.copy(ANIM_COLORS.panfireFresh).lerp(ANIM_COLORS.panfireJade, fixRatio);
 
         if (leaf.userData.mode === 'ride') {
           // Carried upward along inner rotating cylinder wall until release angle
@@ -4401,7 +4305,7 @@ class TeaCraftExperience {
           sp.position.y = -0.25;
           sp.position.z = 1.25 + Math.random() * 0.45;
         }
-        sp.userData.mat.color.copy(new THREE.Color(0xc5e4cc)).lerp(new THREE.Color(0xf4d47e), fixRatio);
+        sp.userData.mat.color.copy(ANIM_COLORS.steamRaw).lerp(ANIM_COLORS.steamCooked, fixRatio);
         sp.userData.mat.opacity = 0.48 * (1 - fixRatio * 0.42);
       });
 
@@ -4422,14 +4326,12 @@ class TeaCraftExperience {
       const pulse = this.isDragging ? Math.sin(elapsed * 9) * 0.045 : 0;
       mainBag.scale.set(1.12 + pulse, 0.72 - pulse * 0.6, 1.12 + pulse);
 
-      const stripColor = new THREE.Color(0x52a349);
-      const pelletColor = new THREE.Color(0x234c2f);
       samplePellets.forEach((item) => {
         const sx = THREE.MathUtils.lerp(1.75, 0.88, p);
         const sy = THREE.MathUtils.lerp(0.28, 0.74, p);
         const sz = THREE.MathUtils.lerp(0.58, 0.88, p);
         item.scale.set(sx, sy, sz);
-        item.userData.mat.color.copy(stripColor).lerp(pelletColor, p);
+        item.userData.mat.color.copy(ANIM_COLORS.rollStrip).lerp(ANIM_COLORS.rollPellet, p);
       });
 
       this.sound.updateContinuous('roll', { kneadEnergy: this.rollSpinEnergy });
@@ -4467,8 +4369,8 @@ class TeaCraftExperience {
       this.sound.updateContinuous('roast', { isHoldingHeat: this.isHoldingHeat });
 
       const {
-        basketMesh,
-        emberDiscMat,
+        dryerBody,
+        heaterLampMat,
         beltSlats,
         roastPellets,
         vaporParticles,
@@ -4480,14 +4382,14 @@ class TeaCraftExperience {
       const p = this.roastProgress / 100;
       this.emberLight.intensity = (this.isHoldingHeat ? 2.0 : 0.7) + p * 0.8;
       if (this.overheatCooldown > 0) {
-        emberDiscMat.color.setHex(0xff4422);
+        heaterLampMat.color.setHex(0xff4422);
       } else if (this.isHoldingHeat) {
-        emberDiscMat.color.setHex(0xff9a3c);
+        heaterLampMat.color.setHex(0xff9a3c);
       } else {
-        emberDiscMat.color.setHex(p >= 0.6 ? 0x67d170 : 0x7c8c84);
+        heaterLampMat.color.setHex(p >= 0.6 ? 0x67d170 : 0x7c8c84);
       }
 
-      basketMesh.position.x = this.overheatCooldown > 0 ? Math.sin(elapsed * 45) * 0.05 : 0;
+      dryerBody.position.x = this.overheatCooldown > 0 ? Math.sin(elapsed * 45) * 0.05 : 0;
 
       const beltSpeed = this.isHoldingHeat ? 0.55 : 0.04;
       if (beltSlats) {
@@ -4505,13 +4407,12 @@ class TeaCraftExperience {
       });
 
       if (driedPileMat) {
-        const dryStart = new THREE.Color(0x3e5235);
-        const lightDryFinish = new THREE.Color(0x2a3f29);
-        const roastedDryBrown = new THREE.Color(0x5c3c22);
-        const activeDryCol = p < 0.78
-          ? dryStart.clone().lerp(lightDryFinish, THREE.MathUtils.clamp(p / 0.78, 0, 1))
-          : lightDryFinish.clone().lerp(roastedDryBrown, THREE.MathUtils.clamp((p - 0.78) / 0.14, 0, 1));
-        driedPileMat.color.copy(activeDryCol);
+        if (p < 0.78) {
+          _tmpColor.copy(ANIM_COLORS.roastDryStart).lerp(ANIM_COLORS.roastLightFinish, THREE.MathUtils.clamp(p / 0.78, 0, 1));
+        } else {
+          _tmpColor.copy(ANIM_COLORS.roastLightFinish).lerp(ANIM_COLORS.roastBrownFinish, THREE.MathUtils.clamp((p - 0.78) / 0.14, 0, 1));
+        }
+        driedPileMat.color.copy(_tmpColor);
       }
 
       if (driedPileGroup) {
